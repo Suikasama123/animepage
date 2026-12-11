@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block titulo %}Pedidos{% endblock %}
+{% block contenido %}
+<div class="cabecera-panel">
+  <div>
+    <p class="etiqueta">Operaciones</p>
+    <h1>Pedidos</h1>
+  </div>
+  <a class="boton boton-secundario boton-pequeno" href="/admin">Volver al panel</a>
+</div>
+
+<form method="get" action="/admin/pedidos" class="tarjeta tarjeta-fina filtros-formulario">
+  <div>
+    <label for="estado">Estado</label>
+    <select id="estado" name="accion">
+      <option value="">Todos</option>
+      {% for valor in estados %}
+        <option value="{{ valor }}" {% if estado == valor %}selected{% endif %}>{{ valor|estado_legible }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label for="referencia">Referencia</label>
+    <input id="referencia" name="actor" maxlength="40" value="{{ busqueda }}" placeholder="NK-2026-…">
+  </div>
+  <button class="boton" type="submit">Filtrar</button>
+</form>
+
+<div class="tarjeta">
+  <div class="tabla-scroll">
+    <table class="tabla">
+      <thead><tr><th>Referencia</th><th>Cliente</th><th>Fecha</th><th>Estado</th><th>Total</th><th></th></tr></thead>
+      <tbody>
+        {% for pedido in pedidos %}
+          <tr>
+            <td><code>{{ pedido.referencia }}</code></td>
+            <td>{{ pedido.cliente_email }}</td>
+            <td>{{ pedido.creado_en|fecha }}</td>
+            <td><span class="estado estado-{{ pedido.estado }}">{{ pedido.estado|estado_legible }}</span></td>
+            <td>{{ pedido.total_centavos|precio }}</td>
+            <td><a class="boton boton-pequeno boton-secundario" href="/pedido/{{ pedido.referencia }}">Gestionar</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if not pedidos %}<p class="texto-suave">No hay pedidos para los filtros seleccionados.</p>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block titulo %}Mi lista{% endblock %}
+{% block contenido %}
+<div class="seccion-cabecera">
+  <div>
+    <p class="etiqueta">Seguimiento</p>
+    <h1>Mi lista</h1>
+    <p class="texto-suave">Los títulos que está viendo, quiere ver o ya terminó.</p>
+  </div>
+  <a class="boton boton-secundario boton-pequeno" href="/cartelera">Explorar cartelera</a>
+</div>
+
+{% if entradas %}
+  <div class="rejilla-lista">
+    {% for entrada in entradas %}
+      <article class="fila-lista">
+        <a class="fila-lista-poster" href="/anime/{{ entrada.anime.id }}">
+          <img src="{{ entrada.anime.imagen_url }}" alt="Póster de {{ entrada.anime.titulo }}" loading="lazy" width="400" height="600">
+        </a>
+        <div class="fila-lista-cuerpo">
+          <h3><a href="/anime/{{ entrada.anime.id }}">{{ entrada.anime.titulo }}</a></h3>
+          <p class="anime-meta">
+            <span class="estado estado-{{ entrada.estado }}">{{ entrada.estado }}</span>
+            <span>{{ entrada.anime.temporada }}</span>
+            <span>Actualizado {{ entrada.actualizado_en|fecha }}</span>
+          </p>
+          {% if entrada.anime.episodios > 0 %}
+            <progress class="barra-progreso" value="{{ entrada.progreso }}" max="{{ entrada.anime.episodios }}"></progress>
+            <p class="ayuda">Episodio {{ entrada.progreso }} de {{ entrada.anime.episodios }}</p>
+          {% endif %}
+          <div class="acciones">
+            {% if entrada.anime.episodios > 0 %}
+              <a class="boton boton-pequeno" href="/anime/{{ entrada.anime.id }}/episodio/{{ entrada.progreso if entrada.progreso > 0 else 1 }}">
+                {% if entrada.progreso > 0 %}Continuar{% else %}Empezar{% endif %}
+              </a>
+            {% endif %}
+            <a class="boton boton-secundario boton-pequeno" href="/anime/{{ entrada.anime.id }}">Ficha</a>
+            <form method="post" action="/anime/{{ entrada.anime.id }}/lista/quitar">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <button class="boton boton-peligro boton-pequeno" type="submit">Quitar</button>
+            </form>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="tarjeta vacio">
+    <h3>Su lista está vacía</h3>
+    <p>Abra un título de la cartelera y guárdelo para verlo después.</p>
+    <a class="boton" href="/cartelera">Ver cartelera</a>
+  </div>
+{% endif %}
+{% endblock %}

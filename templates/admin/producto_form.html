@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block titulo %}{% if modo == 'nuevo' %}Nuevo producto{% else %}Editar producto{% endif %}{% endblock %}
+{% block contenido %}
+<nav class="migas" aria-label="Ruta">
+  <a href="/admin">Panel</a>
+  <span aria-hidden="true">/</span>
+  <a href="/admin/productos">Productos</a>
+  <span aria-hidden="true">/</span>
+  <span>{% if modo == 'nuevo' %}Nuevo{% else %}Editar{% endif %}</span>
+</nav>
+
+<section class="tarjeta tarjeta-angosta">
+  <h1>{% if modo == 'nuevo' %}Nuevo producto{% else %}Editar producto{% endif %}</h1>
+  <p class="texto-suave">Los campos se validan en el servidor. La imagen debe ser una ruta local bajo <code>/static/</code>.</p>
+
+  <form method="post"
+        action="{% if modo == 'nuevo' %}/admin/productos/nuevo{% else %}/admin/productos/{{ producto.id }}/editar{% endif %}"
+        class="formulario">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+    <label for="nombre">Nombre</label>
+    <input id="nombre" name="nombre" maxlength="120" required value="{{ producto.nombre }}">
+
+    <label for="descripcion">Descripción</label>
+    <textarea id="descripcion" name="descripcion" rows="4" maxlength="1000">{{ producto.descripcion }}</textarea>
+
+    <label for="categoria">Categoría</label>
+    <input id="categoria" name="categoria" maxlength="60" required value="{{ producto.categoria }}">
+
+    <div class="campos-dobles">
+      <div>
+        <label for="precio">Precio (Bs)</label>
+        <input id="precio" name="precio" inputmode="decimal" required
+               value="{% if producto.precio_texto is defined %}{{ producto.precio_texto }}{% elif producto.precio_centavos is not none %}{{ producto.precio_centavos / 100 }}{% endif %}"
+               placeholder="149.90">
+      </div>
+      <div>
+        <label for="stock">Stock</label>
+        <input id="stock" name="stock" type="number" min="0" max="100000" required
+               value="{% if producto.stock_texto is defined %}{{ producto.stock_texto }}{% else %}{{ producto.stock }}{% endif %}">
+      </div>
+    </div>
+
+    <label for="imagen_url">Imagen (ruta local)</label>
+    <input id="imagen_url" name="imagen_url" maxlength="300" value="{{ producto.imagen_url }}"
+           placeholder="/static/img/producto.svg">
+
+    <label class="casilla">
+      <input type="checkbox" name="activo" {% if producto.activo %}checked{% endif %}>
+      Producto visible en el catálogo
+    </label>
+
+    <div class="acciones">
+      <a class="boton boton-secundario" href="/admin/productos">Cancelar</a>
+      <button class="boton" type="submit">Guardar producto</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

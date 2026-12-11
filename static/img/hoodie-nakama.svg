@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="HOODIE">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#241426"/>
+      <stop offset="1" stop-color="#0c0918"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="42%" r="55%">
+      <stop offset="0" stop-color="#ffb36b" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffb36b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#fondo)"/>
+  <rect width="800" height="600" fill="url(#halo)"/>
+  <g opacity="0.18" stroke="#ff5c8a" stroke-width="2">
+    <path d="M0 120h800M0 480h800M120 0v600M680 0v600"/>
+  </g>
+  <path d="M300 420l-50-120 60-70 90 30 90-30 60 70-50 120z" fill="none" stroke="#ffb36b" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M340 260c0 40 120 40 120 0M360 345h80" fill="none" stroke="#ff5c8a" stroke-width="8" stroke-linecap="round"/>
+  <text x="70" y="545" font-family="Segoe UI, Arial, sans-serif" font-size="120" font-weight="800" fill="#ffb36b" opacity="0.22">仲間</text>
+  <text x="730" y="535" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="22" letter-spacing="8" fill="#ff5c8a">HOODIE</text>
+  <text x="70" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="18" letter-spacing="6" fill="#b9b0d6">NAKAMA STORE</text>
+</svg>

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block titulo %}Mi cuenta{% endblock %}
+{% block contenido %}
+<h1>Mi cuenta</h1>
+
+<div class="dos-columnas">
+  <section class="tarjeta">
+    <h2>Datos de la cuenta</h2>
+    <dl class="datos">
+      <dt>Nombre</dt><dd>{{ usuario.nombre }}</dd>
+      <dt>Correo</dt><dd>{{ usuario.email }}</dd>
+      <dt>Rol</dt><dd>{{ usuario.rol|rol_legible }}</dd>
+      <dt>Segundo factor</dt>
+      <dd>{% if usuario.totp_habilitado %}<span class="estado estado-entregado">Habilitado</span>{% else %}<span class="estado estado-cancelado">Pendiente</span>{% endif %}</dd>
+    </dl>
+    <p class="ayuda">El rol se verifica en el servidor en cada solicitud: un cambio realizado por el administrador se aplica de inmediato.</p>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Cambiar contraseña</h2>
+    <form method="post" action="/auth/cuenta" class="formulario">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label for="password_actual">Contraseña actual</label>
+      <input id="password_actual" name="password_actual" type="password" maxlength="128" required autocomplete="current-password">
+      <label for="password_nueva">Nueva contraseña</label>
+      <input id="password_nueva" name="password_nueva" type="password" maxlength="128" required autocomplete="new-password">
+      <label for="password_confirmacion">Repetir nueva contraseña</label>
+      <input id="password_confirmacion" name="password_confirmacion" type="password" maxlength="128" required autocomplete="new-password">
+      <button class="boton" type="submit">Actualizar contraseña</button>
+    </form>
+    <p class="ayuda">Al cambiarla se invalidan las demás sesiones abiertas con la contraseña anterior.</p>
+  </section>
+</div>
+{% endblock %}

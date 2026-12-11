@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600" role="img" aria-labelledby="titulo">
+  <title id="titulo">SPY x FAMILY · póster ilustrativo</title>
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#13251a"/><stop offset="1" stop-color="#2f5d3a"/></linearGradient>
+    <linearGradient id="velo" x1="0" y1="0" x2="0" y2="1"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.72"/></linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#fondo)"/>
+  <circle cx="90" cy="90" r="10" fill="#ff8fab" opacity="0.35"/><circle cx="157" cy="203" r="15" fill="#ff8fab" opacity="0.35"/><circle cx="224" cy="316" r="20" fill="#ff8fab" opacity="0.35"/><circle cx="291" cy="169" r="25" fill="#ff8fab" opacity="0.35"/><circle cx="358" cy="282" r="10" fill="#ff8fab" opacity="0.35"/><circle cx="125" cy="135" r="15" fill="#ff8fab" opacity="0.35"/><circle cx="192" cy="248" r="20" fill="#ff8fab" opacity="0.35"/><circle cx="259" cy="101" r="25" fill="#ff8fab" opacity="0.35"/><circle cx="326" cy="214" r="10" fill="#ff8fab" opacity="0.35"/><circle cx="93" cy="327" r="15" fill="#ff8fab" opacity="0.35"/><circle cx="160" cy="180" r="20" fill="#ff8fab" opacity="0.35"/><circle cx="227" cy="293" r="25" fill="#ff8fab" opacity="0.35"/>
+  <rect width="400" height="600" fill="url(#velo)"/>
+  <text x="34" y="72" font-family="Segoe UI, Arial, sans-serif" font-size="70" font-weight="800" fill="#ffffff" opacity="0.14">SF</text>
+  <text x="40" y="500" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#ffffff"><tspan x="40" dy="0">SPY x FAMILY</tspan></text>
+  <text x="40" y="566" font-family="Segoe UI, Arial, sans-serif" font-size="12" letter-spacing="4" fill="#ff8fab">NAKAMA CARTELERA · PÓSTER ILUSTRATIVO</text>
+</svg>

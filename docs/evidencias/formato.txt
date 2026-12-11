@@ -1,0 +1,1 @@
+cargo fmt --check: sin diferencias pendientes (2026-12-11T07:30:49+01:00)

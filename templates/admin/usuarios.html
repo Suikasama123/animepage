@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block titulo %}Usuarios{% endblock %}
+{% block contenido %}
+<div class="cabecera-panel">
+  <div>
+    <p class="etiqueta">Administración</p>
+    <h1>Usuarios</h1>
+    <p class="texto-suave">Alta, roles, bloqueos y reinicio de factores. Toda acción se audita.</p>
+  </div>
+  <div class="acciones">
+    <a class="boton boton-secundario boton-pequeno" href="/admin">Volver al panel</a>
+    <a class="boton boton-pequeno" href="/admin/usuarios/nuevo">Nuevo usuario</a>
+  </div>
+</div>
+
+<div class="tarjeta">
+  <div class="tabla-scroll">
+    <table class="tabla tabla-usuarios">
+      <thead>
+        <tr><th>Usuario</th><th>Rol</th><th>2FA</th><th>Estado</th><th>Acciones</th></tr>
+      </thead>
+      <tbody>
+        {% for u in usuarios %}
+          <tr>
+            <td>
+              <strong>{{ u.nombre }}</strong><br>
+              <span class="texto-suave">{{ u.email }}</span>
+            </td>
+            <td>
+              <form method="post" action="/admin/usuarios/{{ u.id }}/rol" class="form-en-linea">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <select name="rol" aria-label="Rol de {{ u.email }}">
+                  {% for rol in roles %}
+                    <option value="{{ rol }}" {% if u.rol == rol %}selected{% endif %}>{{ rol|rol_legible }}</option>
+                  {% endfor %}
+                </select>
+                <button class="boton boton-pequeno boton-secundario" type="submit">Cambiar</button>
+              </form>
+            </td>
+            <td>
+              {% if u.totp_habilitado %}
+                <span class="estado estado-entregado">Activo</span>
+              {% else %}
+                <span class="estado estado-pendiente">Pendiente</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if u.activo %}
+                <span class="estado estado-entregado">Activo</span>
+              {% else %}
+                <span class="estado estado-cancelado">Inactivo</span>
+              {% endif %}
+              {% if u.bloqueado %}<br><span class="estado estado-cancelado">Bloqueado</span>{% endif %}
+            </td>
+            <td class="acciones-tabla">
+              <form method="post" action="/admin/usuarios/{{ u.id }}/estado" class="form-en-linea">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button class="boton boton-pequeno {% if u.activo %}boton-peligro{% endif %}" type="submit">
+                  {% if u.activo %}Desactivar{% else %}Activar{% endif %}
+                </button>
+              </form>
+              <form method="post" action="/admin/usuarios/{{ u.id }}/totp" class="form-en-linea">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button class="boton boton-pequeno boton-secundario" type="submit">Reiniciar 2FA</button>
+              </form>
+              <form method="post" action="/admin/usuarios/{{ u.id }}/desbloquear" class="form-en-linea">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button class="boton boton-pequeno boton-secundario" type="submit">Desbloquear</button>
+              </form>
+              <details class="detalle-password">
+                <summary>Contraseña temporal</summary>
+                <form method="post" action="/admin/usuarios/{{ u.id }}/password" class="formulario">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                  <label class="solo-lectores" for="password-{{ u.id }}">Nueva contraseña temporal</label>
+                  <input id="password-{{ u.id }}" name="password" type="text" maxlength="128" required
+                         autocomplete="off" placeholder="Clave temporal robusta">
+                  <button class="boton boton-pequeno" type="submit">Asignar</button>
+                </form>
+              </details>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

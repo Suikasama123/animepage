@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block titulo %}Pedido {{ pedido.referencia }}{% endblock %}
+{% block contenido %}
+<nav class="migas" aria-label="Ruta">
+  {% if es_staff %}
+    <a href="/admin/pedidos">Pedidos</a>
+  {% else %}
+    <a href="/mis-pedidos">Mis pedidos</a>
+  {% endif %}
+  <span aria-hidden="true">/</span>
+  <span>{{ pedido.referencia }}</span>
+</nav>
+
+<div class="cabecera-pedido">
+  <div>
+    <h1>Pedido <code>{{ pedido.referencia }}</code></h1>
+    <p class="texto-suave">Creado el {{ pedido.creado_en|fecha }}{% if es_staff %} · Cliente: {{ pedido.cliente_nombre }} ({{ pedido.cliente_email }}){% endif %}</p>
+  </div>
+  <span class="estado estado-{{ pedido.estado }} estado-grande">{{ pedido.estado|estado_legible }}</span>
+</div>
+
+<div class="dos-columnas">
+  <section class="tarjeta">
+    <h2>Productos</h2>
+    <div class="tabla-scroll">
+      <table class="tabla">
+        <thead><tr><th>Producto</th><th>Cantidad</th><th>Precio unitario</th><th>Subtotal</th></tr></thead>
+        <tbody>
+          {% for item in items %}
+            <tr>
+              <td>{{ item.nombre_producto }}</td>
+              <td>{{ item.cantidad }}</td>
+              <td>{{ item.precio_unitario_centavos|precio }}</td>
+              <td>{{ (item.precio_unitario_centavos * item.cantidad)|precio }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot><tr><th colspan="3">Total</th><th>{{ pedido.total_centavos|precio }}</th></tr></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <aside class="tarjeta">
+    <h2>Entrega</h2>
+    <dl class="datos">
+      <dt>Dirección</dt>
+      <dd>{{ direccion }}</dd>
+      <dt>Teléfono</dt>
+      <dd>{{ telefono }}</dd>
+      {% if pedido.notas %}
+        <dt>Notas</dt>
+        <dd>{{ pedido.notas }}</dd>
+      {% endif %}
+    </dl>
+    <p class="ayuda">Estos datos se guardan cifrados y solo los ve el cliente y el personal autorizado.</p>
+
+    {% if puede_cancelar %}
+      <form method="post" action="/pedido/{{ pedido.referencia }}/cancelar" class="formulario">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="boton boton-peligro boton-ancho" type="submit">Cancelar pedido</button>
+      </form>
+    {% endif %}
+  </aside>
+</div>
+
+{% if es_staff and transiciones %}
+  <section class="tarjeta">
+    <h2>Actualizar estado (personal autorizado)</h2>
+    <form method="post" action="/admin/pedidos/{{ pedido.referencia }}/estado" class="formulario form-en-linea">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label for="estado">Nuevo estado</label>
+      <select id="estado" name="estado" required>
+        {% for nuevo in transiciones|sort %}
+          <option value="{{ nuevo }}">{{ nuevo|estado_legible }}</option>
+        {% endfor %}
+      </select>
+      <label for="motivo">Motivo (opcional)</label>
+      <input id="motivo" name="motivo" maxlength="200" placeholder="Se registra en la auditoría">
+      <button class="boton" type="submit">Actualizar</button>
+    </form>
+  </section>
+{% endif %}
+
+<p class="ayuda">¿Problemas con el pedido? Escriba a soporte@nakamastore.example indicando la referencia.</p>
+{% endblock %}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="FOREST">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10251c"/>
+      <stop offset="1" stop-color="#0c0918"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="42%" r="55%">
+      <stop offset="0" stop-color="#86efac" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#86efac" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#fondo)"/>
+  <rect width="800" height="600" fill="url(#halo)"/>
+  <g opacity="0.18" stroke="#22c55e" stroke-width="2">
+    <path d="M0 120h800M0 480h800M120 0v600M680 0v600"/>
+  </g>
+  <path d="M400 450c-100-40-130-140-90-220 80-10 170 40 170 130 0 50-35 80-80 90z" fill="none" stroke="#86efac" stroke-width="9"/>
+  <path d="M400 450c-20-70-10-140 40-190" fill="none" stroke="#22c55e" stroke-width="8" stroke-linecap="round"/>
+  <text x="70" y="545" font-family="Segoe UI, Arial, sans-serif" font-size="120" font-weight="800" fill="#86efac" opacity="0.22">森</text>
+  <text x="730" y="535" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="22" letter-spacing="8" fill="#22c55e">FOREST</text>
+  <text x="70" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="18" letter-spacing="6" fill="#b9b0d6">NAKAMA STORE</text>
+</svg>

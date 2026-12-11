@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titulo %}Segundo factor{% endblock %}
+{% block contenido %}
+<div class="centrado">
+  <section class="tarjeta tarjeta-angosta">
+    <p class="etiqueta">Paso 2 de 2</p>
+    <h1>Verificación en dos pasos</h1>
+    <p class="texto-suave">Abra su aplicación autenticadora (Aegis, Google Authenticator, FreeOTP…) e ingrese el código de 6 dígitos.</p>
+
+    <form method="post" action="/auth/totp" class="formulario">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label for="codigo">Código TOTP</label>
+      <input id="codigo" name="codigo" type="text" inputmode="numeric" pattern="[0-9]{6}"
+             maxlength="6" minlength="6" required autocomplete="one-time-code" autofocus
+             class="entrada-codigo" placeholder="000000">
+      <button class="boton boton-ancho" type="submit">Verificar e ingresar</button>
+    </form>
+
+    <p class="texto-centrado"><a href="/auth/login">Cancelar e iniciar de nuevo</a></p>
+  </section>
+</div>
+{% endblock %}

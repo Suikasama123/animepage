@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block titulo %}{{ anime.titulo }}{% endblock %}
+{% block contenido %}
+<nav class="migas" aria-label="Ruta de navegación">
+  <a href="/cartelera">Cartelera</a>
+  <span aria-hidden="true">/</span>
+  <span>{{ anime.titulo }}</span>
+</nav>
+
+<section class="detalle-anime">
+  <div class="detalle-anime-poster">
+    <img src="{{ anime.imagen_url }}" alt="Póster de {{ anime.titulo }}" width="400" height="600">
+  </div>
+  <div class="detalle-anime-info">
+    <p class="etiqueta">{{ anime.tipo }} · {{ anime.temporada }}</p>
+    <h1>{{ anime.titulo }}</h1>
+    {% if anime.titulo_ingles and anime.titulo_ingles != anime.titulo %}
+      <p class="anime-subtitulo">{{ anime.titulo_ingles }}</p>
+    {% endif %}
+    <div class="anime-ficha-meta">
+      {% if anime.puntuacion > 0 %}<span class="puntuacion">★ {{ anime.puntuacion }}</span>{% endif %}
+      <span class="anime-insignia {% if anime.estado == 'En emisión' %}insignia-emision{% elif anime.estado == 'Finalizado' %}insignia-finalizado{% else %}insignia-proximo{% endif %}">{{ anime.estado }}</span>
+      <span>{{ anime.episodios }} episodios</span>
+      <span>{{ anime.estudio }}</span>
+      {% if anime.dia_emision %}<span>Estrena los {{ anime.dia_emision }}</span>{% endif %}
+      <span>{{ anime.anio }}</span>
+    </div>
+
+    <p class="descripcion-larga">{{ anime.sinopsis }}</p>
+
+    <div class="anime-generos">
+      {% for genero in anime.generos|split(',') %}
+        <a class="chip chip-genero" href="/cartelera?genero={{ genero|trim|urlencode }}">{{ genero|trim }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="acciones separadas">
+      {% if anime.episodios > 0 %}
+        <a class="boton" href="/anime/{{ anime.id }}/episodio/1">Ver episodio 1 en línea</a>
+      {% endif %}
+      <a class="boton boton-secundario" href="/como-ver">Cómo ver</a>
+    </div>
+
+    {% if usuario_actual %}
+      <div class="lista-controles">
+        <form method="post" action="/anime/{{ anime.id }}/lista" class="form-lista">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="volver" value="/anime/{{ anime.id }}">
+          <label for="estado-lista">Mi lista</label>
+          <select id="estado-lista" name="estado">
+            <option value="viendo" {% if entrada and entrada.estado == 'viendo' %}selected{% endif %}>Viendo</option>
+            <option value="pendiente" {% if entrada and entrada.estado == 'pendiente' %}selected{% endif %}>Pendiente</option>
+            <option value="completado" {% if entrada and entrada.estado == 'completado' %}selected{% endif %}>Completado</option>
+            <option value="abandonado" {% if entrada and entrada.estado == 'abandonado' %}selected{% endif %}>Abandonado</option>
+          </select>
+          <button class="boton boton-pequeno" type="submit">Guardar</button>
+        </form>
+        {% if entrada %}
+          <form method="post" action="/anime/{{ anime.id }}/lista/quitar">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button class="boton boton-secundario boton-pequeno" type="submit">Quitar de Mi lista</button>
+          </form>
+        {% endif %}
+      </div>
+    {% else %}
+      <p class="ayuda"><a href="/auth/login">Ingrese</a> para guardar su progreso en Mi lista.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="seccion-cabecera">
+    <div>
+      <h2>Episodios</h2>
+      {% if entrada and anime.episodios > 0 %}
+        <p class="texto-suave">Progreso: {{ entrada.progreso }} de {{ anime.episodios }} episodios.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if episodios %}
+    <ol class="lista-episodios">
+      {% for episodio in episodios %}
+        <li class="episodio {% if entrada and episodio.numero <= entrada.progreso %}episodio-visto{% endif %}">
+          <a class="episodio-enlace" href="/anime/{{ anime.id }}/episodio/{{ episodio.numero }}">
+            <span class="episodio-numero">{{ episodio.numero }}</span>
+            <span class="episodio-titulo">{{ episodio.titulo }}</span>
+            <span class="episodio-duracion">{{ episodio.duracion_min }} min</span>
+            <span class="episodio-demo">{% if anime.fuente_id %}En línea{% else %}ani-cli{% endif %}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    <div class="tarjeta vacio">
+      <h3>Episodios aún no disponibles</h3>
+      <p>Este título está en producción. Mientras tanto puede agregarlo a Mi lista.</p>
+    </div>
+  {% endif %}
+</section>
+
+<section class="seccion">
+  <div class="seccion-cabecera">
+    <div>
+      <h2>Alternativa: reproducir con ani-cli</h2>
+      <p class="texto-suave">Si el video en línea no carga, este título también se puede reproducir desde su terminal, sin descargas. Copie el comando:</p>
+    </div>
+  </div>
+  <div class="comando-caja">
+    <pre class="comando"><code>{{ comando }}</code></pre>
+    <button class="boton boton-secundario boton-pequeno" type="button" data-copiar="{{ comando }}">Copiar</button>
+  </div>
+  <p class="ayuda">Requiere tener instalados <code>ani-cli</code> y <code>mpv</code>. Vea la guía en <a href="/como-ver">Cómo ver</a>.</p>
+</section>
+
+{% if relacionados %}
+<section class="seccion">
+  <div class="seccion-cabecera">
+    <div>
+      <h2>También te puede gustar</h2>
+    </div>
+  </div>
+  <div class="rejilla-anime">
+    {% for anime in relacionados %}
+      {% include "anime/_tarjeta.html" %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

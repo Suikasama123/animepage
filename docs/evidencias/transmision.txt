@@ -1,0 +1,16 @@
+HTTP/1.1 206 Partial Content
+content-type: video/mp4
+content-length: 1024
+content-range: bytes 0-1023/136463990
+accept-ranges: bytes
+cache-control: public, max-age=604800
+last-modified: Wed, 01 Apr 2026 18:31:34 GMT
+etag: "b238e8a301ef4dc70169792f6e4cbdc6"
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+content-security-policy: default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+cross-origin-opener-policy: same-origin
+date: Fri, 11 Dec 2026 06:25:01 GMT
+

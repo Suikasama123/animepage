@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block titulo %}Catálogo{% endblock %}
+{% block contenido %}
+<section class="hero">
+  <div class="hero-texto">
+    <p class="etiqueta">Tienda oficial · Cultura anime y manga</p>
+    <h1>Figuras, manga y ropa para tu próxima aventura</h1>
+    <p>Productos originales seleccionados por Nakama Store. Compra en línea con pago contra entrega o transferencia; nunca solicitamos datos de tu tarjeta.</p>
+    <div class="hero-acciones">
+      <a class="boton" href="#catalogo">Explorar catálogo</a>
+      {% if not usuario_actual %}
+        <a class="boton boton-secundario" href="/auth/registro">Crear cuenta</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="hero-sello" aria-hidden="true">
+    <span>安全</span>
+    <small>Compra protegida</small>
+  </div>
+</section>
+
+<section id="catalogo" class="seccion">
+  <div class="seccion-cabecera">
+    <div>
+      <h2>Catálogo</h2>
+      <p class="texto-suave">{{ total }} producto{% if total != 1 %}s{% endif %} disponible{% if total != 1 %}s{% endif %}</p>
+    </div>
+    <form method="get" action="/tienda" class="buscador" role="search">
+      <label class="solo-lectores" for="q">Buscar productos</label>
+      <input id="q" type="search" name="q" value="{{ busqueda }}" maxlength="80" placeholder="Buscar figura, manga, hoodie…">
+      {% if categoria %}<input type="hidden" name="categoria" value="{{ categoria }}">{% endif %}
+      <button class="boton" type="submit">Buscar</button>
+    </form>
+  </div>
+
+  <div class="filtros" aria-label="Filtrar por categoría">
+    <a class="chip {% if not categoria %}chip-activo{% endif %}" href="/tienda?q={{ busqueda|urlencode }}">Todas</a>
+    {% for nombre in categorias %}
+      <a class="chip {% if categoria == nombre %}chip-activo{% endif %}"
+         href="/tienda?q={{ busqueda|urlencode }}&categoria={{ nombre|urlencode }}">{{ nombre }}</a>
+    {% endfor %}
+  </div>
+
+  {% if productos %}
+    <div class="rejilla-productos">
+      {% for producto in productos %}
+        <article class="tarjeta-producto">
+          <a class="producto-imagen" href="/producto/{{ producto.id }}">
+            {% if producto.imagen_url %}
+              <img src="{{ producto.imagen_url }}" alt="Imagen de {{ producto.nombre }}" loading="lazy" width="400" height="300">
+            {% else %}
+              <img src="/static/img/placeholder.svg" alt="Sin imagen" loading="lazy" width="400" height="300">
+            {% endif %}
+          </a>
+          <div class="producto-cuerpo">
+            <p class="producto-categoria">{{ producto.categoria }}</p>
+            <h3><a href="/producto/{{ producto.id }}">{{ producto.nombre }}</a></h3>
+            <p class="producto-descripcion">{{ producto.descripcion }}</p>
+            <div class="producto-pie">
+              <span class="precio">{{ producto.precio_centavos|precio }}</span>
+              {% if producto.stock > 0 %}
+                <span class="etiqueta-stock">Stock: {{ producto.stock }}</span>
+              {% else %}
+                <span class="etiqueta-stock agotado">Agotado</span>
+              {% endif %}
+            </div>
+            {% if producto.stock > 0 %}
+              <form method="post" action="/carrito/agregar" class="form-agregar">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="producto_id" value="{{ producto.id }}">
+                <input type="hidden" name="volver" value="/tienda">
+                <label class="solo-lectores" for="cantidad-{{ producto.id }}">Cantidad</label>
+                <select id="cantidad-{{ producto.id }}" name="cantidad">
+                  {% for n in [1, 2, 3, 4, 5] %}
+                    {% if n <= producto.stock %}<option value="{{ n }}">{{ n }}</option>{% endif %}
+                  {% endfor %}
+                </select>
+                <button class="boton boton-pequeno" type="submit">Agregar</button>
+              </form>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    {% if paginas > 1 %}
+      <nav class="paginacion" aria-label="Paginación">
+        {% if pagina > 1 %}
+          <a class="boton boton-secundario boton-pequeno" href="/tienda?q={{ busqueda|urlencode }}&categoria={{ categoria|urlencode }}&pagina={{ pagina - 1 }}">Anterior</a>
+        {% endif %}
+        <span>Página {{ pagina }} de {{ paginas }}</span>
+        {% if pagina < paginas %}
+          <a class="boton boton-secundario boton-pequeno" href="/tienda?q={{ busqueda|urlencode }}&categoria={{ categoria|urlencode }}&pagina={{ pagina + 1 }}">Siguiente</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="tarjeta vacio">
+      <h3>No encontramos productos</h3>
+      <p>Pruebe con otra búsqueda o revise todas las categorías.</p>
+      <a class="boton boton-secundario" href="/tienda">Ver todo</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

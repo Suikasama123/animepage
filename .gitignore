@@ -1,0 +1,9 @@
+/target
+/instance/
+/respaldos/
+/certs/
+/.cargo/
+.env
+__pycache__/
+*.pyc
+.semgrep/

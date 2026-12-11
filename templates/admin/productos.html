@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block titulo %}Productos{% endblock %}
+{% block contenido %}
+<div class="cabecera-panel">
+  <div>
+    <p class="etiqueta">Catálogo interno</p>
+    <h1>Productos</h1>
+  </div>
+  <div class="acciones">
+    <a class="boton boton-secundario boton-pequeno" href="/admin">Volver al panel</a>
+    <a class="boton boton-pequeno" href="/admin/productos/nuevo">Nuevo producto</a>
+  </div>
+</div>
+
+<form method="get" action="/admin/productos" class="buscador tarjeta tarjeta-fina" role="search">
+  <label class="solo-lectores" for="q">Buscar producto</label>
+  <input id="q" type="search" name="accion" value="{{ busqueda }}" maxlength="80" placeholder="Nombre del producto">
+  <button class="boton" type="submit">Buscar</button>
+</form>
+
+<div class="tarjeta">
+  <div class="tabla-scroll">
+    <table class="tabla">
+      <thead>
+        <tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Estado</th><th>Acciones</th></tr>
+      </thead>
+      <tbody>
+        {% for producto in productos %}
+          <tr>
+            <td><strong>{{ producto.nombre }}</strong><br><span class="texto-suave">{{ producto.descripcion|resumen }}</span></td>
+            <td>{{ producto.categoria }}</td>
+            <td>{{ producto.precio_centavos|precio }}</td>
+            <td>{{ producto.stock }}</td>
+            <td>
+              {% if producto.activo %}
+                <span class="estado estado-entregado">Activo</span>
+              {% else %}
+                <span class="estado estado-cancelado">Inactivo</span>
+              {% endif %}
+            </td>
+            <td class="acciones-tabla">
+              <a class="boton boton-pequeno boton-secundario" href="/admin/productos/{{ producto.id }}/editar">Editar</a>
+              <form method="post" action="/admin/productos/{{ producto.id }}/estado" class="form-en-linea">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button class="boton boton-pequeno {% if producto.activo %}boton-peligro{% endif %}" type="submit">
+                  {% if producto.activo %}Desactivar{% else %}Activar{% endif %}
+                </button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if not productos %}<p class="texto-suave">No hay productos que coincidan con la búsqueda.</p>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600" role="img" aria-labelledby="titulo">
+  <title id="titulo">My Hero Academia · póster ilustrativo</title>
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#241006"/><stop offset="1" stop-color="#7a2f12"/></linearGradient>
+    <linearGradient id="velo" x1="0" y1="0" x2="0" y2="1"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.72"/></linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#fondo)"/>
+  <rect x="40" y="250" width="16" height="220" fill="#56a5ff" opacity="0.22"/><rect x="74" y="203" width="16" height="220" fill="#ffd166" opacity="0.22"/><rect x="108" y="156" width="16" height="220" fill="#56a5ff" opacity="0.22"/><rect x="142" y="109" width="16" height="220" fill="#ffd166" opacity="0.22"/><rect x="176" y="212" width="16" height="220" fill="#56a5ff" opacity="0.22"/><rect x="210" y="165" width="16" height="220" fill="#ffd166" opacity="0.22"/><rect x="244" y="118" width="16" height="220" fill="#56a5ff" opacity="0.22"/><rect x="278" y="221" width="16" height="220" fill="#ffd166" opacity="0.22"/><rect x="312" y="174" width="16" height="220" fill="#56a5ff" opacity="0.22"/>
+  <rect width="400" height="600" fill="url(#velo)"/>
+  <text x="34" y="72" font-family="Segoe UI, Arial, sans-serif" font-size="70" font-weight="800" fill="#ffffff" opacity="0.14">MH</text>
+  <text x="40" y="500" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#ffffff"><tspan x="40" dy="0">My Hero Academia</tspan></text>
+  <text x="40" y="566" font-family="Segoe UI, Arial, sans-serif" font-size="12" letter-spacing="4" fill="#ffd166">NAKAMA CARTELERA · PÓSTER ILUSTRATIVO</text>
+</svg>

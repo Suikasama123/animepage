@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block titulo %}Carrito{% endblock %}
+{% block contenido %}
+<h1>Tu carrito</h1>
+
+{% if items %}
+  <form method="post" action="/carrito" class="tarjeta">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="tabla-scroll">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+            <th><span class="solo-lectores">Acciones</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+            <tr>
+              <td>
+                <a href="/producto/{{ item.producto.id }}">{{ item.producto.nombre }}</a>
+                {% if not item.disponible %}
+                  <p class="texto-error">Stock insuficiente: quedan {{ item.producto.stock }}.</p>
+                {% endif %}
+              </td>
+              <td>{{ item.producto.precio_centavos|precio }}</td>
+              <td>
+                <label class="solo-lectores" for="cantidad-{{ item.producto.id }}">Cantidad de {{ item.producto.nombre }}</label>
+                <input id="cantidad-{{ item.producto.id }}" class="entrada-cantidad" type="number"
+                       name="cantidad_{{ item.producto.id }}" value="{{ item.cantidad }}" min="0" max="10">
+              </td>
+              <td>{{ item.subtotal_centavos|precio }}</td>
+              <td>
+                <button class="boton-enlace texto-error" type="submit" name="quitar_{{ item.producto.id }}" value="1">Quitar</button>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot>
+          <tr>
+            <th colspan="3">Total</th>
+            <th colspan="2">{{ total|precio }}</th>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <div class="acciones separadas">
+      <a class="boton boton-secundario" href="/tienda">Seguir comprando</a>
+      <div class="acciones">
+        <button class="boton boton-secundario" type="submit">Actualizar carrito</button>
+        <a class="boton" href="/checkout">Continuar con el pedido</a>
+      </div>
+    </div>
+  </form>
+{% else %}
+  <div class="tarjeta vacio">
+    <h2>El carrito está vacío</h2>
+    <p>Agregue figuras, manga o ropa para comenzar.</p>
+    <a class="boton" href="/tienda">Ver catálogo</a>
+  </div>
+{% endif %}
+{% endblock %}

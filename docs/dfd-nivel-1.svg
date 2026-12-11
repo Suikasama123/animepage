@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 820" width="1240" height="820" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">Diagrama de flujo de datos de nivel 1 de Nakama Store</title>
+  <desc id="desc">Usuarios, procesos de autenticación, cartelera, tienda y administración, almacenes SQLite, sesiones y auditoría, y la fuente externa AnimeHeaven, separados por límites de confianza.</desc>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .caja { fill:#ffffff; stroke:#334155; stroke-width:2; rx:12; }
+      .proc { fill:#e0f2fe; stroke:#0369a1; stroke-width:2; rx:12; }
+      .almacen { fill:#fef3c7; stroke:#b45309; stroke-width:2; }
+      .externo { fill:#f1f5f9; stroke:#475569; stroke-width:2; rx:10; }
+      .flujo { fill:none; stroke:#334155; stroke-width:2; marker-end:url(#flecha); }
+      .flujo-discontinuo { fill:none; stroke:#b45309; stroke-width:2; stroke-dasharray:8 6; marker-end:url(#flecha); }
+      .titulo { font:700 15px 'Segoe UI', Arial, sans-serif; fill:#0f172a; }
+      .texto { font:13px 'Segoe UI', Arial, sans-serif; fill:#1e293b; }
+      .etiqueta { font:600 12px 'Segoe UI', Arial, sans-serif; fill:#475569; }
+      .limite { fill:none; stroke:#dc2626; stroke-width:2; stroke-dasharray:10 7; }
+      .limite-texto { font:700 12px 'Segoe UI', Arial, sans-serif; fill:#b91c1c; }
+    </style>
+  </defs>
+
+  <rect width="1240" height="820" fill="#ffffff"/>
+
+  <!-- Límites de confianza -->
+  <rect x="20" y="60" width="300" height="700" class="limite"/>
+  <text x="34" y="86" class="limite-texto">LÍMITE DE CONFIANZA 1 · INTERNET / NAVEGADOR</text>
+
+  <rect x="360" y="60" width="530" height="700" class="limite"/>
+  <text x="374" y="86" class="limite-texto">LÍMITE DE CONFIANZA 2 · SERVIDOR DE APLICACIÓN</text>
+
+  <rect x="930" y="60" width="290" height="700" class="limite"/>
+  <text x="944" y="86" class="limite-texto">LÍMITE DE CONFIANZA 3 · TERCEROS</text>
+
+  <!-- Entidad externa: usuario -->
+  <rect x="60" y="150" width="220" height="110" class="externo"/>
+  <text x="170" y="188" text-anchor="middle" class="titulo">Usuario</text>
+  <text x="170" y="211" text-anchor="middle" class="texto">Cliente / Vendedor</text>
+  <text x="170" y="231" text-anchor="middle" class="texto">Administrador / Auditor</text>
+
+  <!-- Navegador como proceso del cliente -->
+  <rect x="60" y="430" width="220" height="120" class="caja"/>
+  <text x="170" y="468" text-anchor="middle" class="titulo">Navegador</text>
+  <text x="170" y="491" text-anchor="middle" class="texto">HTML5 · formularios</text>
+  <text x="170" y="511" text-anchor="middle" class="texto">cookies firmadas · video</text>
+
+  <!-- Procesos del servidor -->
+  <rect x="395" y="130" width="200" height="120" class="proc"/>
+  <text x="495" y="164" text-anchor="middle" class="titulo">P1 · Autenticación</text>
+  <text x="495" y="187" text-anchor="middle" class="texto">Argon2id · TOTP</text>
+  <text x="495" y="207" text-anchor="middle" class="texto">sesiones · bloqueo</text>
+
+  <rect x="625" y="130" width="235" height="120" class="proc"/>
+  <text x="742" y="164" text-anchor="middle" class="titulo">P4 · Administración</text>
+  <text x="742" y="187" text-anchor="middle" class="texto">RBAC · catálogo</text>
+  <text x="742" y="207" text-anchor="middle" class="texto">pedidos · auditoría</text>
+
+  <rect x="395" y="330" width="200" height="130" class="proc"/>
+  <text x="495" y="364" text-anchor="middle" class="titulo">P2 · Cartelera</text>
+  <text x="495" y="387" text-anchor="middle" class="texto">metadatos · progreso</text>
+  <text x="495" y="407" text-anchor="middle" class="texto">proxy de video</text>
+  <text x="495" y="427" text-anchor="middle" class="texto">Range · caché TTL</text>
+
+  <rect x="625" y="330" width="235" height="130" class="proc"/>
+  <text x="742" y="364" text-anchor="middle" class="titulo">P3 · Tienda</text>
+  <text x="742" y="387" text-anchor="middle" class="texto">catálogo · carrito</text>
+  <text x="742" y="407" text-anchor="middle" class="texto">pedidos · stock</text>
+  <text x="742" y="427" text-anchor="middle" class="texto">cifrado de envío</text>
+
+  <!-- Almacenes -->
+  <rect x="395" y="560" width="200" height="120" class="almacen"/>
+  <text x="495" y="594" text-anchor="middle" class="titulo">D1 · SQLite</text>
+  <text x="495" y="617" text-anchor="middle" class="texto">usuarios · pedidos</text>
+  <text x="495" y="637" text-anchor="middle" class="texto">anime · productos</text>
+
+  <rect x="625" y="560" width="235" height="120" class="almacen"/>
+  <text x="742" y="594" text-anchor="middle" class="titulo">D2 · Sesiones / auditoría</text>
+  <text x="742" y="617" text-anchor="middle" class="texto">memoria firmada</text>
+  <text x="742" y="637" text-anchor="middle" class="texto">tabla auditoria</text>
+
+  <!-- Tercero -->
+  <rect x="975" y="330" width="200" height="130" class="externo"/>
+  <text x="1075" y="364" text-anchor="middle" class="titulo">AnimeHeaven</text>
+  <text x="1075" y="387" text-anchor="middle" class="texto">fuente pública</text>
+  <text x="1075" y="407" text-anchor="middle" class="texto">MP4 firmado</text>
+  <text x="1075" y="427" text-anchor="middle" class="texto">espejos cz / rt / ct</text>
+
+  <!-- Flujos -->
+  <path d="M280 205 C330 205 350 190 395 190" class="flujo"/>
+  <text x="330" y="180" class="etiqueta">F1 credenciales + TOTP</text>
+
+  <path d="M280 485 C330 485 350 390 395 390" class="flujo"/>
+  <text x="306" y="450" class="etiqueta">F2 HTTPS</text>
+
+  <path d="M280 500 C340 500 360 410 625 410" class="flujo"/>
+  <text x="430" y="500" class="etiqueta">F3 carrito / pedido</text>
+
+  <path d="M595 190 C610 190 615 190 625 190" class="flujo"/>
+  <text x="596" y="175" class="etiqueta">F4</text>
+
+  <path d="M495 250 L495 330" class="flujo"/>
+  <text x="503" y="292" class="etiqueta">F5 sesión válida</text>
+
+  <path d="M742 250 L742 330" class="flujo"/>
+  <text x="750" y="292" class="etiqueta">F6 rol autorizado</text>
+
+  <path d="M495 460 L495 560" class="flujo"/>
+  <text x="503" y="512" class="etiqueta">F7 consultas parametrizadas</text>
+
+  <path d="M742 460 L742 560" class="flujo"/>
+  <text x="750" y="512" class="etiqueta">F8 pedidos + auditoría</text>
+
+  <path d="M595 390 C700 300 880 350 975 380" class="flujo-discontinuo"/>
+  <text x="770" y="318" class="etiqueta">F9 resolución de episodio</text>
+
+  <path d="M975 420 C880 470 700 440 595 430" class="flujo-discontinuo"/>
+  <text x="760" y="475" class="etiqueta">F10 MP4 con Range (proxy)</text>
+
+  <path d="M170 260 L170 430" class="flujo"/>
+  <text x="178" y="350" class="etiqueta">F0 usuario ↔ navegador</text>
+
+  <!-- Nota -->
+  <text x="395" y="730" class="etiqueta">Flujos discontinuos: tráfico hacia/desde un tercero, validado por lista de hosts permitidos y transmitido sin almacenar el video.</text>
+  <text x="395" y="752" class="etiqueta">Todos los flujos del navegador usan HTTPS (túnel o TLS local) y cookies HttpOnly, SameSite=Lax y firmadas.</text>
+</svg>

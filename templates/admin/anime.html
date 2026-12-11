@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block titulo %}Cartelera · Panel{% endblock %}
+{% block contenido %}
+<div class="cabecera-panel">
+  <div>
+    <p class="etiqueta">Panel interno</p>
+    <h1>Cartelera de anime</h1>
+    <p class="texto-suave">Portada destacada y visibilidad de los títulos. Cada cambio queda auditado.</p>
+  </div>
+  <nav class="menu-admin" aria-label="Secciones administrativas">
+    <a class="boton boton-secundario boton-pequeno" href="/admin">Volver al panel</a>
+    <a class="boton boton-secundario boton-pequeno" href="/cartelera">Ver cartelera pública</a>
+  </nav>
+</div>
+
+<div class="tarjeta">
+  <div class="tabla-scroll">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Título</th>
+          <th>Estado</th>
+          <th>Episodios</th>
+          <th>Nota</th>
+          <th>Portada</th>
+          <th>Visible</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for anime in animes %}
+          <tr>
+            <td>
+              <a href="/anime/{{ anime.id }}">{{ anime.titulo }}</a>
+              <div class="texto-suave">{{ anime.temporada }}{% if anime.dia_emision %} · {{ anime.dia_emision }}{% endif %}</div>
+            </td>
+            <td>
+              <span class="anime-insignia {% if anime.estado == 'En emisión' %}insignia-emision{% elif anime.estado == 'Finalizado' %}insignia-finalizado{% else %}insignia-proximo{% endif %}">{{ anime.estado }}</span>
+            </td>
+            <td>{{ anime.episodios }}</td>
+            <td>{% if anime.puntuacion > 0 %}★ {{ anime.puntuacion }}{% else %}—{% endif %}</td>
+            <td>{% if anime.destacado %}<span class="estado estado-pagado">Destacado</span>{% else %}<span class="texto-suave">—</span>{% endif %}</td>
+            <td>{% if anime.activo %}<span class="estado estado-entregado">Sí</span>{% else %}<span class="estado estado-cancelado">No</span>{% endif %}</td>
+            <td>
+              <div class="acciones-tabla">
+                <form method="post" action="/admin/anime/{{ anime.id }}/destacar">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                  <button class="boton boton-secundario boton-pequeno" type="submit">
+                    {% if anime.destacado %}Quitar portada{% else %}Destacar{% endif %}
+                  </button>
+                </form>
+                <form method="post" action="/admin/anime/{{ anime.id }}/estado">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                  <button class="boton {% if anime.activo %}boton-peligro{% else %}boton-secundario{% endif %} boton-pequeno" type="submit">
+                    {% if anime.activo %}Ocultar{% else %}Publicar{% endif %}
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7" class="texto-suave">No hay títulos en la cartelera.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

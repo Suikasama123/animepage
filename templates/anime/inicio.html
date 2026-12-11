@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block titulo %}Cartelera de anime{% endblock %}
+{% block contenido %}
+{% if destacado %}
+<section class="hero-anime">
+  <div class="hero-anime-texto">
+    <p class="etiqueta">Destacado de la temporada</p>
+    <h1>{{ destacado.titulo }}</h1>
+    {% if destacado.titulo_ingles and destacado.titulo_ingles != destacado.titulo %}
+      <p class="anime-subtitulo">{{ destacado.titulo_ingles }}</p>
+    {% endif %}
+    <div class="anime-ficha-meta">
+      {% if destacado.puntuacion > 0 %}<span class="puntuacion">★ {{ destacado.puntuacion }}</span>{% endif %}
+      <span class="anime-insignia {% if destacado.estado == 'En emisión' %}insignia-emision{% elif destacado.estado == 'Finalizado' %}insignia-finalizado{% else %}insignia-proximo{% endif %}">{{ destacado.estado }}</span>
+      <span>{{ destacado.temporada }}</span>
+      <span>{{ destacado.episodios }} episodios</span>
+      <span>{{ destacado.estudio }}</span>
+    </div>
+    <p class="hero-anime-sinopsis">{{ destacado.sinopsis }}</p>
+    <div class="anime-generos">
+      {% for genero in destacado.generos|split(',') %}
+        <a class="chip chip-genero" href="/cartelera?genero={{ genero|trim|urlencode }}">{{ genero|trim }}</a>
+      {% endfor %}
+    </div>
+    <div class="hero-acciones">
+      {% if destacado.episodios > 0 %}
+        <a class="boton" href="/anime/{{ destacado.id }}/episodio/1">Ver episodio 1</a>
+      {% endif %}
+      <a class="boton boton-secundario" href="/anime/{{ destacado.id }}">Ver ficha</a>
+      <a class="boton boton-secundario" href="/como-ver">Cómo ver</a>
+    </div>
+  </div>
+  <a class="hero-anime-poster" href="/anime/{{ destacado.id }}">
+    <img src="{{ destacado.imagen_url }}" alt="Póster de {{ destacado.titulo }}" width="400" height="600">
+  </a>
+</section>
+{% else %}
+<section class="hero">
+  <div class="hero-texto">
+    <p class="etiqueta">Cartelera</p>
+    <h1>Tu próxima historia empieza aquí</h1>
+    <p class="texto-suave">Todavía no hay títulos publicados. Vuelve pronto o revisa la tienda.</p>
+  </div>
+</section>
+{% endif %}
+
+{% if continuar %}
+<section class="seccion">
+  <div class="seccion-cabecera">
+    <div>
+      <h2>Continuar viendo</h2>
+      <p class="texto-suave">Retoma donde lo dejaste.</p>
+    </div>
+    <a class="boton boton-secundario boton-pequeno" href="/mi-lista">Mi lista</a>
+  </div>
+  <div class="rejilla-anime rejilla-anime-compacta">
+    {% for entrada in continuar %}
+      <article class="tarjeta-anime">
+        <a class="anime-poster" href="/anime/{{ entrada.anime.id }}">
+          <img src="{{ entrada.anime.imagen_url }}" alt="Póster de {{ entrada.anime.titulo }}" loading="lazy" width="400" height="600">
+        </a>
+        <div class="anime-cuerpo">
+          <h3><a href="/anime/{{ entrada.anime.id }}">{{ entrada.anime.titulo }}</a></h3>
+          <p class="anime-meta">Episodio {{ entrada.progreso }} de {{ entrada.anime.episodios }}</p>
+          {% if entrada.anime.episodios > 0 %}
+            <progress class="barra-progreso" value="{{ entrada.progreso }}" max="{{ entrada.anime.episodios }}"></progress>
+            <a class="boton boton-pequeno" href="/anime/{{ entrada.anime.id }}/episodio/{{ entrada.progreso if entrada.progreso > 0 else 1 }}">Continuar</a>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="seccion">
+  <div class="seccion-cabecera">
+    <div>
+      <h2>En emisión</h2>
+      <p class="texto-suave">{{ total_anime }} títulos en cartelera · {{ total_episodios }} episodios disponibles · reproducción en línea</p>
+    </div>
+    <a class="boton boton-secundario boton-pequeno" href="/cartelera">Ver toda la cartelera</a>
+  </div>
+  <div class="rejilla-anime">
+    {% for anime in en_emision %}
+      {% include "anime/_tarjeta.html" %}
+    {% endfor %}
+  </div>
+</section>
+
+{% if agenda %}
+<section class="seccion">
+  <div class="seccion-cabecera">
+    <div>
+      <h2>Agenda semanal</h2>
+      <p class="texto-suave">Días de estreno de los títulos en emisión.</p>
+    </div>
+  </div>
+  <div class="agenda">
+    {% for dia in dias %}
+      {% set titulos = agenda|selectattr("dia_emision", "equalto", dia)|list %}
+      <div class="agenda-dia {% if not titulos %}agenda-vacia{% endif %}">
+        <h3>{{ dia }}</h3>
+        {% if titulos %}
+          <ul>
+            {% for anime in titulos %}
+              <li>
+                <a href="/anime/{{ anime.id }}">{{ anime.titulo }}</a>
+                {% if anime.puntuacion > 0 %}<span class="puntuacion">★ {{ anime.puntuacion }}</span>{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="texto-suave">Sin estrenos.</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="seccion">
+  <div class="seccion-cabecera">
+    <div>
+      <h2>Mejor valorados</h2>
+      <p class="texto-suave">Los favoritos de la comunidad.</p>
+    </div>
+  </div>
+  <div class="rejilla-anime">
+    {% for anime in top %}
+      {% include "anime/_tarjeta.html" %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="seccion banda-tienda">
+  <div>
+    <p class="etiqueta">Tienda Nakama</p>
+    <h2>Lleva tu fanatismo más allá de la pantalla</h2>
+    <p class="texto-suave">Figuras, manga, ropa y accesorios seleccionados. La tienda es un apartado independiente de la cartelera.</p>
+  </div>
+  <a class="boton" href="/tienda">Visitar la tienda</a>
+</section>
+{% endblock %}

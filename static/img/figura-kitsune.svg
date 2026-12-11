@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="KITSUNE">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c1230"/>
+      <stop offset="1" stop-color="#0c0918"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="42%" r="55%">
+      <stop offset="0" stop-color="#ff5c8a" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ff5c8a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#fondo)"/>
+  <rect width="800" height="600" fill="url(#halo)"/>
+  <g opacity="0.18" stroke="#7c5cff" stroke-width="2">
+    <path d="M0 120h800M0 480h800M120 0v600M680 0v600"/>
+  </g>
+  <path d="M400 180c-90 0-150 60-150 130 0 90 60 150 150 150s150-60 150-150c0-70-60-130-150-130z" fill="none" stroke="#ff5c8a" stroke-width="8"/>
+  <path d="M330 290l40 25-40 25M470 290l-40 25 40 25" fill="none" stroke="#7c5cff" stroke-width="10" stroke-linecap="round"/>
+  <text x="70" y="545" font-family="Segoe UI, Arial, sans-serif" font-size="120" font-weight="800" fill="#ff5c8a" opacity="0.22">狐</text>
+  <text x="730" y="535" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="22" letter-spacing="8" fill="#7c5cff">KITSUNE</text>
+  <text x="70" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="18" letter-spacing="6" fill="#b9b0d6">NAKAMA STORE</text>
+</svg>

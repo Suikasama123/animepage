@@ -1,0 +1,71 @@
+Probando http://127.0.0.1:5000
+
+OK    · Portada de la cartelera responde 200
+OK    · La portada muestra el anime destacado
+OK    · La portada muestra la agenda semanal
+OK    · La cartelera lista los títulos sembrados
+OK    · La ficha de anime muestra sus episodios
+OK    · La ficha integra el comando de ani-cli
+OK    · El reproductor HTML5 responde 200
+OK    · Un título próximo no muestra episodios
+OK    · La API pública expone la cartelera con comandos de ani-cli
+OK    · La tienda mantiene el catálogo de productos
+OK    · Cabecera X-Content-Type-Options
+OK    · Cabecera X-Frame-Options
+OK    · Content-Security-Policy activa
+OK    · Búsqueda con intento de inyección SQL no rompe la aplicación
+OK    · Detalle de producto responde 200
+OK    · POST sin token CSRF se rechaza (400/403/422)
+OK    · Registro de cliente y paso obligatorio de TOTP
+OK    · La pantalla de TOTP expone la clave de enrolamiento
+OK    · TOTP activado e inicio de sesión completado
+OK    · La cuenta autenticada muestra sus datos
+OK    · El cliente guarda un título en Mi lista
+OK    · Mi lista muestra el título guardado
+OK    · El cliente marca un episodio como visto
+OK    · Mi lista refleja el progreso guardado
+OK    · Guardar en Mi lista sin sesión/CSRF se rechaza
+OK    · Cliente sin privilegios recibe 403 en /admin
+OK    · Producto agregado al carrito
+OK    · El carrito muestra el producto
+OK    · Checkout crea el pedido
+OK    · La respuesta no expone el campo cifrado
+OK    · El pedido aparece en Mis pedidos
+OK    · Dirección y teléfono del pedido están cifrados en la base
+OK    · Existen credenciales de administrador sembradas
+OK    · Login de administrador con contraseña + TOTP
+OK    · Admin /admin responde 200
+OK    · Admin /admin/anime responde 200
+OK    · Admin /admin/productos responde 200
+OK    · Admin /admin/productos/nuevo responde 200
+OK    · Admin /admin/pedidos responde 200
+OK    · Admin /admin/usuarios responde 200
+OK    · Admin /admin/usuarios/nuevo responde 200
+OK    · Admin /admin/auditoria responde 200
+OK    · Admin /admin/auditoria/export.csv responde 200
+OK    · La auditoría registra el login y el registro de prueba
+OK    · Admin /admin/anime responde 200
+OK    · Administrador cambia la portada destacada
+OK    · La portada pública refleja el cambio
+OK    · Administrador oculta un título
+OK    · Un título oculto deja de estar disponible en la cartelera
+OK    · El título vuelve a publicarse
+OK    · La portada vuelve al título destacado original
+OK    · Administrador crea un producto
+OK    · El producto nuevo aparece en el catálogo público
+OK    · Vendedor/administrador cambia pedido a pagado
+OK    · Transición pagado → enviado permitida
+OK    · Transición enviado → entregado permitida
+OK    · Administrador crea un usuario
+OK    · El usuario nuevo aparece en la gestión de usuarios
+OK    · Vendedor accede a gestión de productos
+OK    · Vendedor accede a la gestión de la cartelera
+OK    · Vendedor no accede a gestión de usuarios
+OK    · Vendedor no accede a auditoría
+OK    · Auditor accede a auditoría
+OK    · Auditor no modifica productos
+OK    · Auditor no modifica la cartelera
+OK    · Cierre de sesión correcto
+OK    · Tras salir, la cuenta redirige al login
+
+67/67 comprobaciones correctas

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>{% block titulo %}Nakama Store{% endblock %} · Nakama Store</title>
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/estilos.css">
+  <script src="/static/js/copiar.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="barra-superior">
+    <div class="contenedor barra-contenido">
+      <a class="marca" href="/" aria-label="Nakama Store, inicio">
+        <span class="marca-icono" aria-hidden="true">N</span>
+        <span class="marca-texto">Nakama<strong>Store</strong></span>
+      </a>
+
+      <nav class="navegacion" aria-label="Navegación principal">
+        <a href="/cartelera">Cartelera</a>
+        <a href="/como-ver">Cómo ver</a>
+        {% if usuario_actual %}<a href="/mi-lista">Mi lista</a>{% endif %}
+        <a href="/tienda">Tienda</a>
+        <a href="/carrito" class="enlace-carrito">
+          Carrito
+          {% if carrito_cantidad %}<span class="contador" aria-label="{{ carrito_cantidad }} artículos">{{ carrito_cantidad }}</span>{% endif %}
+        </a>
+        {% if usuario_actual %}
+          <a href="/mis-pedidos">Mis pedidos</a>
+          {% if usuario_actual.rol in ['vendedor', 'administrador', 'auditor'] %}
+            <a href="/admin">Panel</a>
+          {% endif %}
+          <a href="/auth/cuenta">Mi cuenta</a>
+          <form method="post" action="/auth/logout" class="form-en-linea">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" class="boton-enlace">Salir</button>
+          </form>
+        {% else %}
+          <a href="/auth/login">Ingresar</a>
+          <a class="boton boton-pequeno" href="/auth/registro">Crear cuenta</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor principal">
+    {% if mensajes %}
+      <div class="avisos" role="status">
+        {% for mensaje in mensajes %}
+          <div class="aviso aviso-{{ mensaje.tipo }}">{{ mensaje.texto }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block contenido %}{% endblock %}
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-contenido">
+      <div>
+        <strong>Nakama Store</strong> · Cultura anime y manga ·
+        <a href="/como-ver">cómo ver con ani-cli</a>
+      </div>
+      <div class="pie-meta">
+        Proyecto académico · Seguridad Informática (IS3013) · 2026
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

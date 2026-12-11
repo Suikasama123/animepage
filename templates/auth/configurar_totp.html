@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block titulo %}Configurar TOTP{% endblock %}
+{% block contenido %}
+<div class="dos-columnas">
+  <section class="tarjeta">
+    <p class="etiqueta">Segundo factor obligatorio</p>
+    <h1>Configure su aplicación autenticadora</h1>
+    <ol class="lista-pasos">
+      <li>Instale una aplicación TOTP en su teléfono.</li>
+      <li>Escanee el código QR o ingrese la clave manual.</li>
+      <li>Escriba el código de 6 dígitos que muestra la aplicación.</li>
+    </ol>
+
+    <div class="qr-caja">
+      <img src="/auth/totp/qr" alt="Código QR para configurar TOTP" width="220" height="220">
+      <div>
+        <p class="ayuda">Clave manual (no la comparta):</p>
+        <code class="clave-totp">{{ secreto }}</code>
+        <p class="ayuda">Emisor: Nakama Store · Tipo: TOTP · 30 s · SHA-1 · 6 dígitos</p>
+      </div>
+    </div>
+
+    <form method="post" action="/auth/totp/configurar" class="formulario">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label for="codigo">Código de verificación</label>
+      <input id="codigo" name="codigo" type="text" inputmode="numeric" pattern="[0-9]{6}"
+             maxlength="6" minlength="6" required autocomplete="one-time-code"
+             class="entrada-codigo" placeholder="000000">
+      <button class="boton" type="submit">Activar segundo factor</button>
+    </form>
+  </section>
+
+  <aside class="tarjeta">
+    <h2>¿Por qué es obligatorio?</h2>
+    <p>Una contraseña filtrada no basta para entrar: sin el código temporal de su dispositivo, el atacante no puede completar el acceso.</p>
+    <ul class="lista-beneficios">
+      <li>El secreto TOTP se guarda cifrado con AES-256-GCM.</li>
+      <li>Cada código sirve una sola vez (protección contra replay).</li>
+      <li>Tras varios códigos erróneos, el intento se cancela.</li>
+    </ul>
+    <div class="aviso aviso-info">
+      Mantenga la hora del teléfono sincronizada automáticamente. Un desfase mayor a 30 segundos impide la verificación.
+    </div>
+  </aside>
+</div>
+{% endblock %}

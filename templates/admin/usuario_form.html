@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block titulo %}Nuevo usuario{% endblock %}
+{% block contenido %}
+<nav class="migas" aria-label="Ruta">
+  <a href="/admin">Panel</a>
+  <span aria-hidden="true">/</span>
+  <a href="/admin/usuarios">Usuarios</a>
+  <span aria-hidden="true">/</span>
+  <span>Nuevo</span>
+</nav>
+
+<section class="tarjeta tarjeta-angosta">
+  <h1>Nuevo usuario</h1>
+  <p class="texto-suave">La cuenta se crea sin segundo factor: el usuario deberá configurar TOTP en su primer ingreso.</p>
+
+  <form method="post" action="/admin/usuarios/nuevo" class="formulario">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+    <label for="nombre">Nombre completo</label>
+    <input id="nombre" name="nombre" maxlength="80" required value="{{ nombre }}">
+
+    <label for="email">Correo electrónico</label>
+    <input id="email" name="email" type="email" maxlength="254" required value="{{ email }}">
+
+    <label for="rol">Rol</label>
+    <select id="rol" name="rol" required>
+      {% for rol in roles %}
+        <option value="{{ rol }}">{{ rol|rol_legible }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="password">Contraseña temporal</label>
+    <input id="password" name="password" type="text" maxlength="128" required autocomplete="off"
+           placeholder="Mínimo 12 caracteres, 3 tipos">
+    <p class="ayuda">Comuníquela por un canal seguro; el usuario deberá cambiarla si así se define en la política.</p>
+
+    <div class="acciones">
+      <a class="boton boton-secundario" href="/admin/usuarios">Cancelar</a>
+      <button class="boton" type="submit">Crear usuario</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

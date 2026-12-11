@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block titulo %}Auditoría{% endblock %}
+{% block contenido %}
+<div class="cabecera-panel">
+  <div>
+    <p class="etiqueta">Trazabilidad</p>
+    <h1>Auditoría</h1>
+    <p class="texto-suave">{{ total }} eventos registrados. Solo lectura para el rol auditor.</p>
+  </div>
+  <div class="acciones">
+    <a class="boton boton-secundario boton-pequeno" href="/admin">Volver al panel</a>
+    <a class="boton boton-pequeno" href="/admin/auditoria/export.csv?accion={{ accion|urlencode }}&actor={{ actor|urlencode }}&desde={{ desde }}&hasta={{ hasta }}">Exportar CSV</a>
+  </div>
+</div>
+
+<form method="get" action="/admin/auditoria" class="tarjeta tarjeta-fina filtros-formulario">
+  <div>
+    <label for="accion">Acción</label>
+    <select id="accion" name="accion">
+      <option value="">Todas</option>
+      {% for valor in acciones %}
+        <option value="{{ valor }}" {% if accion == valor %}selected{% endif %}>{{ valor }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label for="actor">Actor (correo)</label>
+    <input id="actor" name="actor" maxlength="254" value="{{ actor }}" placeholder="usuario@dominio">
+  </div>
+  <div>
+    <label for="desde">Desde</label>
+    <input id="desde" name="desde" type="date" value="{{ desde }}">
+  </div>
+  <div>
+    <label for="hasta">Hasta</label>
+    <input id="hasta" name="hasta" type="date" value="{{ hasta }}">
+  </div>
+  <button class="boton" type="submit">Filtrar</button>
+</form>
+
+<div class="tarjeta">
+  <div class="tabla-scroll">
+    <table class="tabla tabla-auditoria">
+      <thead>
+        <tr><th>Fecha</th><th>Actor</th><th>Acción</th><th>Resultado</th><th>Entidad</th><th>IP</th><th>Detalle</th></tr>
+      </thead>
+      <tbody>
+        {% for evento in eventos %}
+          <tr>
+            <td class="texto-suave">{{ evento.ts|fecha }}</td>
+            <td>{{ evento.actor_email }}</td>
+            <td>{{ evento.accion }}</td>
+            <td><span class="estado estado-resultado-{{ evento.resultado }}">{{ evento.resultado }}</span></td>
+            <td>{% if evento.entidad %}{{ evento.entidad }} #{{ evento.entidad_id }}{% else %}—{% endif %}</td>
+            <td><code>{{ evento.ip }}</code></td>
+            <td class="detalle-auditoria">{{ evento.detalle }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if not eventos %}<p class="texto-suave">No hay eventos con esos filtros.</p>{% endif %}
+</div>
+
+{% if paginas > 1 %}
+  <nav class="paginacion" aria-label="Paginación de auditoría">
+    {% if pagina > 1 %}
+      <a class="boton boton-secundario boton-pequeno" href="/admin/auditoria?accion={{ accion|urlencode }}&actor={{ actor|urlencode }}&desde={{ desde }}&hasta={{ hasta }}&pagina={{ pagina - 1 }}">Anterior</a>
+    {% endif %}
+    <span>Página {{ pagina }} de {{ paginas }}</span>
+    {% if pagina < paginas %}
+      <a class="boton boton-secundario boton-pequeno" href="/admin/auditoria?accion={{ accion|urlencode }}&actor={{ actor|urlencode }}&desde={{ desde }}&hasta={{ hasta }}&pagina={{ pagina + 1 }}">Siguiente</a>
+    {% endif %}
+  </nav>
+{% endif %}
+{% endblock %}

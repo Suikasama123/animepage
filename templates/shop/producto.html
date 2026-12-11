@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block titulo %}{{ producto.nombre }}{% endblock %}
+{% block contenido %}
+<nav class="migas" aria-label="Ruta">
+  <a href="/tienda">Catálogo</a>
+  <span aria-hidden="true">/</span>
+  <a href="/tienda?categoria={{ producto.categoria|urlencode }}">{{ producto.categoria }}</a>
+  <span aria-hidden="true">/</span>
+  <span>{{ producto.nombre }}</span>
+</nav>
+
+<section class="detalle-producto">
+  <div class="detalle-imagen">
+    {% if producto.imagen_url %}
+      <img src="{{ producto.imagen_url }}" alt="Imagen de {{ producto.nombre }}" width="600" height="450">
+    {% else %}
+      <img src="/static/img/placeholder.svg" alt="Sin imagen" width="600" height="450">
+    {% endif %}
+  </div>
+  <div class="detalle-info">
+    <p class="producto-categoria">{{ producto.categoria }}</p>
+    <h1>{{ producto.nombre }}</h1>
+    <p class="precio precio-grande">{{ producto.precio_centavos|precio }}</p>
+    <p class="descripcion-larga">{{ producto.descripcion }}</p>
+
+    {% if producto.stock > 0 %}
+      <p class="etiqueta-stock">Disponible · {{ producto.stock }} unidades</p>
+      <form method="post" action="/carrito/agregar" class="form-agregar form-agregar-grande">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="producto_id" value="{{ producto.id }}">
+        <input type="hidden" name="volver" value="/producto/{{ producto.id }}">
+        <label for="cantidad">Cantidad</label>
+        <select id="cantidad" name="cantidad">
+          {% for n in range(1, 11) %}
+            {% if n <= producto.stock %}<option value="{{ n }}">{{ n }}</option>{% endif %}
+          {% endfor %}
+        </select>
+        <button class="boton" type="submit">Agregar al carrito</button>
+      </form>
+    {% else %}
+      <p class="etiqueta-stock agotado">Agotado por el momento</p>
+    {% endif %}
+
+    <ul class="lista-beneficios">
+      <li>Pago contra entrega o transferencia bancaria.</li>
+      <li>Datos personales cifrados en la base de datos.</li>
+      <li>Envíos nacionales e internacionales.</li>
+    </ul>
+  </div>
+</section>
+
+{% if relacionados %}
+<section class="seccion">
+  <h2>También te puede interesar</h2>
+  <div class="rejilla-productos rejilla-compacta">
+    {% for otro in relacionados %}
+      <article class="tarjeta-producto">
+        <a class="producto-imagen" href="/producto/{{ otro.id }}">
+          {% if otro.imagen_url %}
+            <img src="{{ otro.imagen_url }}" alt="Imagen de {{ otro.nombre }}" loading="lazy" width="400" height="300">
+          {% else %}
+            <img src="/static/img/placeholder.svg" alt="Sin imagen" loading="lazy" width="400" height="300">
+          {% endif %}
+        </a>
+        <div class="producto-cuerpo">
+          <h3><a href="/producto/{{ otro.id }}">{{ otro.nombre }}</a></h3>
+          <p class="precio">{{ otro.precio_centavos|precio }}</p>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

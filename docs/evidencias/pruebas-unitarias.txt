@@ -1,0 +1,57 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.18s
+     Running unittests src/lib.rs (target/debug/build/nakama-store/6f07252e32fac714/out/nakama_store-6f07252e32fac714)
+
+running 8 tests
+test security::pruebas::politica_de_contrasenas ... ok
+test crypto::pruebas::aad_impide_mover_campos ... ok
+test crypto::pruebas::ida_y_vuelta ... ok
+test security::pruebas::formato_dinero ... ok
+test security::pruebas::redireccion_solo_interna ... ok
+test totp::pruebas::genera_y_valida_codigo ... ok
+test totp::pruebas::rechaza_formatos_invalidos ... ok
+test security::pruebas::valida_correo_y_telefono ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/backup.rs (target/debug/build/nakama-store/842ab59bc22cea2e/out/backup-842ab59bc22cea2e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/codigo-totp.rs (target/debug/build/nakama-store/001ef277213138b9/out/codigo_totp-001ef277213138b9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/generar-secretos.rs (target/debug/build/nakama-store/28ae8f59fdb84220/out/generar_secretos-28ae8f59fdb84220)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/nakama-store/33bd0c1ee0ff4cbd/out/nakama_store-33bd0c1ee0ff4cbd)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/probar_fuente.rs (target/debug/build/nakama-store/1a880d99502ba337/out/probar_fuente-1a880d99502ba337)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/seed.rs (target/debug/build/nakama-store/6da0e3e620cf5a82/out/seed-6da0e3e620cf5a82)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests nakama_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

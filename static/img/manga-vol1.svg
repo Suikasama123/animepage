@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="MANGA">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e1b2a"/>
+      <stop offset="1" stop-color="#0c0918"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="42%" r="55%">
+      <stop offset="0" stop-color="#56e0d0" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#56e0d0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#fondo)"/>
+  <rect width="800" height="600" fill="url(#halo)"/>
+  <g opacity="0.18" stroke="#3b82f6" stroke-width="2">
+    <path d="M0 120h800M0 480h800M120 0v600M680 0v600"/>
+  </g>
+  <rect x="255" y="190" width="290" height="230" rx="10" fill="none" stroke="#56e0d0" stroke-width="8"/>
+  <path d="M400 200v210M275 235h95M275 275h95M430 235h95M430 275h95" stroke="#3b82f6" stroke-width="7" stroke-linecap="round"/>
+  <text x="70" y="545" font-family="Segoe UI, Arial, sans-serif" font-size="120" font-weight="800" fill="#56e0d0" opacity="0.22">漫画</text>
+  <text x="730" y="535" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="22" letter-spacing="8" fill="#3b82f6">MANGA</text>
+  <text x="70" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="18" letter-spacing="6" fill="#b9b0d6">NAKAMA STORE</text>
+</svg>

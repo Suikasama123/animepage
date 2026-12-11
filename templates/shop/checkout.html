@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block titulo %}Confirmar pedido{% endblock %}
+{% block contenido %}
+<nav class="migas" aria-label="Ruta">
+  <a href="/carrito">Carrito</a>
+  <span aria-hidden="true">/</span>
+  <span>Confirmar pedido</span>
+</nav>
+
+<h1>Confirmar pedido</h1>
+<p class="texto-suave">Los precios y el stock se verifican nuevamente en el servidor al confirmar. No solicitamos números de tarjeta.</p>
+
+<div class="dos-columnas">
+  <section class="tarjeta">
+    <h2>Datos de entrega</h2>
+    <form method="post" action="/checkout" class="formulario">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+      <label for="direccion">Dirección de envío</label>
+      <textarea id="direccion" name="direccion" rows="3" maxlength="200" required
+                placeholder="Calle, número, ciudad">{{ direccion }}</textarea>
+      <p class="ayuda">Se almacena cifrada (AES-256-GCM) y solo la ven usted y el personal autorizado.</p>
+
+      <label for="telefono">Teléfono de contacto</label>
+      <input id="telefono" name="telefono" type="tel" maxlength="25" required
+             value="{{ telefono }}" placeholder="+1 555 0100" autocomplete="tel">
+      <p class="ayuda">También se almacena cifrado. Se usa únicamente para coordinar la entrega.</p>
+
+      <label for="notas">Notas para la entrega (opcional)</label>
+      <textarea id="notas" name="notas" rows="2" maxlength="300"
+                placeholder="Horario preferido, referencia, etc.">{{ notas }}</textarea>
+
+      <div class="aviso aviso-info">
+        <strong>Pago:</strong> contra entrega o transferencia bancaria coordinada. Nakama Store nunca pide datos de tarjeta por este sitio.
+      </div>
+
+      <button class="boton boton-ancho" type="submit">Confirmar pedido</button>
+    </form>
+  </section>
+
+  <aside class="tarjeta resumen">
+    <h2>Resumen</h2>
+    <ul class="lista-resumen">
+      {% for item in items %}
+        <li>
+          <span>{{ item.producto.nombre }} × {{ item.cantidad }}</span>
+          <span>{{ item.subtotal_centavos|precio }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+    <p class="total-resumen"><span>Total</span><strong>{{ total|precio }}</strong></p>
+    <p class="ayuda">Al confirmar se descuenta el stock de forma transaccional.</p>
+    <a class="boton-enlace" href="/carrito">Volver al carrito</a>
+  </aside>
+</div>
+{% endblock %}

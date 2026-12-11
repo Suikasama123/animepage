@@ -1,0 +1,12 @@
+<article class="tarjeta-anime">
+  <a class="anime-poster" href="/anime/{{ anime.id }}">
+    <img src="{{ anime.imagen_url }}" alt="Póster de {{ anime.titulo }}" loading="lazy" width="400" height="600">
+    {% if anime.puntuacion > 0 %}<span class="anime-nota">★ {{ anime.puntuacion }}</span>{% endif %}
+    <span class="anime-insignia {% if anime.estado == 'En emisión' %}insignia-emision{% elif anime.estado == 'Finalizado' %}insignia-finalizado{% else %}insignia-proximo{% endif %}">{{ anime.estado }}</span>
+  </a>
+  <div class="anime-cuerpo">
+    <h3><a href="/anime/{{ anime.id }}">{{ anime.titulo }}</a></h3>
+    <p class="anime-meta">{{ anime.temporada }}{% if anime.episodios > 0 %} · {{ anime.episodios }} eps{% endif %}</p>
+    <p class="anime-generos-texto">{{ anime.generos }}</p>
+  </div>
+</article>

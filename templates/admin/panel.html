@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block titulo %}Panel{% endblock %}
+{% block contenido %}
+<div class="cabecera-panel">
+  <div>
+    <p class="etiqueta">Panel interno</p>
+    <h1>Hola, {{ usuario_actual.nombre }}</h1>
+    <p class="texto-suave">Rol activo: <strong>{{ usuario_actual.rol|rol_legible }}</strong>. Cada acción queda registrada en la auditoría.</p>
+  </div>
+  <nav class="menu-admin" aria-label="Secciones administrativas">
+    {% if usuario_actual.rol in ['vendedor', 'administrador'] %}
+      <a class="boton boton-secundario boton-pequeno" href="/admin/anime">Cartelera</a>
+      <a class="boton boton-secundario boton-pequeno" href="/admin/productos">Productos</a>
+      <a class="boton boton-secundario boton-pequeno" href="/admin/pedidos">Pedidos</a>
+    {% endif %}
+    {% if usuario_actual.rol == 'administrador' %}
+      <a class="boton boton-secundario boton-pequeno" href="/admin/usuarios">Usuarios</a>
+    {% endif %}
+    {% if usuario_actual.rol in ['administrador', 'auditor'] %}
+      <a class="boton boton-secundario boton-pequeno" href="/admin/auditoria">Auditoría</a>
+    {% endif %}
+  </nav>
+</div>
+
+<div class="metricas">
+  <div class="metrica"><span class="metrica-valor">{{ metricas.productos }}</span><span class="metrica-etiqueta">Productos activos</span></div>
+  <div class="metrica"><span class="metrica-valor">{{ metricas.pendientes }}</span><span class="metrica-etiqueta">Pedidos pendientes</span></div>
+  <div class="metrica"><span class="metrica-valor">{{ metricas.usuarios }}</span><span class="metrica-etiqueta">Usuarios activos</span></div>
+  <div class="metrica"><span class="metrica-valor">{{ metricas.eventos }}</span><span class="metrica-etiqueta">Eventos auditados hoy</span></div>
+</div>
+
+<div class="dos-columnas">
+  <section class="tarjeta">
+    <h2>Últimos pedidos</h2>
+    {% if ultimos_pedidos %}
+      <div class="tabla-scroll">
+        <table class="tabla">
+          <thead><tr><th>Referencia</th><th>Cliente</th><th>Estado</th><th>Total</th></tr></thead>
+          <tbody>
+            {% for pedido in ultimos_pedidos %}
+              <tr>
+                <td><a href="/pedido/{{ pedido.referencia }}">{{ pedido.referencia }}</a></td>
+                <td class="texto-suave">{{ pedido.cliente_email }}</td>
+                <td><span class="estado estado-{{ pedido.estado }}">{{ pedido.estado|estado_legible }}</span></td>
+                <td>{{ pedido.total_centavos|precio }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="texto-suave">Todavía no hay pedidos.</p>
+    {% endif %}
+  </section>
+
+  <section class="tarjeta">
+    <h2>Actividad reciente</h2>
+    <ul class="lista-eventos">
+      {% for evento in ultimos_eventos %}
+        <li>
+          <span class="evento-hora">{{ evento.ts|fecha }}</span>
+          <strong>{{ evento.accion }}</strong>
+          <span class="evento-actor">{{ evento.actor_email }}</span>
+          <span class="estado estado-resultado-{{ evento.resultado }}">{{ evento.resultado }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}
