@@ -1,8 +1,10 @@
 # Plan de respuesta a incidentes de seguridad
 
-**Nakama Store S.R.L.**
+**AniVerse S.R.L.**
 
-**Versión:** 1.0 · **Fecha:** 11 de diciembre de 2026 · **Aprobación:** Dirección
+**Versión:** 2.0 · **Fecha:** 14 de diciembre de 2026 · **Autor:** Carlos Daniel Ochoa Molina
+
+Plan propuesto para aprobación por Dirección. Las responsabilidades corresponden a funciones de la organización simulada y no a integrantes del equipo académico.
 
 **Referencia:** NIST SP 800-61r3 · ISO/IEC 27001:2022 (5.24–5.28, 8.16) · NIST CSF 2.0 (RS, RC)
 
@@ -10,7 +12,7 @@
 
 ## 1. Propósito
 
-Definir cómo Nakama Store S.R.L. detecta, analiza, contiene, erradica y recupera incidentes de seguridad, y cómo aprende de ellos. El plan busca reducir el tiempo de exposición, preservar la evidencia, cumplir las obligaciones de notificación y mantener la confianza de los clientes.
+Definir cómo AniVerse S.R.L. detecta, analiza, contiene, erradica y recupera incidentes de seguridad, y cómo aprende de ellos. El plan busca reducir el tiempo de exposición, preservar la evidencia, cumplir las obligaciones de notificación y mantener la confianza de los clientes.
 
 ## 2. Alcance
 
@@ -157,14 +159,13 @@ La severidad puede subir si hay datos personales, clientes afectados, impacto re
 5. Revisar otros formularios y plantillas.
 6. Añadir pruebas de regresión.
 
-### 7.5 Abuso o caída del proxy de video
+### 7.5 Interrupción de catálogo, imágenes o reproducción (R-15, R-17, R-22)
 
-1. Verificar el estado de la fuente y de los espejos.
-2. Aplicar límite por IP y pausar el endpoint si hay abuso.
-3. Revisar logs de resolución y errores 5xx.
-4. Informar la alternativa ani-cli.
-5. Contactar al proveedor si corresponde.
-6. Evaluar un CDN o almacenamiento autorizado a futuro.
+1. Operaciones registra hora, alcance, título y síntoma. Distinguir búsquedas de Miruro, portadas de AniList y listas, pistas o segmentos de la CDN. No adjuntar URLs temporales ni datos de cuenta.
+2. Si el fallo afecta solo a un tercero, conservar tienda, biblioteca y cuentas disponibles. Si hay indicios de exposición de datos, involucrar a Seguridad y aplicar el apartado 7.2.
+3. Informar qué función está afectada. Ofrecer la selección local; el video independiente requiere un MP4 autorizado. El cliente de terminal no garantiza otro proveedor.
+4. Contactar al proveedor correspondiente y registrar la respuesta. Contenido valida la autorización antes de reanudar la distribución.
+5. Verificar búsqueda, imagen, inicio y avance del episodio con audio integrado y separado. Registrar tiempo de recuperación y comunicar el cierre.
 
 ### 7.6 Pérdida o corrupción de la base
 

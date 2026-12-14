@@ -13,9 +13,9 @@ use tower_http::services::ServeDir;
 use tower_http::trace::TraceLayer;
 use tower_sessions::{cookie::Key, cookie::SameSite, Expiry, MemoryStore, SessionManagerLayer};
 
-use nakama_store::config::Config;
-use nakama_store::state::{AppState, RateLimiter};
-use nakama_store::{db, routes, templates};
+use aniverse::config::Config;
+use aniverse::state::{AppState, RateLimiter};
+use aniverse::{db, routes, templates};
 
 async fn cabeceras_seguridad(
     axum::extract::State(state): axum::extract::State<AppState>,
@@ -82,8 +82,8 @@ async fn cabeceras_seguridad(
     cabeceras.insert(
         header::CONTENT_SECURITY_POLICY,
         HeaderValue::from_static(
-            "default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; \
-             script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; \
+            "default-src 'self'; img-src 'self' data: https://s4.anilist.co; media-src 'self' blob:; style-src 'self'; \
+             script-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; \
              frame-ancestors 'none'",
         ),
     );
@@ -102,7 +102,7 @@ async fn cabeceras_seguridad(
 
 fn construir_router(state: AppState, clave_firma: Key) -> Router {
     let sesiones = SessionManagerLayer::new(MemoryStore::default())
-        .with_name("nakama_sesion")
+        .with_name("aniverse_sesion")
         .with_secure(state.config.cookie_secure)
         .with_http_only(true)
         .with_same_site(SameSite::Lax)
@@ -114,7 +114,19 @@ fn construir_router(state: AppState, clave_firma: Key) -> Router {
     Router::new()
         // Cartelera de anime (sección principal)
         .route("/", get(routes::anime::inicio))
+        .route("/api/online", get(routes::anime::buscar_online))
+        .route("/api/catalogo", get(routes::anime::catalogo))
+        .route("/api/online/:id", get(routes::anime::episodios_online))
+        .route("/api/online/:id/:ep", get(routes::anime::online))
+        .route("/media/:clave/:indice", get(routes::anime::recurso))
+        .route("/pista/:clave/:indice", get(routes::anime::pista))
         .route("/cartelera", get(routes::anime::cartelera))
+        .route("/anime", get(routes::anime::cartelera))
+        .route("/anime/online/:id", get(routes::anime::detalle_online))
+        .route(
+            "/anime/online/:id/episodio/:ep",
+            get(routes::anime::reproductor_online),
+        )
         .route("/anime/:anime_id", get(routes::anime::detalle))
         .route(
             "/anime/:anime_id/episodio/:numero",
@@ -258,7 +270,7 @@ async fn preparar() -> Result<(AppState, Key), Box<dyn std::error::Error>> {
     tracing_subscriber::fmt()
         .with_env_filter(
             tracing_subscriber::EnvFilter::try_from_default_env()
-                .unwrap_or_else(|_| "nakama_store=info,tower_http=info".into()),
+                .unwrap_or_else(|_| "aniverse=info,tower_http=info".into()),
         )
         .init();
 
@@ -272,7 +284,7 @@ async fn preparar() -> Result<(AppState, Key), Box<dyn std::error::Error>> {
         env: Arc::new(templates::crear_entorno()),
         config: Arc::new(config),
         limite: Arc::new(RateLimiter::new(true)),
-        fuente: Arc::new(nakama_store::anime_fuente::AnimeFuente::nuevo()?),
+        fuente: Arc::new(aniverse::anime_fuente::AnimeFuente::nuevo()?),
     };
     Ok((estado, clave_firma))
 }
@@ -288,12 +300,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         let tls =
             axum_server::tls_rustls::RustlsConfig::from_pem_file(&config.ssl_cert, &config.ssl_key)
                 .await?;
-        tracing::info!("Nakama Store escuchando en https://{addr}");
+        tracing::info!("AniVerse escuchando en https://{addr}");
         axum_server::bind_rustls(addr, tls)
             .serve(app.into_make_service())
             .await?;
     } else {
-        tracing::info!("Nakama Store escuchando en http://{addr}");
+        tracing::info!("AniVerse escuchando en http://{addr}");
         let listener = tokio::net::TcpListener::bind(addr).await?;
         axum::serve(listener, app).await?;
     }

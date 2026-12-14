@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Restaura un respaldo de Nakama Store. Detenga la aplicación antes de usarlo.
+# Restaura un respaldo de AniVerse. Detenga la aplicación antes de usarlo.
 set -euo pipefail
 
 if [[ $# -ne 1 ]]; then
-  echo "Uso: $0 respaldos/nakama-AAAAMMDD-HHMMSS.db" >&2
+  echo "Uso: $0 respaldos/aniverse-AAAAMMDD-HHMMSS.db" >&2
   exit 2
 fi
 
 ORIGEN="$1"
-DESTINO="${DATABASE_PATH:-instance/nakama.db}"
+DESTINO="${DATABASE_PATH:-instance/aniverse.db}"
 SUFIJO="${ORIGEN}.sha256"
 
 if [[ ! -f "$ORIGEN" ]]; then
@@ -21,8 +21,8 @@ if [[ -f "$SUFIJO" ]]; then
   (cd "$(dirname "$ORIGEN")" && sha256sum -c "$(basename "$SUFIJO")")
 fi
 
-if pgrep -f 'target/(debug|release)/nakama-store' >/dev/null 2>&1; then
-  echo "Detenga la aplicación antes de restaurar (pgrep nakama-store)." >&2
+if pgrep -f 'target/(debug|release)/aniverse' >/dev/null 2>&1; then
+  echo "Detenga la aplicación antes de restaurar (pgrep aniverse)." >&2
   exit 1
 fi
 

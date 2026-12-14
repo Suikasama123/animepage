@@ -7,5 +7,5 @@
   </defs>
   <rect width="64" height="64" rx="14" fill="#120e23"/>
   <rect x="4" y="4" width="56" height="56" rx="12" fill="url(#g)"/>
-  <path d="M19 46V18h6l14 19V18h6v28h-6L25 27v19z" fill="#120e23"/>
+  <path d="M14 48 28 15h8l14 33h-9l-3-8H26l-3 8zM29 33h6l-3-9z" fill-rule="evenodd" fill="#120e23"/>
 </svg>

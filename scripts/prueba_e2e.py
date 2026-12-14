@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prueba de extremo a extremo contra una instancia local de Nakama Store.
+"""Prueba de extremo a extremo contra una instancia local de AniVerse.
 
 Uso:
     python3 scripts/prueba_e2e.py [http://127.0.0.1:5000]
@@ -114,7 +114,7 @@ def main() -> int:
     comprobar("K-On!" in portada.text, "La portada muestra el anime destacado")
     comprobar("Agenda semanal" in portada.text, "La portada muestra la agenda semanal")
 
-    cartelera = publica.get(f"{BASE}/cartelera", timeout=10)
+    cartelera = publica.get(f"{BASE}/cartelera?local=1", timeout=10)
     comprobar(cartelera.status_code == 200 and "Frieren" in cartelera.text, "La cartelera lista los títulos sembrados")
 
     # Inyección SQL: la carga debe tratarse como texto, no devolver todo el catálogo.
@@ -134,7 +134,7 @@ def main() -> int:
 
     ficha = publica.get(f"{BASE}/anime/1", timeout=10)
     comprobar(ficha.status_code == 200 and "Episodios" in ficha.text, "La ficha de anime muestra sus episodios")
-    comprobar("ani-cli" in ficha.text, "La ficha integra el comando de ani-cli")
+    comprobar('href="/anime/1/episodio/1"' in ficha.text and "aniverse://" not in ficha.text, "La ficha abre el episodio en la web")
 
     reproductor = publica.get(f"{BASE}/anime/1/episodio/1", timeout=10)
     comprobar(reproductor.status_code == 200 and "<video" in reproductor.text, "El reproductor HTML5 responde 200")
@@ -255,7 +255,7 @@ def main() -> int:
     comprobar(pedidos.status_code == 200 and "NK-" in pedidos.text, "El pedido aparece en Mis pedidos")
 
     # Verificación directa del cifrado en reposo.
-    base_datos = Path("instance/nakama.db")
+    base_datos = Path("instance/aniverse.db")
     if base_datos.exists():
         with sqlite3.connect(base_datos) as conexion:
             fila = conexion.execute(
@@ -272,7 +272,7 @@ def main() -> int:
         )
 
     cuentas = credenciales_demo()
-    admin = cuentas.get("admin@nakamastore.example")
+    admin = cuentas.get("admin@aniverse.example")
     comprobar(admin is not None, "Existen credenciales de administrador sembradas")
     if admin:
         sesion_admin = requests.Session()
@@ -377,8 +377,8 @@ def main() -> int:
             comprobar(correo_vendedor in usuarios.text, "El usuario nuevo aparece en la gestión de usuarios")
 
             # RBAC: el vendedor no administra usuarios ni auditoría.
-            vendedor = cuentas.get("vendedor@nakamastore.example")
-            auditor = cuentas.get("auditor@nakamastore.example")
+            vendedor = cuentas.get("vendedor@aniverse.example")
+            auditor = cuentas.get("auditor@aniverse.example")
             if vendedor:
                 sesion_vendedor = requests.Session()
                 if login(sesion_vendedor, vendedor["email"], vendedor["password"], vendedor["totp"]):

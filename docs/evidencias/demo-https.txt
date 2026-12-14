@@ -1,0 +1,10 @@
+HTTPS 200 · HSTS · Secure · /
+HTTPS 200 · HSTS · Secure · /cartelera
+HTTPS 200 · HSTS · Secure · /cartelera?local=1
+HTTPS 200 · HSTS · Secure · /anime/1
+HTTPS 200 · HSTS · Secure · /anime/1/episodio/1
+HTTPS 200 · HSTS · Secure · /tienda
+HTTPS 200 · HSTS · Secure · /auth/login
+HTTPS 200 · HSTS · Secure · /auth/registro
+Copia recuperada · SHA-256 e integridad correctos · coincidencia de totales
+Usuarios, anime, productos y episodios: (4, 13, 8, 494)

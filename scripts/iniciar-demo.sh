@@ -4,17 +4,17 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 if ! curl -fsS -m 2 http://127.0.0.1:5000/ >/dev/null 2>&1; then
-  echo "Iniciando Nakama Store…"
-  nohup setsid ./target/debug/nakama-store > /tmp/nakama-store.log 2>&1 < /dev/null &
+  echo "Iniciando AniVerse…"
+  nohup setsid ./target/debug/aniverse > /tmp/aniverse.log 2>&1 < /dev/null &
   sleep 2
 fi
 
 if ! curl -fsS -m 2 http://127.0.0.1:5000/ >/dev/null 2>&1; then
-  echo "No se pudo iniciar la aplicación. Revise /tmp/nakama-store.log" >&2
+  echo "No se pudo iniciar la aplicación. Revise /tmp/aniverse.log" >&2
   exit 1
 fi
 
-LOG=/tmp/nakama-serveo.log
+LOG=/tmp/aniverse-serveo.log
 : > "$LOG"
 nohup setsid ssh -o StrictHostKeyChecking=no \
   -o UserKnownHostsFile=/tmp/opencode/known_hosts_serveo \
@@ -37,7 +37,7 @@ fi
 
 printf '%s\n' "$URL" > instance/tunel-url.txt
 echo
-echo "Nakama Store en ejecución:"
+echo "AniVerse en ejecución:"
 echo "  Local:  http://127.0.0.1:5000"
 echo "  Público: $URL"
 echo

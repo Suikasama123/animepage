@@ -62,6 +62,41 @@ dependencies = [
 ]
 
 [[package]]
+name = "aniverse"
+version = "0.1.0"
+dependencies = [
+ "aes-gcm",
+ "argon2",
+ "axum",
+ "axum-server",
+ "base64 0.22.1",
+ "chrono",
+ "data-encoding",
+ "dotenvy",
+ "getrandom",
+ "hmac",
+ "minijinja",
+ "qrcode",
+ "regex",
+ "reqwest",
+ "rustls",
+ "serde",
+ "serde_json",
+ "sha1",
+ "sha2",
+ "sqlx",
+ "subtle",
+ "thiserror 2.0.21",
+ "time",
+ "tokio",
+ "tower-http",
+ "tower-sessions",
+ "tracing",
+ "tracing-subscriber",
+ "urlencoding",
+]
+
+[[package]]
 name = "arc-swap"
 version = "1.9.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1078,41 +1113,6 @@ dependencies = [
  "libc",
  "wasi",
  "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "nakama-store"
-version = "0.1.0"
-dependencies = [
- "aes-gcm",
- "argon2",
- "axum",
- "axum-server",
- "base64 0.22.1",
- "chrono",
- "data-encoding",
- "dotenvy",
- "getrandom",
- "hmac",
- "minijinja",
- "qrcode",
- "regex",
- "reqwest",
- "rustls",
- "serde",
- "serde_json",
- "sha1",
- "sha2",
- "sqlx",
- "subtle",
- "thiserror 2.0.21",
- "time",
- "tokio",
- "tower-http",
- "tower-sessions",
- "tracing",
- "tracing-subscriber",
- "urlencoding",
 ]
 
 [[package]]

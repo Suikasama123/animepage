@@ -2,8 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="author" content="Carlos Daniel Ochoa Molina">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Documento final · Nakama Store</title>
+<title>Documento final · AniVerse</title>
 <style>
 :root { color-scheme: light; }
 * { box-sizing: border-box; }
@@ -75,21 +76,34 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 .portada .subtitulo { font-size: 1.25rem; color: #334155; }
 .portada .datos { margin-top: 2.5em; color: #475569; font-size: 0.95rem; line-height: 2; }
 .portada .nota { margin-top: 2.5em; font-size: 0.8rem; color: #64748b; }
-.salto { page-break-before: always; }
 @page {
   size: A4;
   margin: 18mm 15mm 20mm;
+  @bottom-left { content: "AniVerse   /   UPB   ·   IS3012   ·   II-2026"; font: 9pt sans-serif; color: #475569; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 9pt sans-serif; color: #475569; }
 }
+@page:first { @bottom-left { content: none; } @bottom-right { content: none; } }
 @media print {
-  body { max-width: none; padding: 0; font-size: 10.5pt; }
+  body { max-width: none; padding: 0; font-size: 10.5pt; overflow-wrap: anywhere; }
   h1 { font-size: 20pt; page-break-before: always; }
   h1:first-of-type, .portada h1 { page-break-before: avoid; }
   h2 { font-size: 15pt; }
   h3 { font-size: 12pt; }
-  table { font-size: 8.3pt; }
+  table { font-size: 8.3pt; line-height: 1.35; }
+  th, td { padding: 4px; }
+  th, td { overflow-wrap: normal; }
+  td code { overflow-wrap: anywhere; }
+  td.identificador { white-space: nowrap; }
+  .anexo { break-before: page; }
+  .anexo > h1 { margin-top: 0; page-break-before: avoid; }
+  .aprobacion { break-inside: avoid; }
+  pre { white-space: pre-wrap; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  hr { display: none; }
+  .referencias p { padding-left: 1.27cm; text-indent: -1.27cm; line-height: 2; }
   tr, img, pre, blockquote { page-break-inside: avoid; }
   a { color: inherit; text-decoration: none; }
-  .portada { min-height: 92vh; page-break-after: always; }
+  .portada { min-height: 237mm; page-break-after: always; margin-bottom: 0; }
   .no-print { display: none; }
 }
 </style>
@@ -97,48 +111,34 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <body>
 
 <section class="portada">
-  <p class="marca">NAKAMA STORE S.R.L.</p>
-  <h1>Plataforma segura de streaming de anime y comercio electrónico</h1>
-  <p class="subtitulo">Informe técnico de seguridad informática</p>
+  <p class="marca">UNIVERSIDAD PRIVADA BOLIVIANA</p>
+  <h1>AniVerse</h1>
+  <p class="subtitulo">Seguridad de una plataforma de streaming de series y películas con comercio electrónico</p>
+  <p>Aplicación web, análisis de riesgos y políticas de seguridad</p>
   <div class="datos">
-    <div><strong>Asignatura:</strong> Seguridad Informática (IS3013)</div>
-    <div><strong>Proyecto:</strong> Aplicación web segura, análisis de riesgos y políticas</div>
-    <div><strong>Versión:</strong> 1.0</div>
-    <div><strong>Fecha:</strong> 11 de diciembre de 2026</div>
-    <div><strong>Demostración:</strong> 17 de diciembre de 2026</div>
+    <div><strong>Autor:</strong> Carlos Daniel Ochoa Molina</div>
+    <div>danielochoa1@upb.edu</div>
+    <div><strong>Asignatura:</strong> Seguridad Informática · IS3012 · II-2026</div>
+    <div><strong>Docente:</strong> PhD(c). Ing. René Fernando Sosa Santos</div>
+    <div>14 de diciembre de 2026 · Versión 2.0</div>
   </div>
-  <p class="nota">Documento imprimible. Incluye informe técnico, políticas de seguridad y plan de respuesta a incidentes.</p>
+  <p class="nota"><a href="https://github.com/Suikasama123/animepage">github.com/Suikasama123/animepage</a></p>
 </section>
-<h1>Nakama Store S.R.L.</h1>
-<h2>Plataforma segura de streaming de anime y comercio electrónico</h2>
-<p><strong>Informe técnico de seguridad informática</strong></p>
-<ul>
-<li><strong>Asignatura:</strong> Seguridad Informática (IS3013)</li>
-<li><strong>Proyecto:</strong> Aplicación web segura y análisis de riesgos</li>
-<li><strong>Versión del documento:</strong> 1.0</li>
-<li><strong>Fecha:</strong> 11 de diciembre de 2026</li>
-<li><strong>Demostración:</strong> 17 de diciembre de 2026</li>
-<li><strong>Entrega:</strong> 16 de diciembre de 2026</li>
-</ul>
-<hr />
 <h2>Resumen ejecutivo</h2>
-<p>Nakama Store S.R.L. es una pequeña empresa dedicada a la difusión de anime y a la venta de productos relacionados. Para su operación se construyó una aplicación web en Rust con el framework Axum, una base de datos SQLite y plantillas HTML renderizadas en el servidor. La plataforma tiene dos secciones: una <strong>cartelera de anime</strong> con reproducción de episodios en el navegador y una <strong>tienda</strong> de merchandising con carrito, pedidos y administración. El sistema reconoce cuatro roles —cliente, vendedor, administrador y auditor— y aplica controles de seguridad en el servidor, no solo en la interfaz.</p>
-<p>El proyecto aplica un ciclo completo de seguridad: inventario de activos, modelado de amenazas STRIDE sobre un diagrama de flujo de datos, análisis y tratamiento de riesgos, implementación de controles, verificación automatizada y definición de políticas alineadas con ISO/IEC 27001:2022 y NIST Cybersecurity Framework 2.0. Entre los controles implementados destacan: hash de contraseñas con Argon2id, autenticación de dos factores TOTP con protección contra reutilización, autorización basada en roles verificada en cada ruta, cifrado AES-256-GCM de datos sensibles con datos asociados, consultas SQL parametrizadas, escape automático de plantillas y Content Security Policy, tokens CSRF con validación de origen, registro de auditoría, límites de intentos, cookies firmadas y HTTPS.</p>
-<p>La verificación incluyó 8 pruebas unitarias, análisis estático con Semgrep y Bandit sin hallazgos pendientes, Clippy sin advertencias, y una suite de extremo a extremo con 67 comprobaciones correctas. También se validó la reproducción real de 12 títulos de anime, incluyendo K-On! y K-On!!, con soporte de <code>Range</code> para pausar, buscar y reanudar. El informe concluye con las limitaciones conocidas, las recomendaciones de mejora y la bibliografía en formato APA.</p>
-<p><strong>Palabras clave:</strong> seguridad web, STRIDE, ISO/IEC 27001, NIST CSF 2.0, Argon2id, TOTP, AES-256-GCM, Rust, Axum.</p>
-<hr />
+<p>Una cuenta de AniVerse vincula preferencias audiovisuales, pedidos y datos de entrega. Este trabajo estudia cómo proteger esa información en una empresa ficticia de video bajo demanda especializada en anime. El sistema combina Rust, Axum y SQLite con reproducción HLS en el navegador. Un diagrama de flujo distingue la cuenta y los pedidos locales de las consultas externas de catálogo, imágenes y medios.</p>
+<p>El análisis STRIDE relaciona 22 escenarios con sus riesgos, tratamientos y responsables. Se implementaron autenticación de dos factores, cuatro roles, cifrado de campos, validación y auditoría. La revisión incluye 11 pruebas unitarias, ocho comprobaciones de páginas HTTPS y una recuperación de datos de demostración. Se distingue la evidencia actual de los informes históricos. La dependencia de terceros limita la continuidad de la reproducción.</p>
+<p><strong>Palabras clave:</strong> streaming, STRIDE, seguridad web, TOTP, ISO/IEC 27001, NIST CSF 2.0.</p>
 <h2>Abstract</h2>
-<p>Nakama Store S.R.L. is a small company that distributes anime and sells related merchandise. This project delivers a secure web application built with Rust, Axum, SQLite, and server-rendered HTML templates. The platform combines an anime catalog with in-browser episode playback and a merchandise store with a shopping cart, orders, and administration. Four roles are supported —customer, salesperson, administrator, and auditor— and every authorization decision is enforced on the server.</p>
-<p>The project follows an end-to-end security process: asset inventory, STRIDE threat modeling over a data-flow diagram, risk analysis and treatment, control implementation, automated verification, and policies aligned with ISO/IEC 27001:2022 and the NIST Cybersecurity Framework 2.0. Implemented controls include Argon2id password hashing, TOTP two-factor authentication with replay protection, role-based access control, AES-256-GCM field encryption with associated data, parameterized SQL, automatic template escaping and Content Security Policy, CSRF tokens with origin validation, audit logging, rate limiting, signed cookies, and HTTPS.</p>
-<p>Verification produced 8 passing unit tests, zero outstanding Semgrep and Bandit findings, a clean Clippy run, and 67 successful end-to-end checks. Real playback was validated for 12 anime titles, including K-On! and K-On!!, with HTTP <code>Range</code> support for seeking and resuming. The report closes with known limitations, improvement recommendations, and an APA reference list.</p>
-<p><strong>Keywords:</strong> web security, STRIDE, ISO/IEC 27001, NIST CSF 2.0, Argon2id, TOTP, AES-256-GCM, Rust, Axum.</p>
-<hr />
+<p>AniVerse is a fictional video-on-demand business that specializes in anime and sells merchandise. A single account connects viewing preferences, orders and shipping details. This study examines how to protect these records while relying on external catalog, artwork and media providers. The application uses Rust, Axum and SQLite and plays HTTP Live Streaming content in a browser.</p>
+<p>A data flow diagram and STRIDE analysis link 22 scenarios to risk treatments and accountable roles. The application implements two-factor authentication, four server-enforced roles, field encryption, input validation and audit logging. Verification included 11 unit tests, eight HTTPS page checks and recovery of a sample database. Earlier reports are distinguished from current evidence. Playback availability remains dependent on third parties.</p>
+<p><strong>Keywords:</strong> video streaming, web security, STRIDE, TOTP, risk management.</p>
 <h2>1. Introducción</h2>
 <h3>1.1 Contexto</h3>
-<p>El entretenimiento digital y el comercio electrónico convergen en plataformas que manejan, en un mismo sistema, datos personales, credenciales, transacciones y contenido multimedia. Esa concentración aumenta el valor para un atacante: una cuenta comprometida puede exponer el historial de pedidos, la dirección de envío, el teléfono y el progreso de visualización del usuario. Además, la reproducción de video introduce dependencias externas y nuevos flujos que deben analizarse con cuidado.</p>
-<p>Nakama Store S.R.L. planteó un escenario realista: una empresa pequeña que necesita operar con recursos limitados, pero que no puede descuidar la seguridad porque administra datos de clientes y pagos. El resultado es una aplicación funcional, no un prototipo de laboratorio: permite registrarse, activar segundo factor, explorar la cartelera, ver episodios, guardar progreso, comprar productos y administrar el catálogo y los pedidos.</p>
+<p>AniVerse S.R.L. es una empresa ficticia de distribución de series y películas bajo demanda. Su primera línea editorial es el anime. Los clientes también pueden comprar artículos físicos. Una misma identidad vincula el progreso de visualización con datos de envío. El problema consiste en dar a cada persona acceso a lo que necesita, preservar la trazabilidad de los pedidos y mantener operativas las funciones locales cuando un proveedor deja de responder.</p>
+<p>Roku Staff (2024) comunicó dos incidentes de acceso a cuentas con credenciales procedentes de otros servicios. En menos de 400 casos se registraron compras no autorizadas. El antecedente motiva el segundo factor y la revisión de eventos de cuenta y pedido en AniVerse (R-01 y R-09). Roku aclaró que no era el origen de esas credenciales.</p>
+<p>Crunchyroll comunicó que un incidente con un proveedor afectó principalmente información de tickets de atención al cliente (Singh, 2026). La publicación no verificó de manera independiente las cifras atribuidas al responsable. El caso justifica documentar qué terceros intervienen y qué datos reciben (P-09). No se atribuye a AniVerse un sistema de soporte equivalente ni se confunde la exposición de tickets con una filtración de películas.</p>
 <h3>1.2 Objetivos</h3>
-<p><strong>Objetivo general.</strong> Diseñar, implementar y evaluar una aplicación web segura para Nakama Store S.R.L., acompañada de un análisis de riesgos y de políticas de seguridad alineadas con estándares reconocidos.</p>
+<p><strong>Objetivo general.</strong> Diseñar, implementar y evaluar una aplicación web segura para AniVerse S.R.L., acompañada de un análisis de riesgos y de políticas de seguridad alineadas con estándares reconocidos.</p>
 <p><strong>Objetivos específicos.</strong></p>
 <ol>
 <li>Identificar los activos de información y los flujos de datos de la plataforma.</li>
@@ -150,24 +150,24 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <li>Demostrar la reproducción de anime dentro de la aplicación, con una alternativa de respaldo.</li>
 </ol>
 <h3>1.3 Alcance</h3>
-<p>El alcance incluye la aplicación web, su base de datos, los procesos de autenticación y autorización, la tienda, la cartelera, el reproductor, el panel administrativo, la auditoría y los scripts de operación. No incluye la infraestructura física, la red corporativa, un proveedor de pagos real, un sistema de correo transaccional ni un centro de operaciones de seguridad. El contenido de video no se aloja: se resuelve en una fuente pública y se transmite en modo proxy.</p>
+<p>El alcance incluye la aplicación web, su base de datos, los procesos de autenticación y autorización, la tienda, la cartelera, el reproductor, el panel administrativo, la auditoría y los scripts de operación. No incluye la infraestructura física, la red corporativa, un proveedor de pagos real, un sistema de correo transaccional ni un centro de operaciones de seguridad. El video en línea se transmite bajo demanda. Se admite un MP4 local autorizado para episodios registrados, si lo aporta el operador.</p>
 <h3>1.4 Metodología</h3>
 <p>Se combinaron marcos y prácticas complementarias:</p>
 <ul>
-<li><strong>STRIDE</strong> para estructurar las amenazas por categoría.</li>
-<li><strong>ISO/IEC 27001:2022</strong> e <strong>ISO/IEC 27002:2022</strong> para el sistema de gestión y los controles.</li>
-<li><strong>NIST Cybersecurity Framework 2.0</strong> para organizar las funciones de gobernar, identificar, proteger, detectar, responder y recuperar.</li>
-<li><strong>OWASP ASVS 4.0.3</strong> y <strong>OWASP Top 10:2021</strong> como referencia de verificación de seguridad de aplicaciones.</li>
-<li><strong>NIST SP 800-63B</strong> para autenticación, <strong>RFC 9106</strong> para Argon2, <strong>RFC 6238</strong> para TOTP y <strong>NIST SP 800-38D</strong> para AES-GCM.</li>
-<li><strong>NIST SP 800-61r3</strong> para la respuesta a incidentes.</li>
+<li><strong>STRIDE</strong> (Shostack, 2014) para estructurar las amenazas por categoría.</li>
+<li><strong>ISO/IEC 27001:2022</strong> e <strong>ISO/IEC 27002:2022</strong> (International Organization for Standardization [ISO], 2022a, 2022b) para el sistema de gestión y los controles.</li>
+<li><strong>NIST Cybersecurity Framework 2.0</strong> (National Institute of Standards and Technology [NIST], 2024) para organizar las funciones de gobernar, identificar, proteger, detectar, responder y recuperar.</li>
+<li><strong>OWASP ASVS 4.0.3</strong> y <strong>OWASP Top 10:2021</strong> (OWASP Foundation, 2021a, 2021b) como referencia de verificación de seguridad de aplicaciones.</li>
+<li><strong>Criptografía y transporte:</strong> Argon2 (Biryukov et al., 2021), TOTP (M’Raihi et al., 2011), AES-GCM (Dworkin, 2007) y TLS (Rescorla, 2018).</li>
+<li><strong>NIST SP 800-61r3</strong> (Nelson et al., 2025) para la respuesta a incidentes.</li>
 </ul>
 <p>El trabajo se organizó en cinco etapas: (1) caso y activos, (2) modelado y riesgos, (3) diseño e implementación, (4) verificación y evidencia, (5) políticas y respuesta a incidentes.</p>
 <hr />
 <h2>2. Caso de estudio y activos</h2>
 <h3>2.1 Descripción del negocio</h3>
-<p>Nakama Store S.R.L. ofrece dos experiencias integradas:</p>
+<p>AniVerse S.R.L. ofrece dos experiencias integradas:</p>
 <ol>
-<li><strong>Cartelera de anime (sección principal).</strong> Catálogo con búsqueda, filtros por género y estado, ficha de cada título, lista de episodios, reproducción en el navegador, progreso por usuario y lista personal.</li>
+<li><strong>Streaming.</strong> La cartelera en línea permite buscar títulos y navegar por estado. La selección local añade género, agenda, progreso y lista personal. Las fichas y los episodios tienen páginas propias.</li>
 <li><strong>Tienda (sección secundaria).</strong> Catálogo de productos, detalle, carrito, checkout, historial de pedidos, cancelación y panel de administración con gestión de productos, pedidos, usuarios y auditoría.</li>
 </ol>
 <p>Los roles definidos son:</p>
@@ -218,7 +218,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 </thead>
 <tbody>
 <tr>
-<td>A-01</td>
+<td class="identificador">A-01</td>
 <td>Código fuente y binarios</td>
 <td>Lógica de negocio, controles y configuración compilada</td>
 <td>Medio</td>
@@ -227,7 +227,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>Desarrollo</td>
 </tr>
 <tr>
-<td>A-02</td>
+<td class="identificador">A-02</td>
 <td>Secretos de aplicación</td>
 <td><code>SECRET_KEY</code>, claves AES y clave de TOTP</td>
 <td>Alto</td>
@@ -236,7 +236,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>Operaciones</td>
 </tr>
 <tr>
-<td>A-03</td>
+<td class="identificador">A-03</td>
 <td>Credenciales de usuarios</td>
 <td>Correo, hash Argon2id, estado de bloqueo</td>
 <td>Alto</td>
@@ -245,7 +245,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>Operaciones</td>
 </tr>
 <tr>
-<td>A-04</td>
+<td class="identificador">A-04</td>
 <td>Secretos TOTP</td>
 <td>Semillas de segundo factor, cifradas en reposo</td>
 <td>Alto</td>
@@ -254,7 +254,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>Operaciones</td>
 </tr>
 <tr>
-<td>A-05</td>
+<td class="identificador">A-05</td>
 <td>Datos personales</td>
 <td>Nombre, correo, teléfono y dirección de envío</td>
 <td>Alto</td>
@@ -263,7 +263,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>Operaciones</td>
 </tr>
 <tr>
-<td>A-06</td>
+<td class="identificador">A-06</td>
 <td>Pedidos y transacciones</td>
 <td>Productos, cantidades, totales, estado e historial</td>
 <td>Alto</td>
@@ -272,7 +272,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>Negocio</td>
 </tr>
 <tr>
-<td>A-07</td>
+<td class="identificador">A-07</td>
 <td>Catálogo y metadatos de anime</td>
 <td>Títulos, sinopsis, episodios, pósteres</td>
 <td>Bajo</td>
@@ -281,7 +281,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>Contenido</td>
 </tr>
 <tr>
-<td>A-08</td>
+<td class="identificador">A-08</td>
 <td>Progreso y Mi lista</td>
 <td>Preferencias y avance de cada usuario</td>
 <td>Medio</td>
@@ -290,7 +290,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>Usuario</td>
 </tr>
 <tr>
-<td>A-09</td>
+<td class="identificador">A-09</td>
 <td>Registros de auditoría</td>
 <td>Evidencia de accesos y cambios</td>
 <td>Alto</td>
@@ -299,7 +299,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>Auditoría</td>
 </tr>
 <tr>
-<td>A-10</td>
+<td class="identificador">A-10</td>
 <td>Base de datos y respaldos</td>
 <td>SQLite, WAL y copias de seguridad</td>
 <td>Alto</td>
@@ -308,7 +308,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>Operaciones</td>
 </tr>
 <tr>
-<td>A-11</td>
+<td class="identificador">A-11</td>
 <td>Infraestructura y sesiones</td>
 <td>Proceso, memoria de sesiones, certificados</td>
 <td>Medio</td>
@@ -317,7 +317,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>Operaciones</td>
 </tr>
 <tr>
-<td>A-12</td>
+<td class="identificador">A-12</td>
 <td>Reputación y continuidad</td>
 <td>Confianza del cliente y operación del negocio</td>
 <td>Alto</td>
@@ -326,13 +326,40 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>Dirección</td>
 </tr>
 <tr>
-<td>A-13</td>
+<td class="identificador">A-13</td>
 <td>Fuente externa de video</td>
 <td>Disponibilidad y legalidad del contenido</td>
 <td>Bajo</td>
 <td>Medio</td>
 <td>Alto</td>
-<td>Tercero</td>
+<td>Contenido</td>
+</tr>
+<tr>
+<td class="identificador">A-14</td>
+<td>Manifiestos y pistas HLS</td>
+<td>Listas temporales e índices de segmentos en memoria</td>
+<td>Medio</td>
+<td>Alto</td>
+<td>Alto</td>
+<td>Operaciones</td>
+</tr>
+<tr>
+<td class="identificador">A-15</td>
+<td>Imágenes y conexión externa</td>
+<td>Portadas y banners, solicitudes del navegador a AniList</td>
+<td>Medio</td>
+<td>Medio</td>
+<td>Bajo</td>
+<td>Contenido</td>
+</tr>
+<tr>
+<td class="identificador">A-16</td>
+<td>Biblioteca local</td>
+<td>Archivos autorizados opcionales, separados de SQLite</td>
+<td>Bajo</td>
+<td>Alto</td>
+<td>Medio</td>
+<td>Contenido</td>
 </tr>
 </tbody>
 </table>
@@ -340,7 +367,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <p>Los requisitos se derivaron del caso y de la consigna académica:</p>
 <ul>
 <li><strong>RQS-01.</strong> Las contraseñas deben almacenarse con un algoritmo de hash lento y salado; nunca en claro ni con hash rápido.</li>
-<li><strong>RQS-02.</strong> Debe existir un segundo factor TOTP obligatorio para las cuentas administrativas y ofrecido a todos los usuarios.</li>
+<li><strong>RQS-02.</strong> Toda cuenta debe configurar TOTP antes de completar el ingreso. La consulta del catálogo es pública.</li>
 <li><strong>RQS-03.</strong> La autorización debe verificar el rol en el servidor para cada operación sensible.</li>
 <li><strong>RQS-04.</strong> Al menos un campo sensible debe cifrarse en la base de datos con una clave fuera de ella.</li>
 <li><strong>RQS-05.</strong> Todo el tráfico debe viajar por HTTPS en la demostración pública.</li>
@@ -398,6 +425,11 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>Resolución y proxy de video</td>
 </tr>
 <tr>
+<td>Multimedia</td>
+<td>HTML5, hls.js 1.7.5 y HLS nativo</td>
+<td>Pistas de audio y video, selección de calidad</td>
+</tr>
+<tr>
 <td>Observabilidad</td>
 <td>tracing + auditoría en SQLite</td>
 <td>Logs y evidencia de acciones</td>
@@ -412,27 +444,75 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <p>La aplicación sigue una arquitectura en capas: rutas, servicios de seguridad, acceso a datos y plantillas. Las rutas no confían en el navegador: vuelven a comprobar sesión, rol, CSRF, propiedad del recurso y estado del pedido.</p>
 <h3>3.2 Diagrama de flujo de datos</h3>
 <p><img src="dfd-nivel-1.svg" alt="Diagrama de flujo de datos de nivel 1" /></p>
-<p><strong>Descripción de los flujos.</strong></p>
-<ul>
-<li><strong>F0.</strong> El usuario interactúa con el navegador mediante HTTPS.</li>
-<li><strong>F1.</strong> Las credenciales y el código TOTP se envían al proceso de autenticación.</li>
-<li><strong>F2.</strong> El navegador solicita páginas, recursos estáticos y el flujo de video.</li>
-<li><strong>F3.</strong> El carrito y el checkout envían datos del pedido.</li>
-<li><strong>F4.</strong> La autenticación entrega la identidad y el rol al resto de procesos.</li>
-<li><strong>F5.</strong> La cartelera valida la sesión para guardar progreso y Mi lista.</li>
-<li><strong>F6.</strong> La administración valida el rol antes de modificar catálogo, pedidos o usuarios.</li>
-<li><strong>F7.</strong> Las consultas llegan a SQLite de forma parametrizada.</li>
-<li><strong>F8.</strong> Los pedidos y la auditoría se escriben en la base.</li>
-<li><strong>F9.</strong> El servidor resuelve la URL temporal del episodio en la fuente externa.</li>
-<li><strong>F10.</strong> El servidor transmite el MP4 al navegador, reenviando <code>Range</code>, sin almacenarlo.</li>
-</ul>
+<p><strong>Lectura del DFD.</strong> Las flechas representan intercambios lógicos. D1 incluye la tabla de auditoría. D2 es volátil; no forma parte del respaldo.</p>
+<table>
+<thead>
+<tr>
+<th>Flujo</th>
+<th>Origen y destino</th>
+<th>Datos y finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>Navegador ↔ P1</td>
+<td>Ingreso, enrolamiento TOTP y cookie de sesión por HTTPS</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Navegador ↔ P2</td>
+<td>Búsqueda, ficha, progreso local, manifiestos y segmentos</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Navegador ↔ P3</td>
+<td>Carrito, datos de envío y confirmación del pedido</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Personal ↔ P4</td>
+<td>Administración y consulta de bitácora según rol</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>P1–P4 ↔ D1</td>
+<td>Cuentas, selección, productos, pedidos y acciones auditadas mediante SQLx</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>P1 y P2 ↔ D2</td>
+<td>Sesiones y cachés temporales de fichas y listas</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>P2 ↔ Miruro</td>
+<td>Consulta por título, estado, cursor e identificador de episodio</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>P2 ↔ CDN</td>
+<td>Listas de video y audio, fragmentos bajo demanda</td>
+</tr>
+<tr>
+<td>F9</td>
+<td>Navegador ↔ AniList</td>
+<td>Solicitud directa de imagen. El tercero recibe metadatos de conexión</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>D3 → P2</td>
+<td>MP4 opcional con lectura por intervalos para la selección local</td>
+</tr>
+<tr>
+<td>F11</td>
+<td>D1 → D4</td>
+<td>Copia SQLite consistente y resumen SHA-256</td>
+</tr>
+</tbody>
+</table>
 <h3>3.3 Límites de confianza</h3>
-<ol>
-<li><strong>Internet / navegador.</strong> Todo dato proveniente del cliente es no confiable. Se valida tipo, longitud, rango y formato; el HTML se escapa.</li>
-<li><strong>Servidor de aplicación.</strong> Aquí se aplican autenticación, autorización, CSRF, cifrado y auditoría. La base de datos y las claves son activos separados.</li>
-<li><strong>Terceros.</strong> AnimeHeaven es una dependencia externa. Solo se aceptan URL HTTPS del dominio permitido; los hosts se rotan entre espejos conocidos y el contenido no se persiste.</li>
-</ol>
-<hr />
+<p>El navegador presenta la interfaz. El servidor comprueba identidad, permisos, propiedad y reglas del pedido. SQLite y las copias quedan bajo custodia de Operaciones; las claves se conservan por separado. Miruro y las CDN no participan en la autenticación ni en la compra. Las portadas se descargan desde el navegador y constituyen un flujo distinto del video. La integración multimedia se basa en el mecanismo de consulta de ani-cli y en hls.js (pystardust, s. f.; video-dev, s. f.).</p>
 <h2>4. Modelado de amenazas con STRIDE</h2>
 <h3>4.1 Método</h3>
 <p>Para cada elemento del DFD se identificaron amenazas y se evaluó su relevancia. La tabla siguiente resume las amenazas significativas, su categoría STRIDE, el riesgo asociado y el control principal. Los riesgos se detallan en la sección 5.</p>
@@ -449,156 +529,180 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 </thead>
 <tbody>
 <tr>
-<td>AM-01</td>
+<td class="identificador">AM-01</td>
 <td>Spoofing</td>
 <td>P1 Autenticación</td>
 <td>Relleno de credenciales o contraseña filtrada</td>
-<td>R-01</td>
+<td class="identificador">R-01</td>
 <td>Argon2id, política, bloqueo, TOTP, rate limit</td>
 </tr>
 <tr>
-<td>AM-02</td>
+<td class="identificador">AM-02</td>
 <td>Spoofing</td>
 <td>P1 TOTP</td>
 <td>Reutilización de un código válido interceptado</td>
-<td>R-02</td>
+<td class="identificador">R-02</td>
 <td>Paso TOTP persistido, ventana corta, cifrado</td>
 </tr>
 <tr>
-<td>AM-03</td>
+<td class="identificador">AM-03</td>
 <td>Spoofing</td>
 <td>Sesión</td>
 <td>Robo o fijación de cookie de sesión</td>
-<td>R-03</td>
+<td class="identificador">R-03</td>
 <td>Cookie firmada, HttpOnly, SameSite, versión de sesión</td>
 </tr>
 <tr>
-<td>AM-04</td>
+<td class="identificador">AM-04</td>
 <td>Tampering</td>
 <td>D1 SQLite</td>
 <td>Inyección SQL en filtros o formularios</td>
-<td>R-04</td>
+<td class="identificador">R-04</td>
 <td>Consultas parametrizadas, sin concatenación</td>
 </tr>
 <tr>
-<td>AM-05</td>
+<td class="identificador">AM-05</td>
 <td>Tampering</td>
 <td>Plantillas</td>
 <td>XSS reflejado o almacenado</td>
-<td>R-05</td>
+<td class="identificador">R-05</td>
 <td>Autoescape, CSP, sanitización de texto</td>
 </tr>
 <tr>
-<td>AM-06</td>
+<td class="identificador">AM-06</td>
 <td>Tampering</td>
 <td>Formularios</td>
 <td>CSRF en compra, progreso o administración</td>
-<td>R-06</td>
+<td class="identificador">R-06</td>
 <td>Token por sesión, comparación constante, Origin</td>
 </tr>
 <tr>
-<td>AM-07</td>
+<td class="identificador">AM-07</td>
 <td>Tampering</td>
 <td>P3 Tienda</td>
 <td>Manipulación de precio, cantidad o rol</td>
-<td>R-07</td>
+<td class="identificador">R-07</td>
 <td>Recálculo en servidor, validación, RBAC</td>
 </tr>
 <tr>
-<td>AM-08</td>
+<td class="identificador">AM-08</td>
 <td>Tampering</td>
-<td>D2 Auditoría</td>
+<td>D1 Auditoría</td>
 <td>Alteración o borrado de evidencia</td>
-<td>R-08</td>
+<td class="identificador">R-08</td>
 <td>Acceso restringido, auditoría de acciones, CSV seguro</td>
 </tr>
 <tr>
-<td>AM-09</td>
+<td class="identificador">AM-09</td>
 <td>Repudiation</td>
 <td>P3/P4</td>
 <td>Usuario niega haber realizado una acción</td>
-<td>R-09</td>
+<td class="identificador">R-09</td>
 <td>Registro con actor, IP, UA, fecha y entidad</td>
 </tr>
 <tr>
-<td>AM-10</td>
+<td class="identificador">AM-10</td>
 <td>Information disclosure</td>
 <td>D1 SQLite</td>
 <td>Lectura de direcciones, teléfonos o TOTP en claro</td>
-<td>R-10</td>
+<td class="identificador">R-10</td>
 <td>AES-256-GCM con AAD, claves en entorno</td>
 </tr>
 <tr>
-<td>AM-11</td>
+<td class="identificador">AM-11</td>
 <td>Information disclosure</td>
 <td>A-02 Secretos</td>
 <td>Claves versionadas o accesibles</td>
-<td>R-11</td>
+<td class="identificador">R-11</td>
 <td><code>.env</code>, <code>.gitignore</code>, permisos 600, generación</td>
 </tr>
 <tr>
-<td>AM-12</td>
+<td class="identificador">AM-12</td>
 <td>Information disclosure</td>
 <td>Errores</td>
 <td>Mensajes con SQL, rutas o stack traces</td>
-<td>R-12</td>
+<td class="identificador">R-12</td>
 <td>Páginas genéricas, detalle solo en logs</td>
 </tr>
 <tr>
-<td>AM-13</td>
+<td class="identificador">AM-13</td>
 <td>Information disclosure</td>
 <td>Proxy de video</td>
 <td>SSRF hacia servicios internos</td>
-<td>R-13</td>
+<td class="identificador">R-13</td>
 <td>Lista de hosts, HTTPS, sin redirecciones arbitrarias</td>
 </tr>
 <tr>
-<td>AM-14</td>
+<td class="identificador">AM-14</td>
 <td>Denial of service</td>
 <td>P1 Login</td>
 <td>Fuerza bruta o bloqueo de cuentas</td>
-<td>R-14</td>
+<td class="identificador">R-14</td>
 <td>Rate limit, bloqueo temporal, mensajes genéricos</td>
 </tr>
 <tr>
-<td>AM-15</td>
+<td class="identificador">AM-15</td>
 <td>Denial of service</td>
 <td>P2 Streaming</td>
 <td>Abuso de ancho de banda o agotamiento de conexiones</td>
-<td>R-15</td>
+<td class="identificador">R-15</td>
 <td>Límite por IP, timeout, caché de URL</td>
 </tr>
 <tr>
-<td>AM-16</td>
+<td class="identificador">AM-16</td>
 <td>Denial of service</td>
-<td>D1 SQLite</td>
-<td>Bloqueos o consultas costosas</td>
-<td>R-16</td>
-<td>Índices, WAL, límites de página, body limit</td>
+<td>D1 y D4</td>
+<td>Pérdida o corrupción de la base</td>
+<td class="identificador">R-16</td>
+<td>Copia consistente, verificación y recuperación</td>
 </tr>
 <tr>
-<td>AM-17</td>
-<td>Elevation of privilege</td>
-<td>P4 Admin</td>
-<td>Ruta administrativa sin verificación de rol</td>
-<td>R-17</td>
-<td><code>requerir_rol</code> en servidor</td>
+<td class="identificador">AM-17</td>
+<td>Denial of service</td>
+<td>P2, F7 y F8</td>
+<td>Interrupción del catálogo o de una pista</td>
+<td class="identificador">R-17</td>
+<td>Selección local y aviso de disponibilidad</td>
 </tr>
 <tr>
-<td>AM-18</td>
+<td class="identificador">AM-18</td>
 <td>Elevation of privilege</td>
 <td>Pedidos</td>
 <td>IDOR sobre pedidos de otro usuario</td>
-<td>R-18</td>
+<td class="identificador">R-18</td>
 <td>Referencia no secuencial y verificación de dueño</td>
 </tr>
 <tr>
-<td>AM-19</td>
+<td class="identificador">AM-19</td>
 <td>Elevation of privilege</td>
 <td>Formularios</td>
 <td>Asignación masiva de rol o estado</td>
-<td>R-19</td>
+<td class="identificador">R-19</td>
 <td>Campos permitidos y listas blancas</td>
+</tr>
+<tr>
+<td class="identificador">AM-20</td>
+<td>Denial of service</td>
+<td>D1, F5</td>
+<td>Saturación de consultas</td>
+<td class="identificador">R-20</td>
+<td>Paginación, índices y WAL</td>
+</tr>
+<tr>
+<td class="identificador">AM-21</td>
+<td>Elevation of privilege</td>
+<td>P4, F4</td>
+<td>Acción administrativa fuera del rol</td>
+<td class="identificador">R-21</td>
+<td>Autorización en servidor y registro</td>
+</tr>
+<tr>
+<td class="identificador">AM-22</td>
+<td>Information disclosure</td>
+<td>A-15, F9</td>
+<td>Tercero recibe metadatos de navegación</td>
+<td class="identificador">R-22</td>
+<td>Control de referencia y transparencia</td>
 </tr>
 </tbody>
 </table>
@@ -636,15 +740,15 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td><strong>5</strong></td>
 <td></td>
 <td></td>
-<td>R-14</td>
-<td>R-01</td>
+<td class="identificador">R-14</td>
+<td class="identificador">R-01</td>
 <td></td>
 </tr>
 <tr>
 <td><strong>4</strong></td>
 <td></td>
-<td></td>
-<td>R-12</td>
+<td class="identificador">R-22</td>
+<td class="identificador">R-12</td>
 <td>R-05, R-06, R-07, R-17</td>
 <td></td>
 </tr>
@@ -652,7 +756,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td><strong>3</strong></td>
 <td></td>
 <td></td>
-<td>R-09</td>
+<td>R-09, R-20</td>
 <td>R-02, R-03, R-08, R-15, R-18</td>
 <td>R-04, R-10, R-11, R-13</td>
 </tr>
@@ -661,8 +765,8 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td></td>
 <td></td>
 <td></td>
-<td>R-19</td>
-<td>R-16</td>
+<td class="identificador">R-19</td>
+<td>R-16, R-21</td>
 </tr>
 <tr>
 <td><strong>1</strong></td>
@@ -690,7 +794,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 </thead>
 <tbody>
 <tr>
-<td>R-01</td>
+<td class="identificador">R-01</td>
 <td>Credenciales débiles o filtradas permiten acceso</td>
 <td>5</td>
 <td>4</td>
@@ -700,7 +804,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>4</td>
 </tr>
 <tr>
-<td>R-02</td>
+<td class="identificador">R-02</td>
 <td>Reutilización o phishing de código TOTP</td>
 <td>3</td>
 <td>4</td>
@@ -710,7 +814,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>6</td>
 </tr>
 <tr>
-<td>R-03</td>
+<td class="identificador">R-03</td>
 <td>Secuestro o fijación de sesión</td>
 <td>3</td>
 <td>4</td>
@@ -720,7 +824,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>4</td>
 </tr>
 <tr>
-<td>R-04</td>
+<td class="identificador">R-04</td>
 <td>Inyección SQL</td>
 <td>3</td>
 <td>5</td>
@@ -730,7 +834,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>2</td>
 </tr>
 <tr>
-<td>R-05</td>
+<td class="identificador">R-05</td>
 <td>XSS reflejado o almacenado</td>
 <td>4</td>
 <td>4</td>
@@ -740,7 +844,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>4</td>
 </tr>
 <tr>
-<td>R-06</td>
+<td class="identificador">R-06</td>
 <td>CSRF en operaciones de estado</td>
 <td>4</td>
 <td>4</td>
@@ -750,7 +854,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>3</td>
 </tr>
 <tr>
-<td>R-07</td>
+<td class="identificador">R-07</td>
 <td>Manipulación de precio, cantidad o rol</td>
 <td>4</td>
 <td>4</td>
@@ -760,7 +864,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>3</td>
 </tr>
 <tr>
-<td>R-08</td>
+<td class="identificador">R-08</td>
 <td>Alteración o insuficiencia de auditoría</td>
 <td>3</td>
 <td>4</td>
@@ -770,7 +874,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>6</td>
 </tr>
 <tr>
-<td>R-09</td>
+<td class="identificador">R-09</td>
 <td>Repudio de acciones</td>
 <td>3</td>
 <td>3</td>
@@ -780,7 +884,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>3</td>
 </tr>
 <tr>
-<td>R-10</td>
+<td class="identificador">R-10</td>
 <td>Fuga de datos sensibles en reposo</td>
 <td>3</td>
 <td>5</td>
@@ -790,7 +894,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>5</td>
 </tr>
 <tr>
-<td>R-11</td>
+<td class="identificador">R-11</td>
 <td>Secretos en código o repositorio</td>
 <td>3</td>
 <td>5</td>
@@ -800,7 +904,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>3</td>
 </tr>
 <tr>
-<td>R-12</td>
+<td class="identificador">R-12</td>
 <td>Divulgación por mensajes de error</td>
 <td>4</td>
 <td>3</td>
@@ -810,7 +914,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>2</td>
 </tr>
 <tr>
-<td>R-13</td>
+<td class="identificador">R-13</td>
 <td>SSRF a través del proxy de video</td>
 <td>3</td>
 <td>5</td>
@@ -820,7 +924,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>5</td>
 </tr>
 <tr>
-<td>R-14</td>
+<td class="identificador">R-14</td>
 <td>Fuerza bruta o agotamiento de login</td>
 <td>5</td>
 <td>3</td>
@@ -830,7 +934,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>6</td>
 </tr>
 <tr>
-<td>R-15</td>
+<td class="identificador">R-15</td>
 <td>Abuso de ancho de banda del streaming</td>
 <td>3</td>
 <td>4</td>
@@ -840,27 +944,27 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>8</td>
 </tr>
 <tr>
-<td>R-16</td>
+<td class="identificador">R-16</td>
 <td>Pérdida o corrupción de la base</td>
 <td>2</td>
 <td>5</td>
 <td>Alto</td>
 <td>Mitigar</td>
-<td>Backup, restauración probada, WAL</td>
+<td>Copia, recuperación aislada y WAL</td>
 <td>4</td>
 </tr>
 <tr>
-<td>R-17</td>
+<td class="identificador">R-17</td>
 <td>Caída o cambio de la fuente externa</td>
 <td>4</td>
 <td>4</td>
 <td>Alto</td>
 <td>Aceptar / mitigar</td>
-<td>Caché TTL, espejos, alternativa ani-cli</td>
+<td>Caché temporal, selección y MP4 local opcional</td>
 <td>8</td>
 </tr>
 <tr>
-<td>R-18</td>
+<td class="identificador">R-18</td>
 <td>IDOR sobre pedidos o datos ajenos</td>
 <td>3</td>
 <td>4</td>
@@ -870,7 +974,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>3</td>
 </tr>
 <tr>
-<td>R-19</td>
+<td class="identificador">R-19</td>
 <td>Asignación masiva de campos privilegiados</td>
 <td>2</td>
 <td>4</td>
@@ -879,6 +983,79 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>Structs de formulario y listas blancas</td>
 <td>2</td>
 </tr>
+<tr>
+<td class="identificador">R-20</td>
+<td>Saturación de SQLite</td>
+<td>3</td>
+<td>3</td>
+<td>Medio</td>
+<td>Mitigar</td>
+<td>Paginación, índices y WAL</td>
+<td>6</td>
+</tr>
+<tr>
+<td class="identificador">R-21</td>
+<td>Operación fuera del rol</td>
+<td>2</td>
+<td>5</td>
+<td>Alto</td>
+<td>Mitigar</td>
+<td>Roles permitidos en el servidor y bitácora</td>
+<td>5</td>
+</tr>
+<tr>
+<td class="identificador">R-22</td>
+<td>Metadatos de conexión hacia AniList</td>
+<td>4</td>
+<td>2</td>
+<td>Medio</td>
+<td>Mitigar</td>
+<td>Referencia limitada, informar al usuario</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>Los valores residuales son estimaciones del caso, no frecuencias observadas. La reducción depende de que se mantengan los controles. Por ejemplo, en R-21 se estima una probabilidad residual de 1 y un impacto de 5 por la autorización previa; en R-17 se conserva P=4 y se reduce I a 2 al poder seguir usando pedidos y selección local. El siguiente reparto identifica responsables de tratamiento y políticas aplicables.</p>
+<table>
+<thead>
+<tr>
+<th>Responsable</th>
+<th>Riesgos</th>
+<th>Políticas</th>
+<th>Evidencia o revisión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seguridad</td>
+<td>R-01, R-02, R-03, R-14, R-21</td>
+<td>P-01, P-02, P-03, P-11</td>
+<td>Flujos de cuenta, permisos y revisión de accesos</td>
+</tr>
+<tr>
+<td>Desarrollo</td>
+<td>R-04, R-05, R-06, R-07, R-12, R-18, R-19</td>
+<td>P-02, P-05, P-12</td>
+<td>Cambios en formularios, consultas y reglas de negocio</td>
+</tr>
+<tr>
+<td>Auditoría</td>
+<td>R-08, R-09</td>
+<td>P-06, P-10</td>
+<td>Registro de acciones y conservación de eventos</td>
+</tr>
+<tr>
+<td>Operaciones</td>
+<td>R-10, R-11, R-16, R-20</td>
+<td>P-04, P-07, P-08</td>
+<td>Custodia de claves, respaldo y recuperación</td>
+</tr>
+<tr>
+<td>Contenido y Operaciones</td>
+<td>R-13, R-15, R-17, R-22</td>
+<td>P-07, P-09, P-10</td>
+<td>Inventario de terceros y continuidad del servicio</td>
+</tr>
 </tbody>
 </table>
 <h3>5.4 Tratamiento de los riesgos altos</h3>
@@ -886,8 +1063,8 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <li><strong>R-01 y R-14.</strong> Además del hash y la política, se aplica un límite de intentos por IP y por correo, bloqueo temporal de la cuenta y respuestas que no revelan si el correo existe. El TOTP reduce el impacto de una contraseña comprometida.</li>
 <li><strong>R-04 y R-05.</strong> Todas las consultas usan marcadores <code>?</code>; las plantillas escapan por defecto; la CSP bloquea scripts inline y orígenes externos. Los textos se limitan y normalizan antes de persistirse.</li>
 <li><strong>R-10.</strong> La dirección y el teléfono se cifran antes de insertar el pedido. El descifrado solo ocurre en el detalle del pedido y en el panel autorizado. La autenticación del cifrado incluye el nombre del campo, de modo que un token no puede trasladarse a otro campo.</li>
-<li><strong>R-13.</strong> El proxy no acepta una URL arbitraria del cliente: la construye el servidor a partir de un identificador de episodio y solo permite hosts <code>*.animeheaven.me</code> por HTTPS. Los espejos se rotan, pero siempre dentro del dominio permitido.</li>
-<li><strong>R-17 y R-15.</strong> Se acepta el riesgo residual de la dependencia externa y del ancho de banda porque el proyecto es una demostración académica. Se documenta la alternativa ani-cli y se limita el consumo por IP.</li>
+<li><strong>R-13.</strong> El servidor resuelve los recursos de las listas y valida el destino HTTPS contra los dominios admitidos. El navegador usa claves e índices locales.</li>
+<li><strong>R-17 y R-15.</strong> Operaciones limita solicitudes y mantiene cachés temporales. Si el proveedor falla, la selección local sigue visible; la reproducción independiente requiere un MP4 autorizado.</li>
 </ul>
 <h3>5.5 Riesgos aceptados</h3>
 <table>
@@ -900,14 +1077,14 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 </thead>
 <tbody>
 <tr>
-<td>R-15</td>
+<td class="identificador">R-15</td>
 <td>El video no se aloja y el tráfico es académico</td>
 <td>Si el uso crece o se comercializa, contratar CDN y autenticación de streaming</td>
 </tr>
 <tr>
-<td>R-17</td>
+<td class="identificador">R-17</td>
 <td>La fuente es un tercero sin contrato de nivel de servicio</td>
-<td>Revisar mensualmente disponibilidad y legalidad; mantener ani-cli</td>
+<td>Revisar mensualmente disponibilidad y legalidad; comprobar el material local autorizado</td>
 </tr>
 <tr>
 <td>R-16 (residual)</td>
@@ -931,12 +1108,12 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <tr>
 <td>Hash de contraseñas</td>
 <td>Argon2id con sal aleatoria y parámetros de costo</td>
-<td>R-01</td>
+<td class="identificador">R-01</td>
 </tr>
 <tr>
 <td>Política de contraseñas</td>
 <td>Longitud mínima, variedad, rechazo de claves comunes y datos del usuario</td>
-<td>R-01</td>
+<td class="identificador">R-01</td>
 </tr>
 <tr>
 <td>Segundo factor</td>
@@ -946,7 +1123,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <tr>
 <td>Anti-replay TOTP</td>
 <td>Persistencia del último paso aceptado</td>
-<td>R-02</td>
+<td class="identificador">R-02</td>
 </tr>
 <tr>
 <td>Bloqueo temporal</td>
@@ -956,12 +1133,12 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <tr>
 <td>Sesión</td>
 <td>Cookie firmada, HttpOnly, SameSite=Lax, expiración</td>
-<td>R-03</td>
+<td class="identificador">R-03</td>
 </tr>
 <tr>
 <td>Invalidación</td>
 <td><code>session_version</code> al cambiar contraseña o desactivar cuenta</td>
-<td>R-03</td>
+<td class="identificador">R-03</td>
 </tr>
 <tr>
 <td>Logout</td>
@@ -982,12 +1159,20 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 </thead>
 <tbody>
 <tr>
-<td><code>/admin</code>, <code>/admin/productos</code>, <code>/admin/pedidos</code></td>
-<td>Vendedor, administrador</td>
+<td><code>/admin</code></td>
+<td>Vendedor, administrador y auditor</td>
 </tr>
 <tr>
-<td><code>/admin/usuarios</code>, <code>/admin/auditoria</code></td>
-<td>Administrador, auditor (auditoría solo lectura)</td>
+<td><code>/admin/productos</code>, <code>/admin/pedidos</code></td>
+<td>Vendedor y administrador</td>
+</tr>
+<tr>
+<td><code>/admin/usuarios</code></td>
+<td>Administrador</td>
+</tr>
+<tr>
+<td><code>/admin/auditoria</code></td>
+<td>Administrador y auditor</td>
 </tr>
 <tr>
 <td><code>/admin/anime</code></td>
@@ -1004,7 +1189,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 </tbody>
 </table>
 <h3>6.3 Cifrado de campos</h3>
-<p>Se usa AES-256-GCM con nonce aleatorio de 12 bytes y datos asociados <code>nakama:&lt;campo&gt;:v1</code>. El formato almacenado es <code>v1.&lt;base64(nonce||ciphertext||tag)&gt;</code>. Los campos cifrados son:</p>
+<p>Se usa AES-256-GCM con nonce aleatorio de 12 bytes y datos asociados <code>nakama:&lt;campo&gt;:v1</code> (se conserva el identificador original para compatibilidad con registros anteriores). El formato almacenado es <code>v1.&lt;base64(nonce||ciphertext||tag)&gt;</code>. Los campos cifrados son:</p>
 <ul>
 <li><code>pedidos.direccion_envio_enc</code></li>
 <li><code>pedidos.telefono_enc</code></li>
@@ -1015,7 +1200,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <ul>
 <li>Todas las consultas usan <code>sqlx::query</code> con enlaces <code>?</code>; no se interpola texto en SQL.</li>
 <li>Las plantillas Minijinja escapan HTML por defecto. No se usa <code>|safe</code> con datos de usuario.</li>
-<li>La CSP es <code>default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'</code>.</li>
+<li>La política de contenido permite scripts locales, imágenes de AniList y recursos <code>blob:</code> para el reproductor y su trabajador. Véase <code>src/main.rs</code> para la política completa. Los títulos del catálogo se insertan con <code>textContent</code>.</li>
 <li>Los formularios incluyen token CSRF; el servidor compara en tiempo constante y, si hay <code>Origin</code>, exige que coincida con el <code>Host</code>.</li>
 <li>Los textos se limitan en longitud y se eliminan caracteres de control.</li>
 </ul>
@@ -1024,7 +1209,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <p>La exportación neutraliza celdas que comienzan con <code>=</code>, <code>+</code>, <code>-</code> o <code>@</code> para evitar inyección de fórmulas. El acceso a la auditoría está limitado por rol y las páginas HTML usan <code>Cache-Control: no-store</code>.</p>
 <h3>6.6 Protección de la transmisión</h3>
 <ul>
-<li>En producción/demostración, el tráfico público se publica mediante un túnel HTTPS.</li>
+<li>La demostración se ejecuta sobre HTTPS local con <code>COOKIE_SECURE=true</code>. Un despliegue público requiere un certificado de confianza apropiado.</li>
 <li>La aplicación puede ejecutarse con TLS local mediante <code>USE_TLS=true</code> y certificados en <code>certs/</code>.</li>
 <li><code>FORCE_HTTPS=true</code> redirige las solicitudes HTTP cuando hay un proxy que envía <code>X-Forwarded-Proto</code>.</li>
 <li>Se envía HSTS cuando TLS está activo.</li>
@@ -1049,208 +1234,52 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <li><code>instance/credenciales-demo.txt</code> se genera con permisos 600 y está excluido del repositorio.</li>
 <li>El binario <code>seed</code> permite una siembra limpia con <code>--reset</code> y no se ejecuta en producción.</li>
 </ul>
-<h3>6.9 Reproducción de anime</h3>
-<p>El reproductor no descarga ni almacena el video. El flujo es:</p>
-<ol>
-<li>El navegador solicita <code>/anime/:id/episodio/:n/stream</code>.</li>
-<li>El servidor verifica que el episodio exista en la base.</li>
-<li>El resolver consulta la ficha del título, mapea el número de episodio y obtiene un MP4 firmado.</li>
-<li>Se filtran el GIF de relleno y las URL con error; se generan espejos del mismo token.</li>
-<li>Se reenvía el encabezado <code>Range</code> y se devuelve 206 con <code>Content-Range</code>, <code>Content-Type: video/mp4</code> y <code>Accept-Ranges</code>.</li>
-<li>La URL se memoriza con TTL; si falla, se invalida y se resuelve de nuevo.</li>
-</ol>
-<p>El endpoint valida el host de destino y aplica un límite de peticiones por IP. La página del episodio responde de inmediato y el video carga en segundo plano, por lo que una fuente lenta no bloquea la ficha. Si el video falla, se muestra la alternativa con ani-cli.</p>
-<hr />
+<h3>6.9 Reproducción en el navegador</h3>
+<p>La portada rota hasta cinco recomendaciones. La cartelera externa solicita páginas de hasta 24 títulos por cursor. El usuario abre una ficha y, desde ella, una página de episodio. Rust selecciona la variante de calidad y conserva el grupo de audio de la lista maestra. El navegador recibe rutas locales de pistas y segmentos y carga la pista solicitada. Si el audio ya viene integrado no se ofrece una selección ficticia.</p>
+<p>La selección de SQLite permite guardar progreso. Para sus episodios se prefiere el MP4 local si existe; solo esta opción usa <code>Range</code> sobre el archivo. El reproductor en línea depende de HLS. No es necesario ejecutar un programa de escritorio externo.</p>
 <h2>7. Verificación y evidencias</h2>
-<h3>7.1 Pruebas unitarias</h3>
-<p>Se ejecutó <code>cargo test</code> con 8 pruebas: cifrado y descifrado, rechazo de token alterado, formato de precio, validación de correo y teléfono, política de contraseñas, redirección segura y utilidades de seguridad. Resultado: <strong>8/8 correctas</strong>.</p>
-<p>Evidencia: <code>docs/evidencias/pruebas-unitarias.txt</code>.</p>
-<h3>7.2 Análisis estático</h3>
+<h3>7.1 Resultados de la revisión del 14 de diciembre</h3>
 <table>
 <thead>
 <tr>
-<th>Herramienta</th>
+<th>Comprobación</th>
+<th>Resultado</th>
 <th>Alcance</th>
-<th>Resultado</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Semgrep 1.189.0</td>
-<td>Rust, secretos, scripts</td>
-<td>53 reglas, 91 archivos, <strong>0 hallazgos</strong></td>
+<td>Unitarias de Rust</td>
+<td>11 de 11</td>
+<td>Cifrado, validación, TOTP y conservación de pistas</td>
 </tr>
 <tr>
-<td>Bandit 1.9.4</td>
-<td>Scripts Python</td>
-<td>351 líneas, <strong>0 hallazgos</strong></td>
+<td>Formato y Clippy</td>
+<td>Correctos</td>
+<td>Formato y calidad de compilación; no equivalen a Semgrep</td>
 </tr>
 <tr>
-<td>Clippy 1.100</td>
-<td>Todos los targets</td>
-<td><strong>Sin advertencias</strong></td>
+<td>HTTPS local</td>
+<td>8 de 8 respuestas 200</td>
+<td>Certificado verificado por el cliente, HSTS y atributo Secure</td>
 </tr>
 <tr>
-<td><code>cargo fmt</code></td>
-<td>Formato</td>
-<td><strong>Sin cambios pendientes</strong></td>
+<td>Recuperación</td>
+<td>Copia de prueba abierta y validada</td>
+<td>Base sintética independiente, integridad y comparación de datos</td>
+</tr>
+<tr>
+<td>Reproducción en Firefox</td>
+<td>Señal de audio y video</td>
+<td>Primer episodio de K-On!, Attack on Titan, One Piece y Frieren</td>
 </tr>
 </tbody>
 </table>
-<p>Los tres hallazgos iniciales de Semgrep correspondían al uso de <code>std::env::args</code> en herramientas locales (<code>seed</code>, <code>codigo-totp</code>, <code>probar_fuente</code>), no a entradas de red ni a decisiones de autorización. Se justificaron con comentarios <code>nosemgrep</code> y la exploración posterior quedó en cero. Bandit detectó inicialmente un <code>assert</code> y contraseñas de prueba embebidas en la suite E2E; se reemplazaron por una excepción explícita y por contraseñas aleatorias generadas en tiempo de ejecución.</p>
-<p>Evidencias: <code>docs/evidencias/semgrep.txt</code> y <code>docs/evidencias/bandit.txt</code>.</p>
-<h3>7.3 Pruebas de extremo a extremo</h3>
-<p>La suite <code>scripts/prueba_e2e.py</code> recorre la aplicación con sesiones reales y TOTP calculado. Cubre:</p>
-<ul>
-<li>Portada, cartelera, ficha, reproductor y API pública.</li>
-<li>Registro, enrolamiento TOTP, login, cuenta y logout.</li>
-<li>Mi lista, progreso y persistencia.</li>
-<li>Carrito, checkout, pedido, cancelación y cifrado en la base.</li>
-<li>Login de administrador, panel, productos, pedidos, usuarios y auditoría.</li>
-<li>Control de acceso por rol: vendedor sin usuarios ni auditoría; auditor sin modificaciones.</li>
-<li>Rechazo de CSRF, IDOR y accesos no autenticados.</li>
-</ul>
-<p>Resultado: <strong>67/67 comprobaciones correctas</strong>.</p>
-<p>Evidencia: <code>docs/evidencias/e2e.txt</code>.</p>
-<h3>7.4 Verificación de reproducción</h3>
-<p>Se probaron 12 títulos disponibles, solicitando los primeros 1024 bytes con <code>Range</code>. Todos respondieron <strong>206 Partial Content</strong> con <code>Content-Type: video/mp4</code>.</p>
-<table>
-<thead>
-<tr>
-<th>Título</th>
-<th>Episodio probado</th>
-<th>Resultado</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>K-On!</td>
-<td>1, 2, 3, 13</td>
-<td>206, tamaños 136.463.990 / 140.323.540 / 138.785.642 / 116.498.954 bytes</td>
-</tr>
-<tr>
-<td>K-On!!</td>
-<td>1</td>
-<td>206</td>
-</tr>
-<tr>
-<td>Frieren</td>
-<td>1</td>
-<td>206</td>
-</tr>
-<tr>
-<td>Jujutsu Kaisen</td>
-<td>1</td>
-<td>206</td>
-</tr>
-<tr>
-<td>Demon Slayer</td>
-<td>1</td>
-<td>206</td>
-</tr>
-<tr>
-<td>Attack on Titan</td>
-<td>1</td>
-<td>206</td>
-</tr>
-<tr>
-<td>Chainsaw Man</td>
-<td>1</td>
-<td>206</td>
-</tr>
-<tr>
-<td>SPY x FAMILY</td>
-<td>1</td>
-<td>206</td>
-</tr>
-<tr>
-<td>One Piece</td>
-<td>1</td>
-<td>206</td>
-</tr>
-<tr>
-<td>Solo Leveling</td>
-<td>1</td>
-<td>206</td>
-</tr>
-<tr>
-<td>Dandadan</td>
-<td>1</td>
-<td>206</td>
-</tr>
-<tr>
-<td>My Hero Academia</td>
-<td>1</td>
-<td>206</td>
-</tr>
-</tbody>
-</table>
-<p>También se verificó una búsqueda dentro del episodio 1 de K-On! (<code>Range: bytes=68000000-68001023</code>), que devolvió el fragmento correcto con <code>Content-Range: bytes 68000000-68001023/136463990</code>. Esto confirma que la barra de progreso y el avance funcionan.</p>
-<h3>7.5 Pruebas manuales de seguridad</h3>
-<table>
-<thead>
-<tr>
-<th>Caso</th>
-<th>Resultado esperado</th>
-<th>Resultado</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Acceso a <code>/admin</code> sin sesión</td>
-<td>Redirección a login</td>
-<td>Correcto</td>
-</tr>
-<tr>
-<td>Acceso de vendedor a <code>/admin/usuarios</code></td>
-<td>403 y auditoría</td>
-<td>Correcto</td>
-</tr>
-<tr>
-<td>Acceso de auditor a edición</td>
-<td>403</td>
-<td>Correcto</td>
-</tr>
-<tr>
-<td>POST sin token CSRF</td>
-<td>400/403</td>
-<td>Correcto</td>
-</tr>
-<tr>
-<td>POST con token de otra sesión</td>
-<td>Rechazo</td>
-<td>Correcto</td>
-</tr>
-<tr>
-<td>Pedido de otro usuario</td>
-<td>404/403</td>
-<td>Correcto</td>
-</tr>
-<tr>
-<td>Inyección SQL en búsqueda</td>
-<td>Sin cambio de consulta</td>
-<td>Correcto</td>
-</tr>
-<tr>
-<td>Script en nombre de producto</td>
-<td>Escape HTML</td>
-<td>Correcto</td>
-</tr>
-<tr>
-<td>URL de video externa</td>
-<td>Rechazo por lista de hosts</td>
-<td>Correcto</td>
-</tr>
-<tr>
-<td>Reinicio con secreto faltante</td>
-<td>Falla al iniciar</td>
-<td>Correcto</td>
-</tr>
-</tbody>
-</table>
-<h3>7.6 Limitaciones de la verificación</h3>
-<p>No se ejecutó una prueba de penetración formal ni un escaneo dinámico con ZAP o Burp. No se dispone de un SIEM ni de un WAF. La suite E2E se ejecuta contra el entorno local; la publicación por túnel HTTPS se verificó por separado con pruebas de página, API y streaming. No se midió latencia bajo carga sostenida. Estas limitaciones se retoman en las recomendaciones.</p>
-<hr />
+<p>En One Piece se cambió de japonés a español latino durante la reproducción. La preferencia se aplicó al abrir Frieren. Esta observación de una muestra no garantiza la disponibilidad futura de todos los títulos. La prueba de páginas HTTPS no equivale a reproducir un episodio ni a completar una compra.</p>
+<h3>7.2 Evidencia histórica y límites</h3>
+<p>La carpeta <code>docs/evidencias</code> separa los resultados por alcance. La revisión previa informó 67 comprobaciones E2E correctas y 53 reglas de Semgrep sobre 91 archivos sin hallazgos reportados. Bandit no informó incidencias en los scripts que analizó. La revisión anterior documentó excepciones en herramientas locales y ajustes de datos de prueba. Una excepción no equivale a una corrección. Esos informes preceden a las nuevas rutas y al reproductor actual; no certifican la versión 2.0. Falta acreditar el análisis estático requerido sobre la entrega y renovar la evidencia integral de cuentas, permisos y pedidos.</p>
+<h3>7.3 Recuperación y operación</h3>
+<p><code>backup</code> usa <code>VACUUM INTO</code>, comprueba integridad y calcula SHA-256. La prueba aislada recupera una copia sin alterar el sistema de trabajo. La copia mantiene los campos cifrados; necesita las claves originales. El resumen detecta diferencias, pero no cifra el soporte ni sustituye una firma. La programación, retención y protección integral exigidas por P-08 son objetivos de operación, no resultados de esta prueba.</p>
 <h2>8. Políticas de seguridad</h2>
 <p>Las políticas completas se encuentran en <code>docs/politicas-seguridad.md</code>. Se alinean con los controles del Anexo A de ISO/IEC 27001:2022 y con las funciones de NIST CSF 2.0.</p>
 <table>
@@ -1326,7 +1355,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <tr>
 <td>P-11 Uso aceptable y concienciación</td>
 <td>Reducir el error humano</td>
-<td>7.1, 7.2, 7.3, 8.1</td>
+<td>5.10, 6.3, 8.1</td>
 <td>PR.AT</td>
 </tr>
 <tr>
@@ -1337,7 +1366,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 </tr>
 </tbody>
 </table>
-<p>Cada política define alcance, declaraciones, roles, evidencia, métricas y revisión. La dirección aprueba las políticas y revisa los riesgos aceptados al menos una vez al año o cuando cambie el contexto.</p>
+<p>La sección 5 vincula las políticas con los responsables de tratamiento. Se propone que Dirección revise los riesgos residuales al menos anualmente y ante cambios relevantes. La alineación con los marcos no representa una certificación.</p>
 <hr />
 <h2>9. Plan de respuesta a incidentes</h2>
 <p>El plan completo está en <code>docs/plan-respuesta-incidentes.md</code>. Sigue el ciclo de NIST SP 800-61r3 y se adapta a una empresa pequeña.</p>
@@ -1424,15 +1453,9 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <p>Cada playbook incluye detección, evidencia, contención, erradicación, recuperación, comunicación y criterios de cierre.</p>
 <hr />
 <h2>10. Conclusiones</h2>
-<ol>
-<li><strong>La seguridad se integró en el diseño, no se agregó al final.</strong> El modelado STRIDE y el análisis de riesgos guiaron decisiones concretas: cifrar campos, separar roles, validar en servidor, limitar intentos y auditar acciones.</li>
-<li><strong>Los controles son verificables.</strong> No basta con afirmar que hay RBAC o CSRF: las pruebas E2E demuestran que un vendedor no accede a usuarios, que un auditor no modifica, que un pedido ajeno no se muestra y que un POST sin token se rechaza.</li>
-<li><strong>La defensa en profundidad reduce el impacto.</strong> Argon2id protege las contraseñas, el TOTP añade un factor, el cifrado protege los datos en reposo y la auditoría permite investigar. Ningún control aislado es suficiente.</li>
-<li><strong>La dependencia externa es el eslabón más frágil.</strong> La fuente de video puede caer o cambiar. La caché, la rotación de espejos y la alternativa ani-cli permiten sostener la experiencia, pero no eliminan el riesgo.</li>
-<li><strong>El proyecto es funcional y demostrable.</strong> La cartelera reproduce anime real, la tienda completa el flujo de compra y el panel administrativo opera con roles diferenciados.</li>
-<li><strong>Quedan mejoras claras.</strong> Migrar a PostgreSQL, añadir un proveedor de identidad, integrar análisis de dependencias en CI, desplegar un WAF y automatizar la rotación de claves son los siguientes pasos naturales.</li>
-</ol>
-<hr />
+<p>La cuenta compartida entre streaming y tienda justifica tratar conjuntamente identidad, privacidad y trazabilidad. Exigir TOTP y separar los permisos de venta, administración y auditoría limita las operaciones que dependen de una sola persona. La dirección y el teléfono se protegen por campo y no se confía la determinación del precio al navegador.</p>
+<p>El catálogo puede mostrar un episodio aun cuando su pista de audio no se encuentre disponible. Conservar el grupo de audio al seleccionar una calidad permitió reproducir obras con pistas separadas y cambiar de idioma. El resultado también muestra por qué la continuidad no puede evaluarse solo comprobando que una página responda.</p>
+<p>La principal limitación de la demostración es la dependencia de proveedores sin disponibilidad garantizada. Para operación real, se necesita acreditar la retención y el cifrado integral de respaldos, validar derechos de distribución y actualizar las evidencias cada vez que se publique una versión.</p>
 <h2>11. Recomendaciones</h2>
 <table>
 <thead>
@@ -1496,27 +1519,23 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 </tbody>
 </table>
 <hr />
-<h2>12. Bibliografía</h2>
-<p>Argon2. (2021). <em>RFC 9106: Argon2 memory-hard function for password hashing and proof-of-work applications</em>. Internet Engineering Task Force. https://www.rfc-editor.org/rfc/rfc9106</p>
-<p>Axum. (2024). <em>Axum documentation</em>. https://docs.rs/axum</p>
-<p>Instituto Nacional de Ciberseguridad. (2023). <em>Guía de seguridad en aplicaciones web</em>. INCIBE.</p>
-<p>International Organization for Standardization. (2022). <em>ISO/IEC 27001:2022. Information security, cybersecurity and privacy protection — Information security management systems — Requirements</em>. ISO.</p>
-<p>International Organization for Standardization. (2022). <em>ISO/IEC 27002:2022. Information security, cybersecurity and privacy protection — Information security controls</em>. ISO.</p>
-<p>Menezes, A. J., van Oorschot, P. C., &amp; Vanstone, S. A. (1996). <em>Handbook of applied cryptography</em>. CRC Press.</p>
-<p>Microsoft. (2024). <em>STRIDE threat model</em>. Microsoft Learn. https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats</p>
-<p>National Institute of Standards and Technology. (2007). <em>NIST SP 800-38D: Recommendation for block cipher modes of operation: Galois/Counter Mode (GCM) and GMAC</em>. U.S. Department of Commerce. https://doi.org/10.6028/NIST.SP.800-38D</p>
-<p>National Institute of Standards and Technology. (2017). <em>NIST SP 800-63B: Digital identity guidelines — Authentication and lifecycle management</em>. U.S. Department of Commerce. https://doi.org/10.6028/NIST.SP.800-63b</p>
-<p>National Institute of Standards and Technology. (2024). <em>NIST Cybersecurity Framework (CSF) 2.0</em>. U.S. Department of Commerce. https://doi.org/10.6028/NIST.CSWP.29</p>
-<p>National Institute of Standards and Technology. (2025). <em>NIST SP 800-61r3: Incident response recommendations and considerations for cybersecurity risk management</em>. U.S. Department of Commerce. https://doi.org/10.6028/NIST.SP.800-61r3</p>
-<p>OWASP Foundation. (2021). <em>OWASP Top 10:2021</em>. https://owasp.org/Top10/</p>
-<p>OWASP Foundation. (2021). <em>OWASP Application Security Verification Standard 4.0.3</em>. https://owasp.org/www-project-application-security-verification-standard/</p>
-<p>Rust Project. (2024). <em>The Rust programming language</em>. https://doc.rust-lang.org/book/</p>
+<section class="referencias"><h2>12. Bibliografía</h2>
+<p>Biryukov, A., Dinu, D., Khovratovich, D., &amp; Josefsson, S. (2021). <em>Argon2 memory-hard function for password hashing and proof-of-work applications</em> (RFC 9106). RFC Editor. https://doi.org/10.17487/RFC9106</p>
+<p>Dworkin, M. (2007). <em>Recommendation for block cipher modes of operation: Galois/Counter Mode (GCM) and GMAC</em> (NIST SP 800-38D). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-38D</p>
+<p>International Organization for Standardization. (2022a). <em>Information security, cybersecurity and privacy protection — Information security management systems — Requirements</em> (ISO/IEC 27001:2022). https://www.iso.org/standard/27001</p>
+<p>International Organization for Standardization. (2022b). <em>Information security, cybersecurity and privacy protection — Information security controls</em> (ISO/IEC 27002:2022). https://www.iso.org/standard/75652.html</p>
+<p>M’Raihi, D., Machani, S., Pei, M., &amp; Rydell, J. (2011). <em>TOTP: Time-based one-time password algorithm</em> (RFC 6238). RFC Editor. https://doi.org/10.17487/RFC6238</p>
+<p>National Institute of Standards and Technology. (2024). <em>The NIST Cybersecurity Framework (CSF) 2.0</em> (NIST CSWP 29). https://doi.org/10.6028/NIST.CSWP.29</p>
+<p>Nelson, A., Rekhi, S., Souppaya, M., &amp; Scarfone, K. (2025). <em>Incident response recommendations and considerations for cybersecurity risk management: A CSF 2.0 community profile</em> (NIST SP 800-61 Rev. 3). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-61r3</p>
+<p>OWASP Foundation. (2021a). <em>OWASP application security verification standard</em> (Versión 4.0.3). https://github.com/OWASP/ASVS/releases/tag/v4.0.3</p>
+<p>OWASP Foundation. (2021b). <em>OWASP Top 10:2021</em>. https://owasp.org/Top10/2021/</p>
+<p>pystardust. (s. f.). <em>ani-cli</em> (Versión 5.2.3) [Software]. GitHub. https://github.com/pystardust/ani-cli</p>
+<p>Rescorla, E. (2018). <em>The Transport Layer Security (TLS) protocol version 1.3</em> (RFC 8446). RFC Editor. https://doi.org/10.17487/RFC8446</p>
+<p>Roku Staff. (2024, 12 de abril). <em>Protecting your Roku account</em>. Roku. https://www.roku.com/blog/protecting-your-roku-account</p>
 <p>Shostack, A. (2014). <em>Threat modeling: Designing for security</em>. Wiley.</p>
-<p>SQLx. (2024). <em>SQLx documentation</em>. https://docs.rs/sqlx</p>
-<p>TOTP. (2011). <em>RFC 6238: TOTP: Time-based one-time password algorithm</em>. Internet Engineering Task Force. https://www.rfc-editor.org/rfc/rfc6238</p>
-<p>TLS. (2018). <em>RFC 8446: The Transport Layer Security (TLS) protocol version 1.3</em>. Internet Engineering Task Force. https://www.rfc-editor.org/rfc/rfc8446</p>
-<hr />
-<h2>Anexo A. Rutas principales</h2>
+<p>Singh, J. (2026, 24 de marzo). Crunchyroll confirms data breach after hacker claims unauthorized access. <em>TechCrunch</em>. https://techcrunch.com/2026/03/24/crunchyroll-confirms-data-breach-after-hacker-claims-unauthorized-access/</p>
+<p>video-dev. (s. f.). <em>hls.js</em> (Versión 1.7.5) [Software]. GitHub. https://github.com/video-dev/hls.js</p>
+</section><h2>Anexo A. Rutas principales</h2>
 <table>
 <thead>
 <tr>
@@ -1535,8 +1554,50 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 </tr>
 <tr>
 <td>GET</td>
-<td><code>/cartelera</code></td>
+<td><code>/cartelera</code>, <code>/anime</code></td>
 <td>Catálogo con filtros y paginación</td>
+<td>Público</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/anime/online/:id</code></td>
+<td>Ficha externa</td>
+<td>Público</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/anime/online/:id/episodio/:n</code></td>
+<td>Reproductor externo</td>
+<td>Público</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/catalogo</code>, <code>/api/online</code></td>
+<td>Catálogo y búsqueda</td>
+<td>Público</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/online/:id</code></td>
+<td>Episodios externos</td>
+<td>Público</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/online/:id/:ep</code></td>
+<td>HLS del episodio</td>
+<td>Público</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/pista/:clave/:indice</code></td>
+<td>Lista de video o audio</td>
+<td>Público</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/media/:clave/:indice</code></td>
+<td>Segmento multimedia</td>
 <td>Público</td>
 </tr>
 <tr>
@@ -1554,7 +1615,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <tr>
 <td>GET</td>
 <td><code>/anime/:id/episodio/:n/stream</code></td>
-<td>Proxy de video con Range</td>
+<td>HLS o MP4 local con Range</td>
 <td>Público con límite</td>
 </tr>
 <tr>
@@ -1564,7 +1625,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>Cliente autenticado</td>
 </tr>
 <tr>
-<td>GET/POST</td>
+<td>POST</td>
 <td><code>/anime/:id/lista</code></td>
 <td>Guardar en Mi lista</td>
 <td>Cliente autenticado</td>
@@ -1612,7 +1673,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>Cliente autenticado</td>
 </tr>
 <tr>
-<td>GET</td>
+<td>GET/POST</td>
 <td><code>/auth/login</code></td>
 <td>Inicio de sesión</td>
 <td>Público</td>
@@ -1639,7 +1700,7 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>GET</td>
 <td><code>/admin</code></td>
 <td>Panel</td>
-<td>Vendedor, administrador</td>
+<td>Vendedor, administrador, auditor</td>
 </tr>
 <tr>
 <td>GET</td>
@@ -1734,26 +1795,16 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 </tbody>
 </table>
 <h2>Anexo C. Reproducción del entorno</h2>
-<pre><code class="language-bash"># Dependencias y compilación
-export PATH=&quot;$HOME/.cargo/bin:$PATH&quot;
-cargo build
-
-# Secretos y base de datos
-cargo run --bin generar-secretos
-cargo run --bin seed -- --reset
-
-# Servidor local
-cargo run
-
-# Pruebas
-cargo test
-cargo clippy --all-targets
-python3 scripts/prueba_e2e.py
-
-# TLS local
+<pre><code class="language-bash"># Primera instalación, desde la raíz del repositorio en Linux
+cargo build --locked
+(umask 077; set -C; ./target/debug/generar-secretos &gt; .env)
+./target/debug/seed
+cargo test --locked --lib
+python3 scripts/verificar-demo.py
 bash scripts/generar-certificado.sh
-USE_TLS=true SSL_CERT=certs/dev-cert.pem SSL_KEY=certs/dev-key.pem cargo run
+BIND_ADDR=127.0.0.1:5443 USE_TLS=true COOKIE_SECURE=true ./target/debug/aniverse
 </code></pre>
+<p>Abrir <code>https://127.0.0.1:5443/</code> con el certificado de desarrollo local. Para una instalación existente, preservar las claves y omitir la inicialización.</p>
 <p>Las credenciales de demostración se generan en <code>instance/credenciales-demo.txt</code> con permisos 600. No deben incluirse en el informe, el repositorio ni capturas públicas.</p>
 <h2>Anexo D. Correspondencia con la consigna</h2>
 <table>
@@ -1782,11 +1833,11 @@ USE_TLS=true SSL_CERT=certs/dev-cert.pem SSL_KEY=certs/dev-key.pem cargo run
 </tr>
 <tr>
 <td>HTTPS</td>
-<td>TLS local y túnel HTTPS de demostración</td>
+<td>TLS local; prueba aislada en §7</td>
 </tr>
 <tr>
 <td>SQL parametrizado</td>
-<td><code>sqlx::query</code> con <code>?</code> en todas las rutas</td>
+<td>Parámetros de SQLx en consultas con entradas externas</td>
 </tr>
 <tr>
 <td>XSS</td>
@@ -1806,7 +1857,7 @@ USE_TLS=true SSL_CERT=certs/dev-cert.pem SSL_KEY=certs/dev-key.pem cargo run
 </tr>
 <tr>
 <td>Semgrep/Bandit</td>
-<td><code>docs/evidencias/semgrep.txt</code>, <code>bandit.txt</code></td>
+<td>Reportes históricos en <code>docs/evidencias/</code>; actualización pendiente</td>
 </tr>
 <tr>
 <td>STRIDE y DFD</td>
@@ -1834,13 +1885,14 @@ USE_TLS=true SSL_CERT=certs/dev-cert.pem SSL_KEY=certs/dev-key.pem cargo run
 </tr>
 </tbody>
 </table>
-<div class="salto"></div><h1>Políticas de seguridad de la información</h1>
-<p><strong>Nakama Store S.R.L.</strong></p>
-<p><strong>Versión:</strong> 1.0 · <strong>Fecha:</strong> 11 de diciembre de 2026 · <strong>Aprobación:</strong> Dirección</p>
+<section class="anexo"><h1>Políticas de seguridad de la información</h1>
+<p><strong>AniVerse S.R.L.</strong></p>
+<p><strong>Versión:</strong> 2.0 · <strong>Fecha:</strong> 14 de diciembre de 2026 · <strong>Autor:</strong> Carlos Daniel Ochoa Molina</p>
+<p>Propuesta académica para aprobación por Dirección. Las obligaciones y las evidencias previstas describen la operación objetivo; los resultados comprobados están en el apartado 7 del informe.</p>
 <p><strong>Marcos de referencia:</strong> ISO/IEC 27001:2022, ISO/IEC 27002:2022 y NIST Cybersecurity Framework 2.0.</p>
 <hr />
 <h2>1. Propósito y alcance</h2>
-<p>Estas políticas establecen las reglas, responsabilidades y evidencias para proteger la información de Nakama Store S.R.L. Aplican a:</p>
+<p>Estas políticas establecen las reglas, responsabilidades y evidencias para proteger la información de AniVerse S.R.L. Aplican a:</p>
 <ul>
 <li>La aplicación web de cartelera y tienda, su código, configuración y base de datos.</li>
 <li>Todo el personal, colaboradores y proveedores que accedan a datos o sistemas.</li>
@@ -1889,7 +1941,7 @@ USE_TLS=true SSL_CERT=certs/dev-cert.pem SSL_KEY=certs/dev-key.pem cargo run
 <li>Las contraseñas se almacenan con Argon2id, sal aleatoria y parámetros de costo revisados.</li>
 <li>Se exige una longitud mínima de 12 caracteres, variedad y rechazo de contraseñas comunes o basadas en datos del usuario.</li>
 <li>Las contraseñas nunca se muestran, registran ni envían por canales inseguros.</li>
-<li>El segundo factor TOTP es obligatorio para administradores, vendedores y auditores; se ofrece a los clientes.</li>
+<li>El segundo factor TOTP es obligatorio para las cuatro clases de cuenta, incluidos los clientes. La exploración pública no exige una cuenta.</li>
 <li>Los secretos TOTP se cifran con AES-256-GCM y se protegen contra reutilización de códigos.</li>
 <li>Los códigos de recuperación, si se implementan, se almacenan con hash y se usan una sola vez.</li>
 <li>El cambio de contraseña invalida las sesiones anteriores.</li>
@@ -1977,6 +2029,7 @@ USE_TLS=true SSL_CERT=certs/dev-cert.pem SSL_KEY=certs/dev-key.pem cargo run
 <li>Los respaldos fallidos se investigan y se reintentan.</li>
 <li>Se documenta el procedimiento de restauración y se mantiene actualizado.</li>
 </ol>
+<p><strong>Aplicación en la demo.</strong> Se genera una copia consistente con <code>VACUUM INTO</code>, verificación de integridad y resumen SHA-256. El cifrado de campos se conserva. El cifrado integral del soporte, la rotación y la retención programada son obligaciones operativas pendientes de acreditar. Operaciones custodiará las claves por separado; sin las originales no se recuperan los campos protegidos. Las copias de SQLite no incluyen archivos multimedia.</p>
 <p><strong>Evidencia.</strong> Registro de respaldos, pruebas de restauración, <code>scripts/restaurar.sh</code>, métricas RPO/RTO.</p>
 <p><strong>ISO/IEC 27001:2022.</strong> 8.13, 8.14.
 <strong>NIST CSF 2.0.</strong> PR.DS-11, RC.RP.</p>
@@ -1987,10 +2040,10 @@ USE_TLS=true SSL_CERT=certs/dev-cert.pem SSL_KEY=certs/dev-key.pem cargo run
 <ol>
 <li>Todo proveedor se evalúa antes de contratar por seguridad, privacidad, disponibilidad y cumplimiento.</li>
 <li>Los contratos incluyen confidencialidad, notificación de incidentes y niveles de servicio.</li>
-<li>La fuente de video se usa como dependencia externa sin almacenar contenido; se revisan sus condiciones de uso.</li>
-<li>Se mantiene una alternativa (ani-cli) para reducir la dependencia.</li>
+<li>Contenido revisa autorización y disponibilidad del catálogo Miruro y de las CDN multimedia antes de publicar una obra. El servidor consulta metadatos, conserva temporalmente fichas y listas y transmite fragmentos sin archivarlos. No se remiten pedidos ni credenciales de AniVerse.</li>
+<li>Las imágenes externas de AniList se solicitan desde el navegador. Informar de esa conexión y limitar los datos de referencia. Ante una interrupción, mantener la selección local y solo ofrecer reproducción independiente donde exista un MP4 autorizado. El cliente ani-cli puede compartir proveedor y no constituye redundancia.</li>
 <li>Los accesos de proveedores son temporales, mínimos y auditados.</li>
-<li>Se revisa anualmente la postura de seguridad de los proveedores críticos.</li>
+<li>Operaciones revisa disponibilidad mensual y cambios de dominios, condiciones o formatos al detectarlos. Seguridad revisa anualmente a los proveedores críticos. En esta demostración no se presuponen contratos ni acuerdos de disponibilidad.</li>
 </ol>
 <p><strong>Evidencia.</strong> Inventario de proveedores, contratos, evaluación, registro de revisiones, plan de contingencia.</p>
 <p><strong>ISO/IEC 27001:2022.</strong> 5.19, 5.20, 5.21, 5.22, 5.23, 8.30.
@@ -2025,7 +2078,7 @@ USE_TLS=true SSL_CERT=certs/dev-cert.pem SSL_KEY=certs/dev-key.pem cargo run
 <li>Se realizan campañas de simulación de phishing con fines educativos.</li>
 </ol>
 <p><strong>Evidencia.</strong> Registro de formación, políticas firmadas, resultados de simulaciones, reportes de incidentes.</p>
-<p><strong>ISO/IEC 27001:2022.</strong> 7.1, 7.2, 7.3, 8.1.
+<p><strong>ISO/IEC 27001:2022.</strong> A.5.10, A.6.3, A.8.1.
 <strong>NIST CSF 2.0.</strong> PR.AT, GV.RR.</p>
 <hr />
 <h2>13. Gestión de excepciones y revisión</h2>
@@ -2110,7 +2163,7 @@ USE_TLS=true SSL_CERT=certs/dev-cert.pem SSL_KEY=certs/dev-key.pem cargo run
 </tr>
 <tr>
 <td>P-11 Uso aceptable</td>
-<td>7.1–7.3, 8.1</td>
+<td>5.10, 6.3, 8.1</td>
 <td>PR.AT</td>
 <td>Formación</td>
 </tr>
@@ -2123,7 +2176,7 @@ USE_TLS=true SSL_CERT=certs/dev-cert.pem SSL_KEY=certs/dev-key.pem cargo run
 </tbody>
 </table>
 <hr />
-<h2>15. Aprobación</h2>
+<div class="aprobacion"><h2>15. Aprobación</h2>
 <table>
 <thead>
 <tr>
@@ -2155,13 +2208,14 @@ USE_TLS=true SSL_CERT=certs/dev-cert.pem SSL_KEY=certs/dev-key.pem cargo run
 </tbody>
 </table>
 <p><em>Documento de demostración académica. Las firmas se completan al formalizar la política en la organización.</em></p>
-<div class="salto"></div><h1>Plan de respuesta a incidentes de seguridad</h1>
-<p><strong>Nakama Store S.R.L.</strong></p>
-<p><strong>Versión:</strong> 1.0 · <strong>Fecha:</strong> 11 de diciembre de 2026 · <strong>Aprobación:</strong> Dirección</p>
+</div></section><section class="anexo"><h1>Plan de respuesta a incidentes de seguridad</h1>
+<p><strong>AniVerse S.R.L.</strong></p>
+<p><strong>Versión:</strong> 2.0 · <strong>Fecha:</strong> 14 de diciembre de 2026 · <strong>Autor:</strong> Carlos Daniel Ochoa Molina</p>
+<p>Plan propuesto para aprobación por Dirección. Las responsabilidades corresponden a funciones de la organización simulada y no a integrantes del equipo académico.</p>
 <p><strong>Referencia:</strong> NIST SP 800-61r3 · ISO/IEC 27001:2022 (5.24–5.28, 8.16) · NIST CSF 2.0 (RS, RC)</p>
 <hr />
 <h2>1. Propósito</h2>
-<p>Definir cómo Nakama Store S.R.L. detecta, analiza, contiene, erradica y recupera incidentes de seguridad, y cómo aprende de ellos. El plan busca reducir el tiempo de exposición, preservar la evidencia, cumplir las obligaciones de notificación y mantener la confianza de los clientes.</p>
+<p>Definir cómo AniVerse S.R.L. detecta, analiza, contiene, erradica y recupera incidentes de seguridad, y cómo aprende de ellos. El plan busca reducir el tiempo de exposición, preservar la evidencia, cumplir las obligaciones de notificación y mantener la confianza de los clientes.</p>
 <h2>2. Alcance</h2>
 <p>Incluye la aplicación web, la base de datos, los secretos, los respaldos, las cuentas, el panel administrativo, el proxy de video, la infraestructura de demostración y los proveedores externos. Aplica a todo el personal y a los colaboradores que tengan acceso.</p>
 <h2>3. Definiciones</h2>
@@ -2362,14 +2416,13 @@ USE_TLS=true SSL_CERT=certs/dev-cert.pem SSL_KEY=certs/dev-key.pem cargo run
 <li>Revisar otros formularios y plantillas.</li>
 <li>Añadir pruebas de regresión.</li>
 </ol>
-<h3>7.5 Abuso o caída del proxy de video</h3>
+<h3>7.5 Interrupción de catálogo, imágenes o reproducción (R-15, R-17, R-22)</h3>
 <ol>
-<li>Verificar el estado de la fuente y de los espejos.</li>
-<li>Aplicar límite por IP y pausar el endpoint si hay abuso.</li>
-<li>Revisar logs de resolución y errores 5xx.</li>
-<li>Informar la alternativa ani-cli.</li>
-<li>Contactar al proveedor si corresponde.</li>
-<li>Evaluar un CDN o almacenamiento autorizado a futuro.</li>
+<li>Operaciones registra hora, alcance, título y síntoma. Distinguir búsquedas de Miruro, portadas de AniList y listas, pistas o segmentos de la CDN. No adjuntar URLs temporales ni datos de cuenta.</li>
+<li>Si el fallo afecta solo a un tercero, conservar tienda, biblioteca y cuentas disponibles. Si hay indicios de exposición de datos, involucrar a Seguridad y aplicar el apartado 7.2.</li>
+<li>Informar qué función está afectada. Ofrecer la selección local; el video independiente requiere un MP4 autorizado. El cliente de terminal no garantiza otro proveedor.</li>
+<li>Contactar al proveedor correspondiente y registrar la respuesta. Contenido valida la autorización antes de reanudar la distribución.</li>
+<li>Verificar búsqueda, imagen, inicio y avance del episodio con audio integrado y separado. Registrar tiempo de recuperación y comunicar el cierre.</li>
 </ol>
 <h3>7.6 Pérdida o corrupción de la base</h3>
 <ol>
@@ -2494,7 +2547,7 @@ USE_TLS=true SSL_CERT=certs/dev-cert.pem SSL_KEY=certs/dev-key.pem cargo run
 <p><strong>Escenario.</strong> Un atacante obtiene credenciales de un administrador mediante phishing, inicia sesión, crea un usuario con rol de administrador y exporta la auditoría.</p>
 <p><strong>Preguntas.</strong> ¿Cómo se detecta? ¿Qué logs se revisan? ¿Quién revoca sesiones? ¿Se rotan claves? ¿Se notifica? ¿Cómo se restaura la confianza?</p>
 <p><strong>Resultado esperado.</strong> Identificar brechas en detección, roles, comunicación y respaldo, y convertirlas en acciones concretas.</p>
-<h2>13. Aprobación</h2>
+<div class="aprobacion"><h2>13. Aprobación</h2>
 <table>
 <thead>
 <tr>
@@ -2526,6 +2579,6 @@ USE_TLS=true SSL_CERT=certs/dev-cert.pem SSL_KEY=certs/dev-key.pem cargo run
 </tbody>
 </table>
 <p><em>Documento de demostración académica. Las firmas se completan al formalizar el plan en la organización.</em></p>
-
+</div></section>
 </body>
 </html>

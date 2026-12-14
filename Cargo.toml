@@ -1,5 +1,6 @@
 [package]
-name = "nakama-store"
+name = "aniverse"
+default-run = "aniverse"
 version = "0.1.0"
 edition = "2021"
 

@@ -57,7 +57,7 @@ impl Config {
         Ok(Self {
             bind_addr: env::var("BIND_ADDR").unwrap_or_else(|_| "127.0.0.1:5000".into()),
             database_path: env::var("DATABASE_PATH")
-                .unwrap_or_else(|_| "instance/nakama.db".into()),
+                .unwrap_or_else(|_| "instance/aniverse.db".into()),
             secret_key: secreto.into_bytes(),
             data_key: clave_32("DATA_ENC_KEY")?,
             totp_key: clave_32("TOTP_ENC_KEY")?,

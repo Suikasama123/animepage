@@ -1,0 +1,7 @@
+AniVerse 2.0 · 14/12/2026
+rustc -V
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo fmt --check
+Correcto · código de salida 0
+cargo clippy --locked --all-targets -q -- -D warnings
+Correcto · código de salida 0

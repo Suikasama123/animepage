@@ -3,120 +3,21 @@
 {% block contenido %}
 <section class="hero-como-ver">
   <p class="etiqueta">Guía rápida</p>
-  <h1>Ver anime en línea</h1>
-  <p class="texto-suave">
-    Nakama Store reproduce los episodios directamente en el navegador. La aplicación
-    resuelve el video en una fuente pública (<strong>AnimeHeaven</strong>) y lo transmite
-    por su propio origen; no se descarga ni se almacena en el servidor. También puede
-    usar <strong>ani-cli</strong> como alternativa desde su terminal.
-  </p>
+  <h1>Ver anime en el navegador</h1>
+  <p>Elige una serie, abre un episodio y pulsa reproducir. El video se muestra en esta misma página.</p>
+  <a class="boton" href="/cartelera">Ir a la cartelera</a>
 </section>
-
 <section class="seccion dos-columnas">
   <div class="tarjeta">
-    <h2>1. Elija un título</h2>
-    <p class="texto-suave">
-      Abra la <a href="/cartelera">cartelera</a>, filtre por género o estado y entre a la
-      ficha del anime. Allí verá la lista completa de episodios y el botón
-      <strong>Ver episodio 1 en línea</strong>.
-    </p>
-    <p class="texto-suave">
-      Cada episodio muestra una etiqueta <strong>En línea</strong> cuando la fuente lo
-      tiene disponible.
-    </p>
-  </div>
-
-  <div class="tarjeta">
-    <h2>2. Reproduzca el episodio</h2>
-    <p class="texto-suave">
-      El reproductor HTML5 permite pausar, adelantar, retroceder, cambiar el volumen y
-      entrar en pantalla completa. La barra de progreso funciona gracias al soporte de
-      <code>Range</code> del servidor.
-    </p>
-    <p class="texto-suave">
-      Si el episodio no carga, actualice la página: la URL del video es temporal y la
-      aplicación la renueva automáticamente.
-    </p>
-  </div>
-</section>
-
-<section class="seccion">
-  <div class="seccion-cabecera">
-    <div>
-      <h2>3. Guarde su progreso</h2>
-      <p class="texto-suave">Ingrese a su cuenta para usar Mi lista y continuar donde lo dejó.</p>
-    </div>
-    {% if usuario_actual %}
-      <a class="boton boton-secundario boton-pequeno" href="/mi-lista">Ir a Mi lista</a>
-    {% else %}
-      <a class="boton boton-secundario boton-pequeno" href="/auth/login">Ingresar</a>
-    {% endif %}
+    <h2>Selección AniVerse</h2>
+    <p>Abre la ficha y elige un capítulo. Puedes pausar, avanzar y activar la pantalla completa con los controles del video.</p>
+    <p>Con tu sesión iniciada, pulsa «Marcar episodio como visto» para guardar tu progreso y abrir el siguiente.</p>
   </div>
   <div class="tarjeta">
-    <p class="texto-suave">
-      Al marcar un episodio como visto, Nakama Store actualiza su progreso y abre el
-      siguiente episodio. Esa información se guarda en la base de datos y está asociada
-      únicamente a su cuenta.
-    </p>
-  </div>
-</section>
-
-<section class="seccion dos-columnas">
-  <div class="tarjeta">
-    <h2>Alternativa: ani-cli</h2>
-    <p class="texto-suave">
-      ani-cli es una herramienta de terminal que busca el episodio y lo reproduce en
-      <code>mpv</code>. Es útil si prefiere ver desde su equipo o si la fuente web no
-      responde.
-    </p>
-    <pre class="comando"><code># Debian / Ubuntu
-sudo apt install mpv ffmpeg git make
-
-# macOS (Homebrew)
-brew install mpv ffmpeg git make</code></pre>
-    <pre class="comando"><code>git clone https://github.com/pystardust/ani-cli.git
-cd ani-cli
-sudo make install
-
-# Uso
-ani-cli 'K-On!'</code></pre>
-    <p class="ayuda">En macOS/Linux con Homebrew: <code>brew install ani-cli</code>.</p>
-  </div>
-
-  <div class="tarjeta">
-    <h2>Cliente de terminal incluido</h2>
-    <p class="texto-suave">
-      El proyecto incluye un cliente que consulta la cartelera de la aplicación y lanza
-      ani-cli con el título elegido:
-    </p>
-    <pre class="comando"><code>chmod +x scripts/nakama-anime
-./scripts/nakama-anime
-
-# Otras opciones
-./scripts/nakama-anime --list
-./scripts/nakama-anime --search k-on
-./scripts/nakama-anime "K-On!"</code></pre>
-    <p class="ayuda">La API pública de la cartelera está en <a href="/api/cartelera">/api/cartelera</a>.</p>
-  </div>
-</section>
-
-<section class="seccion dos-columnas">
-  <div class="tarjeta">
-    <h2>¿Por qué a veces no aparece un episodio?</h2>
-    <p class="texto-suave">
-      La aplicación no aloja los videos: los resuelve en una fuente externa. Si la fuente
-      no tiene ese episodio, cambió su enlace o limita las peticiones, el reproductor
-      muestra la alternativa con ani-cli. Vuelva a intentarlo unos minutos después.
-    </p>
-  </div>
-  <div class="tarjeta">
-    <h2>Uso responsable</h2>
-    <p class="texto-suave">
-      Este proyecto es una demostración académica. La fuente externa y ani-cli son
-      herramientas de terceros; utilícelas únicamente donde la legislación local lo
-      permita y respetando los derechos de autor. Nakama Store no aloja, descarga ni
-      redistribuye los videos.
-    </p>
+    <h2>Buscar otras temporadas</h2>
+    <p>Selecciona una portada en la cartelera para abrir la ficha de la serie. Cada episodio se abre en su propia página. Usa «Todos los episodios» para volver a la ficha.</p>
+    <p>Si hay cortes, elige «Más fluida». «Automática» puede bajar la calidad si detecta pausas repetidas. El navegador recuerda tu elección para los próximos capítulos.</p>
+    <p>Estos resultados dependen del proveedor y no se añaden a tu lista personal. Si un episodio no está disponible, prueba con el título en inglés o japonés.</p>
   </div>
 </section>
 {% endblock %}

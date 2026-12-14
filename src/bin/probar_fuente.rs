@@ -1,30 +1,28 @@
-//! Utilidad de diagnóstico: resuelve un episodio sin pasar por el servidor web.
-
-use nakama_store::anime_fuente::AnimeFuente;
+//! Prueba el catálogo y el primer fragmento, sin imprimir enlaces temporales.
+use aniverse::anime_fuente::AnimeFuente;
 
 #[tokio::main]
-async fn main() {
-    tracing_subscriber::fmt()
-        .with_env_filter(
-            tracing_subscriber::EnvFilter::try_from_default_env()
-                .unwrap_or_else(|_| "debug".into()),
-        )
-        .init();
-    let fuente = AnimeFuente::nuevo().expect("cliente");
-    // nosemgrep: rust.lang.security.args.args -- diagnóstico local, sin datos de red
-    let args: Vec<String> = std::env::args().collect();
-    let id = args.get(1).map(String::as_str).unwrap_or("pljkp");
-    let titulo = args.get(2).map(String::as_str).unwrap_or("K-On!");
-    let numero = args
-        .get(3)
-        .and_then(|valor| valor.parse().ok())
-        .unwrap_or(1);
-    match fuente.resolver(id, titulo, numero).await {
-        Ok(urls) => {
-            for url in urls {
-                println!("URL: {url}");
-            }
-        }
-        Err(error) => println!("ERROR: {error}"),
-    }
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    tracing_subscriber::fmt().init();
+    let fuente = AnimeFuente::nuevo()?;
+    let series = fuente.buscar("K-On!").await?;
+    println!("{} títulos", series.len());
+    let serie = series
+        .iter()
+        .find(|s| s.mal == Some(5680))
+        .ok_or("Serie no encontrada")?;
+    println!("{} episodios", fuente.episodios(&serie.id).await?.len());
+    let lista = fuente.resolver(&serie.id, "1", false).await?;
+    let ruta = lista
+        .lines()
+        .find(|s| s.starts_with("/media/"))
+        .ok_or("Sin segmentos")?;
+    let (clave, indice) = ruta[7..].split_once('/').ok_or("Ruta inválida")?;
+    let r = fuente.recurso(clave, indice.parse()?).await?;
+    println!(
+        "{} segmentos; primer fragmento: {} bytes",
+        lista.matches("#EXTINF:").count(),
+        r.bytes().await?.len()
+    );
+    Ok(())
 }

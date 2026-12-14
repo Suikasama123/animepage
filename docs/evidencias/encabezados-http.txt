@@ -7,7 +7,6 @@ referrer-policy: strict-origin-when-cross-origin
 permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
 content-security-policy: default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
 cross-origin-opener-policy: same-origin
-set-cookie: nakama_sesion=xmFRNS7kcVdFVbLs9PDZ+if3gawcR564GBSLt0iVACE=xRez2pAiMVD-C65a4UOYJg; HttpOnly; SameSite=Lax; Path=/; Max-Age=1800
 content-length: 12865
 date: Fri, 11 Dec 2026 06:25:01 GMT
 

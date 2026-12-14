@@ -1,12 +1,12 @@
 //! Imprime el código TOTP vigente de una cuenta de demostración.
 //!
-//! Uso: `cargo run --bin codigo-totp -- admin@nakamastore.example`
+//! Uso: `cargo run --bin codigo-totp -- admin@aniverse.example`
 //!
 //! Herramienta exclusiva para la demostración local. No se expone por red.
 
-use nakama_store::config::Config;
-use nakama_store::crypto::descifrar;
-use nakama_store::totp;
+use aniverse::config::Config;
+use aniverse::crypto::descifrar;
+use aniverse::totp;
 use sqlx::Row;
 
 #[tokio::main]
@@ -14,9 +14,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // nosemgrep: rust.lang.security.args.args -- utilidad local de administración
     let email = std::env::args()
         .nth(1)
-        .unwrap_or_else(|| "admin@nakamastore.example".to_string());
+        .unwrap_or_else(|| "admin@aniverse.example".to_string());
     let config = Config::desde_entorno()?;
-    let estado = nakama_store::inicializar_estado(config).await?;
+    let estado = aniverse::inicializar_estado(config).await?;
     let fila = sqlx::query("SELECT totp_secret_enc FROM usuarios WHERE email = ?")
         .bind(email.trim().to_lowercase())
         .fetch_optional(&estado.pool)

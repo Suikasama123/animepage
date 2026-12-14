@@ -1,10 +1,24 @@
 {% extends "base.html" %}
 {% block titulo %}Cartelera de anime{% endblock %}
 {% block contenido %}
-{% if destacado %}
-<section class="hero-anime">
+{% if destacados %}
+{# Banners de AniList de la selección inicial, indexados por identificador MAL. #}
+{% set fondos = {
+  5680: "5680-Mc9n4eFI4i0Y", 7791: "7791-XUCEPg0lbD1K",
+  52991: "154587-ivXNJ23SM1xB", 40748: "113415-jQBSkxWAAk83",
+  38000: "101922-33MtJGsUSxga", 16498: "16498-8jpFCOcDmneX",
+  44511: "127230-o8IRwCGVr9KW", 50265: "140960-Z7xSvkRxHKfj",
+  21: "21-wf37VakJmZqs", 52299: "151807-37yfQA3ym8PA",
+  57334: "171018-SpwPNAduszXl", 31964: "21459-yeVkolGKdGUV"
+} %}
+<section class="carrusel" aria-label="Anime recomendado" aria-roledescription="carrusel">
+{% for destacado in destacados %}
+<article class="hero-anime" data-anime="{{ destacado.id }}" {% if not loop.first %}inert aria-hidden="true"{% endif %}>
+  <img class="hero-fondo" alt="" referrerpolicy="no-referrer" data-respaldo="{{ destacado.imagen_url }}"
+       fetchpriority="{{ 'high' if loop.first else 'low' }}"
+       src="{% if fondos[destacado.mal_id] %}https://s4.anilist.co/file/anilistcdn/media/anime/banner/{{ fondos[destacado.mal_id] }}.jpg{% else %}{{ destacado.imagen_url }}{% endif %}">
   <div class="hero-anime-texto">
-    <p class="etiqueta">Destacado de la temporada</p>
+    <p class="etiqueta">{{ "Elegido por AniVerse" if destacado.destacado else "Descubre en AniVerse" }}</p>
     <h1>{{ destacado.titulo }}</h1>
     {% if destacado.titulo_ingles and destacado.titulo_ingles != destacado.titulo %}
       <p class="anime-subtitulo">{{ destacado.titulo_ingles }}</p>
@@ -12,7 +26,7 @@
     <div class="anime-ficha-meta">
       {% if destacado.puntuacion > 0 %}<span class="puntuacion">★ {{ destacado.puntuacion }}</span>{% endif %}
       <span class="anime-insignia {% if destacado.estado == 'En emisión' %}insignia-emision{% elif destacado.estado == 'Finalizado' %}insignia-finalizado{% else %}insignia-proximo{% endif %}">{{ destacado.estado }}</span>
-      <span>{{ destacado.temporada }}</span>
+      {% if destacado.temporada and destacado.temporada != destacado.estado %}<span>{{ destacado.temporada }}</span>{% endif %}
       <span>{{ destacado.episodios }} episodios</span>
       <span>{{ destacado.estudio }}</span>
     </div>
@@ -24,16 +38,25 @@
     </div>
     <div class="hero-acciones">
       {% if destacado.episodios > 0 %}
-        <a class="boton" href="/anime/{{ destacado.id }}/episodio/1">Ver episodio 1</a>
+        <a class="boton" href="/anime/{{ destacado.id }}/episodio/1">▶ Ver episodio 1</a>
       {% endif %}
       <a class="boton boton-secundario" href="/anime/{{ destacado.id }}">Ver ficha</a>
-      <a class="boton boton-secundario" href="/como-ver">Cómo ver</a>
     </div>
   </div>
-  <a class="hero-anime-poster" href="/anime/{{ destacado.id }}">
-    <img src="{{ destacado.imagen_url }}" alt="Póster de {{ destacado.titulo }}" width="400" height="600">
-  </a>
+</article>
+{% endfor %}
+{% if destacados|length > 1 %}
+  <div class="rotacion" hidden>
+    <button type="button" data-paso="-1" aria-label="Anime anterior">‹</button>
+    {% for anime in destacados %}
+      <button type="button" class="indicador" aria-label="Mostrar {{ anime.titulo }}" aria-current="{{ 'true' if loop.first else 'false' }}"></button>
+    {% endfor %}
+    <button type="button" data-paso="1" aria-label="Anime siguiente">›</button>
+    <button type="button" id="pausa" aria-label="Pausar rotación">Ⅱ</button>
+  </div>
+{% endif %}
 </section>
+<script src="/static/js/inicio.js" defer></script>
 {% else %}
 <section class="hero">
   <div class="hero-texto">
@@ -77,7 +100,7 @@
   <div class="seccion-cabecera">
     <div>
       <h2>En emisión</h2>
-      <p class="texto-suave">{{ total_anime }} títulos en cartelera · {{ total_episodios }} episodios disponibles · reproducción en línea</p>
+      <p class="texto-suave">Selección AniVerse · {{ total_anime }} títulos · {{ total_episodios }} episodios</p>
     </div>
     <a class="boton boton-secundario boton-pequeno" href="/cartelera">Ver toda la cartelera</a>
   </div>
@@ -135,7 +158,7 @@
 
 <section class="seccion banda-tienda">
   <div>
-    <p class="etiqueta">Tienda Nakama</p>
+    <p class="etiqueta">Tienda AniVerse</p>
     <h2>Lleva tu fanatismo más allá de la pantalla</h2>
     <p class="texto-suave">Figuras, manga, ropa y accesorios seleccionados. La tienda es un apartado independiente de la cartelera.</p>
   </div>

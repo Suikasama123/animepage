@@ -4,6 +4,7 @@
 /certs/
 /.cargo/
 .env
+/.venv/
 __pycache__/
 *.pyc
 .semgrep/

@@ -1,5 +1,5 @@
 -- =====================================================================
--- Nakama Store - esquema de base de datos SQLite
+-- AniVerse - esquema de base de datos SQLite
 -- Todas las escrituras de la aplicación usan consultas parametrizadas.
 -- =====================================================================
 PRAGMA foreign_keys = ON;

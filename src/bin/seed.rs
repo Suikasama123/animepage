@@ -10,12 +10,12 @@ use std::fs;
 use std::io::Write;
 use std::os::unix::fs::OpenOptionsExt;
 
+use aniverse::config::Config;
+use aniverse::crypto::{bytes_aleatorios, cifrar};
+use aniverse::security::{ahora_iso, hash_password, normalizar_email};
+use aniverse::totp;
 use base64::{engine::general_purpose::URL_SAFE_NO_PAD, Engine as _};
 use chrono::Utc;
-use nakama_store::config::Config;
-use nakama_store::crypto::{bytes_aleatorios, cifrar};
-use nakama_store::security::{ahora_iso, hash_password, normalizar_email};
-use nakama_store::totp;
 use sqlx::Row;
 
 struct Cuenta {
@@ -26,22 +26,22 @@ struct Cuenta {
 
 const CUENTAS: &[Cuenta] = &[
     Cuenta {
-        email: "admin@nakamastore.example",
+        email: "admin@aniverse.example",
         nombre: "Aiko Tanaka",
         rol: "administrador",
     },
     Cuenta {
-        email: "vendedor@nakamastore.example",
+        email: "vendedor@aniverse.example",
         nombre: "Renzo Silva",
         rol: "vendedor",
     },
     Cuenta {
-        email: "auditor@nakamastore.example",
+        email: "auditor@aniverse.example",
         nombre: "María Fernández",
         rol: "auditor",
     },
     Cuenta {
-        email: "cliente@nakamastore.example",
+        email: "cliente@aniverse.example",
         nombre: "Diego Torres",
         rol: "cliente",
     },
@@ -74,12 +74,12 @@ const PRODUCTOS: &[Producto] = &[
         imagen: "/static/img/manga-vol1.svg",
     },
     Producto {
-        nombre: "Hoodie Nakama edición neón",
+        nombre: "Hoodie AniVerse edición neón",
         descripcion: "Polera con capucha de algodón pesado, estampado reflectante y bolsillo canguro. Tallas M y L.",
         categoria: "Ropa",
         precio: 2490,
         stock: 14,
-        imagen: "/static/img/hoodie-nakama.svg",
+        imagen: "/static/img/hoodie-aniverse.svg",
     },
     Producto {
         nombre: "Réplica de katana decorativa",
@@ -387,7 +387,7 @@ fn password_aleatoria() -> String {
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let config = Config::desde_entorno()?;
-    let estado = nakama_store::inicializar_estado(config).await?;
+    let estado = aniverse::inicializar_estado(config).await?;
     let pool = &estado.pool;
 
     let total_usuarios: i64 = sqlx::query("SELECT COUNT(*) AS n FROM usuarios")
@@ -396,7 +396,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .get("n");
     if total_usuarios > 0 {
         println!("La base ya contiene usuarios ({total_usuarios}).");
-        println!("Para una siembra limpia detenga la aplicación y elimine instance/nakama.db*");
+        println!("Para una siembra limpia detenga la aplicación y elimine instance/aniverse.db*");
         println!("(o ejecute: cargo run --bin seed -- --reset).");
     }
 
@@ -420,7 +420,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     let mut credenciales = String::new();
-    credenciales.push_str("Nakama Store · credenciales de demostración\n");
+    credenciales.push_str("AniVerse · credenciales de demostración\n");
     credenciales.push_str(&format!("Generado: {}\n", Utc::now().to_rfc3339()));
     credenciales.push_str("Elimine este archivo antes de publicar el repositorio.\n\n");
 
@@ -562,7 +562,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     // Pedido de ejemplo para el cliente, útil para la demostración.
     let cliente_id: Option<i64> = sqlx::query("SELECT id FROM usuarios WHERE email = ?")
-        .bind("cliente@nakamastore.example")
+        .bind("cliente@aniverse.example")
         .fetch_optional(pool)
         .await?
         .map(|fila| fila.get("id"));
@@ -623,9 +623,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     .await?;
                 }
                 tx.commit().await?;
-                println!(
-                    "\nPedido de ejemplo {referencia} creado para cliente@nakamastore.example."
-                );
+                println!("\nPedido de ejemplo {referencia} creado para cliente@aniverse.example.");
             }
         }
     }

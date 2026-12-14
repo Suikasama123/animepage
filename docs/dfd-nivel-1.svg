@@ -1,125 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 820" width="1240" height="820" role="img" aria-labelledby="titulo desc">
-  <title id="titulo">Diagrama de flujo de datos de nivel 1 de Nakama Store</title>
-  <desc id="desc">Usuarios, procesos de autenticación, cartelera, tienda y administración, almacenes SQLite, sesiones y auditoría, y la fuente externa AnimeHeaven, separados por límites de confianza.</desc>
-  <defs>
-    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
-    </marker>
-    <style>
-      .caja { fill:#ffffff; stroke:#334155; stroke-width:2; rx:12; }
-      .proc { fill:#e0f2fe; stroke:#0369a1; stroke-width:2; rx:12; }
-      .almacen { fill:#fef3c7; stroke:#b45309; stroke-width:2; }
-      .externo { fill:#f1f5f9; stroke:#475569; stroke-width:2; rx:10; }
-      .flujo { fill:none; stroke:#334155; stroke-width:2; marker-end:url(#flecha); }
-      .flujo-discontinuo { fill:none; stroke:#b45309; stroke-width:2; stroke-dasharray:8 6; marker-end:url(#flecha); }
-      .titulo { font:700 15px 'Segoe UI', Arial, sans-serif; fill:#0f172a; }
-      .texto { font:13px 'Segoe UI', Arial, sans-serif; fill:#1e293b; }
-      .etiqueta { font:600 12px 'Segoe UI', Arial, sans-serif; fill:#475569; }
-      .limite { fill:none; stroke:#dc2626; stroke-width:2; stroke-dasharray:10 7; }
-      .limite-texto { font:700 12px 'Segoe UI', Arial, sans-serif; fill:#b91c1c; }
-    </style>
-  </defs>
-
-  <rect width="1240" height="820" fill="#ffffff"/>
-
-  <!-- Límites de confianza -->
-  <rect x="20" y="60" width="300" height="700" class="limite"/>
-  <text x="34" y="86" class="limite-texto">LÍMITE DE CONFIANZA 1 · INTERNET / NAVEGADOR</text>
-
-  <rect x="360" y="60" width="530" height="700" class="limite"/>
-  <text x="374" y="86" class="limite-texto">LÍMITE DE CONFIANZA 2 · SERVIDOR DE APLICACIÓN</text>
-
-  <rect x="930" y="60" width="290" height="700" class="limite"/>
-  <text x="944" y="86" class="limite-texto">LÍMITE DE CONFIANZA 3 · TERCEROS</text>
-
-  <!-- Entidad externa: usuario -->
-  <rect x="60" y="150" width="220" height="110" class="externo"/>
-  <text x="170" y="188" text-anchor="middle" class="titulo">Usuario</text>
-  <text x="170" y="211" text-anchor="middle" class="texto">Cliente / Vendedor</text>
-  <text x="170" y="231" text-anchor="middle" class="texto">Administrador / Auditor</text>
-
-  <!-- Navegador como proceso del cliente -->
-  <rect x="60" y="430" width="220" height="120" class="caja"/>
-  <text x="170" y="468" text-anchor="middle" class="titulo">Navegador</text>
-  <text x="170" y="491" text-anchor="middle" class="texto">HTML5 · formularios</text>
-  <text x="170" y="511" text-anchor="middle" class="texto">cookies firmadas · video</text>
-
-  <!-- Procesos del servidor -->
-  <rect x="395" y="130" width="200" height="120" class="proc"/>
-  <text x="495" y="164" text-anchor="middle" class="titulo">P1 · Autenticación</text>
-  <text x="495" y="187" text-anchor="middle" class="texto">Argon2id · TOTP</text>
-  <text x="495" y="207" text-anchor="middle" class="texto">sesiones · bloqueo</text>
-
-  <rect x="625" y="130" width="235" height="120" class="proc"/>
-  <text x="742" y="164" text-anchor="middle" class="titulo">P4 · Administración</text>
-  <text x="742" y="187" text-anchor="middle" class="texto">RBAC · catálogo</text>
-  <text x="742" y="207" text-anchor="middle" class="texto">pedidos · auditoría</text>
-
-  <rect x="395" y="330" width="200" height="130" class="proc"/>
-  <text x="495" y="364" text-anchor="middle" class="titulo">P2 · Cartelera</text>
-  <text x="495" y="387" text-anchor="middle" class="texto">metadatos · progreso</text>
-  <text x="495" y="407" text-anchor="middle" class="texto">proxy de video</text>
-  <text x="495" y="427" text-anchor="middle" class="texto">Range · caché TTL</text>
-
-  <rect x="625" y="330" width="235" height="130" class="proc"/>
-  <text x="742" y="364" text-anchor="middle" class="titulo">P3 · Tienda</text>
-  <text x="742" y="387" text-anchor="middle" class="texto">catálogo · carrito</text>
-  <text x="742" y="407" text-anchor="middle" class="texto">pedidos · stock</text>
-  <text x="742" y="427" text-anchor="middle" class="texto">cifrado de envío</text>
-
-  <!-- Almacenes -->
-  <rect x="395" y="560" width="200" height="120" class="almacen"/>
-  <text x="495" y="594" text-anchor="middle" class="titulo">D1 · SQLite</text>
-  <text x="495" y="617" text-anchor="middle" class="texto">usuarios · pedidos</text>
-  <text x="495" y="637" text-anchor="middle" class="texto">anime · productos</text>
-
-  <rect x="625" y="560" width="235" height="120" class="almacen"/>
-  <text x="742" y="594" text-anchor="middle" class="titulo">D2 · Sesiones / auditoría</text>
-  <text x="742" y="617" text-anchor="middle" class="texto">memoria firmada</text>
-  <text x="742" y="637" text-anchor="middle" class="texto">tabla auditoria</text>
-
-  <!-- Tercero -->
-  <rect x="975" y="330" width="200" height="130" class="externo"/>
-  <text x="1075" y="364" text-anchor="middle" class="titulo">AnimeHeaven</text>
-  <text x="1075" y="387" text-anchor="middle" class="texto">fuente pública</text>
-  <text x="1075" y="407" text-anchor="middle" class="texto">MP4 firmado</text>
-  <text x="1075" y="427" text-anchor="middle" class="texto">espejos cz / rt / ct</text>
-
-  <!-- Flujos -->
-  <path d="M280 205 C330 205 350 190 395 190" class="flujo"/>
-  <text x="330" y="180" class="etiqueta">F1 credenciales + TOTP</text>
-
-  <path d="M280 485 C330 485 350 390 395 390" class="flujo"/>
-  <text x="306" y="450" class="etiqueta">F2 HTTPS</text>
-
-  <path d="M280 500 C340 500 360 410 625 410" class="flujo"/>
-  <text x="430" y="500" class="etiqueta">F3 carrito / pedido</text>
-
-  <path d="M595 190 C610 190 615 190 625 190" class="flujo"/>
-  <text x="596" y="175" class="etiqueta">F4</text>
-
-  <path d="M495 250 L495 330" class="flujo"/>
-  <text x="503" y="292" class="etiqueta">F5 sesión válida</text>
-
-  <path d="M742 250 L742 330" class="flujo"/>
-  <text x="750" y="292" class="etiqueta">F6 rol autorizado</text>
-
-  <path d="M495 460 L495 560" class="flujo"/>
-  <text x="503" y="512" class="etiqueta">F7 consultas parametrizadas</text>
-
-  <path d="M742 460 L742 560" class="flujo"/>
-  <text x="750" y="512" class="etiqueta">F8 pedidos + auditoría</text>
-
-  <path d="M595 390 C700 300 880 350 975 380" class="flujo-discontinuo"/>
-  <text x="770" y="318" class="etiqueta">F9 resolución de episodio</text>
-
-  <path d="M975 420 C880 470 700 440 595 430" class="flujo-discontinuo"/>
-  <text x="760" y="475" class="etiqueta">F10 MP4 con Range (proxy)</text>
-
-  <path d="M170 260 L170 430" class="flujo"/>
-  <text x="178" y="350" class="etiqueta">F0 usuario ↔ navegador</text>
-
-  <!-- Nota -->
-  <text x="395" y="730" class="etiqueta">Flujos discontinuos: tráfico hacia/desde un tercero, validado por lista de hosts permitidos y transmitido sin almacenar el video.</text>
-  <text x="395" y="752" class="etiqueta">Todos los flujos del navegador usan HTTPS (túnel o TLS local) y cookies HttpOnly, SameSite=Lax y firmadas.</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="914" viewBox="0 0 1200 914" role="img" aria-labelledby="title desc">
+<title id="title">AniVerse · Flujos de datos de nivel 1</title>
+<desc id="desc">El cliente usa cuatro procesos de AniVerse por HTTPS. La aplicación consulta Miruro y las CDN; el navegador descarga imágenes directamente de AniList. SQLite, memoria, MP4 y copias se distinguen como almacenes.</desc>
+<defs>
+ <marker id="fin" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#334e68"/></marker>
+ <marker id="inicio" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M8 0 L0 4 L8 8 Z" fill="#334e68"/></marker>
+</defs>
+<rect width="1200" height="914" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif" text-anchor="middle" fill="#102a43" font-size="21">
+<text x="600" y="38" font-size="27" font-weight="bold">AniVerse · Diagrama de flujo de datos</text>
+<rect x="15" y="65" width="245" height="808" rx="16" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="9 7"/><text x="137.5" y="101" font-weight="bold">CLIENTE</text>
+<rect x="328" y="65" width="544" height="808" rx="16" fill="#eaf5ff" stroke="#64748b" stroke-width="2" stroke-dasharray="9 7"/><text x="600.0" y="101" font-weight="bold">ANIVERSE · RUST / AXUM</text>
+<rect x="940" y="65" width="245" height="808" rx="16" fill="#fef5e7" stroke="#64748b" stroke-width="2" stroke-dasharray="9 7"/><text x="1062.5" y="101" font-weight="bold">TERCEROS</text>
+<rect x="35" y="235" width="205" height="430" rx="12" fill="white" stroke="#216596" stroke-width="2"/>
+<text x="137.5" y="266" font-size="20" font-weight="bold">Navegador</text>
+<text x="137.5" y="294" font-size="18" font-weight="normal">HTTPS · HTML5</text>
+<text x="137.5" y="322" font-size="18" font-weight="normal">hls.js / HLS nativo</text>
+<text x="137" y="403">Visitante</text>
+<text x="137" y="448">Cliente</text>
+<text x="137" y="493">Vendedor</text>
+<text x="137" y="538">Administrador</text>
+<text x="137" y="583">Auditor</text>
+<rect x="348" y="218" width="226" height="86" rx="12" fill="white" stroke="#216596" stroke-width="2"/>
+<text x="461.0" y="249" font-size="20" font-weight="bold">P1 · Identidad</text>
+<text x="461.0" y="277" font-size="18" font-weight="normal">Contraseña y TOTP</text>
+<path d="M240 261 H348" marker-start="url(#inicio)" marker-end="url(#fin)" stroke="#334e68" stroke-width="2.5" fill="none"/><text x="292" y="250" font-size="19" font-weight="bold">F1</text>
+<rect x="348" y="334" width="226" height="86" rx="12" fill="white" stroke="#216596" stroke-width="2"/>
+<text x="461.0" y="365" font-size="20" font-weight="bold">P2 · Streaming</text>
+<text x="461.0" y="393" font-size="18" font-weight="normal">Catálogo y pistas</text>
+<path d="M240 377 H348" marker-start="url(#inicio)" marker-end="url(#fin)" stroke="#334e68" stroke-width="2.5" fill="none"/><text x="292" y="366" font-size="19" font-weight="bold">F2</text>
+<rect x="348" y="450" width="226" height="86" rx="12" fill="white" stroke="#216596" stroke-width="2"/>
+<text x="461.0" y="481" font-size="20" font-weight="bold">P3 · Tienda</text>
+<text x="461.0" y="509" font-size="18" font-weight="normal">Carrito y pedidos</text>
+<path d="M240 493 H348" marker-start="url(#inicio)" marker-end="url(#fin)" stroke="#334e68" stroke-width="2.5" fill="none"/><text x="292" y="482" font-size="19" font-weight="bold">F3</text>
+<rect x="348" y="566" width="226" height="86" rx="12" fill="white" stroke="#216596" stroke-width="2"/>
+<text x="461.0" y="597" font-size="20" font-weight="bold">P4 · Gestión</text>
+<text x="461.0" y="625" font-size="18" font-weight="normal">Roles y bitácora</text>
+<path d="M240 609 H348" marker-start="url(#inicio)" marker-end="url(#fin)" stroke="#334e68" stroke-width="2.5" fill="none"/><text x="292" y="598" font-size="19" font-weight="bold">F4</text>
+<rect x="960" y="124" width="205" height="80" rx="12" fill="white" stroke="#ab6417" stroke-width="2"/>
+<text x="1062.5" y="155" font-size="20" font-weight="bold">AniList</text>
+<text x="1062.5" y="183" font-size="18" font-weight="normal">Portadas y banners</text>
+<rect x="960" y="265" width="205" height="80" rx="12" fill="white" stroke="#ab6417" stroke-width="2"/>
+<text x="1062.5" y="296" font-size="20" font-weight="bold">Miruro</text>
+<text x="1062.5" y="324" font-size="18" font-weight="normal">Catálogo y fichas</text>
+<rect x="960" y="417" width="205" height="80" rx="12" fill="white" stroke="#ab6417" stroke-width="2"/>
+<text x="1062.5" y="448" font-size="20" font-weight="bold">CDN</text>
+<text x="1062.5" y="476" font-size="18" font-weight="normal">Listas y segmentos</text>
+<path d="M137 235 V161 H960" marker-start="url(#inicio)" marker-end="url(#fin)" stroke="#334e68" stroke-width="2.5" fill="none"/><text x="599" y="150" font-size="19" font-weight="bold">F9 · Imágenes</text>
+<path d="M574 353 H600 V305 H960" marker-start="url(#inicio)" marker-end="url(#fin)" stroke="#334e68" stroke-width="2.5" fill="none"/><text x="790" y="294" font-size="19" font-weight="bold">F7</text>
+<path d="M574 400 H600 V456 H960" marker-start="url(#inicio)" marker-end="url(#fin)" stroke="#334e68" stroke-width="2.5" fill="none"/><text x="790" y="445" font-size="19" font-weight="bold">F8</text>
+<rect x="627" y="200" width="224" height="78" rx="12" fill="white" stroke="#087868" stroke-width="2"/>
+<text x="739.0" y="231" font-size="20" font-weight="bold">D2 · Memoria</text>
+<text x="739.0" y="259" font-size="18" font-weight="normal">Sesiones y cachés</text>
+<path d="M574 248 H627" marker-start="url(#inicio)" marker-end="url(#fin)" stroke="#334e68" stroke-width="2.5" fill="none"/><text x="600" y="236" font-size="19" font-weight="bold">F6</text>
+<path d="M574 338 H584 V286 H642 V278" marker-start="url(#inicio)" marker-end="url(#fin)" stroke="#334e68" stroke-width="2.5" fill="none"/><text x="611" y="275" font-size="19" font-weight="bold">F6</text>
+<rect x="657" y="334" width="194" height="83" rx="12" fill="white" stroke="#087868" stroke-width="2"/>
+<text x="754.0" y="365" font-size="20" font-weight="bold">D3 · MP4</text>
+<text x="754.0" y="393" font-size="18" font-weight="normal">Archivo opcional</text>
+<path d="M657 376 H574"  marker-end="url(#fin)" stroke="#334e68" stroke-width="2.5" fill="none"/><text x="617" y="368" font-size="19" font-weight="bold">F10</text>
+<rect x="647" y="519" width="204" height="120" rx="12" fill="white" stroke="#087868" stroke-width="2"/>
+<text x="749.0" y="550" font-size="20" font-weight="bold">D1 · SQLite</text>
+<text x="749.0" y="578" font-size="18" font-weight="normal">Cuentas, pedidos,</text>
+<text x="749.0" y="606" font-size="18" font-weight="normal">listas y auditoría</text>
+<path d="M574 500 H610 V578 H647" marker-start="url(#inicio)" marker-end="url(#fin)" stroke="#334e68" stroke-width="2.5" fill="none"/><text x="615" y="568" font-size="19" font-weight="bold">F5</text>
+<path d="M574 615 H647" marker-start="url(#inicio)" marker-end="url(#fin)" stroke="#334e68" stroke-width="2.5" fill="none"/><text x="609" y="605" font-size="19" font-weight="bold">F5</text>
+<rect x="647" y="745" width="204" height="83" rx="12" fill="white" stroke="#087868" stroke-width="2"/>
+<text x="749.0" y="776" font-size="20" font-weight="bold">D4 · Respaldo</text>
+<text x="749.0" y="804" font-size="18" font-weight="normal">Copia y SHA-256</text>
+<path d="M749 639 V745"  marker-end="url(#fin)" stroke="#334e68" stroke-width="2.5" fill="none"/><text x="777" y="700" font-size="19" font-weight="bold">F11</text>
+<path d="M461 218 V187 H866 V582 H851" marker-start="url(#inicio)" marker-end="url(#fin)" stroke="#334e68" stroke-width="2.5" fill="none"/><text x="836" y="183" font-size="19" font-weight="bold">F5</text>
+<path d="M461 420 V436 H626 V530 H647" marker-start="url(#inicio)" marker-end="url(#fin)" stroke="#334e68" stroke-width="2.5" fill="none"/><text x="561" y="432" font-size="19" font-weight="bold">F5</text>
+<text x="462" y="728" font-size="19">F1–F4 · HTTPS</text>
+<text x="462" y="766" font-size="18">Autorización y datos</text>
+<text x="462" y="792" font-size="18">en el servidor</text>
+<text x="600" y="902" font-size="17">P: proceso   ·   D: almacén   ·   F: flujo lógico   ·   Zonas delimitadas: fronteras de confianza</text>
+</g></svg>

@@ -75,9 +75,9 @@ fn pagina_error(codigo: StatusCode, titulo: &str, mensaje: &str) -> Response {
     let html = format!(
         r#"<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{codigo} · Nakama Store</title><link rel="stylesheet" href="/static/css/estilos.css"></head>
+<title>{codigo} · AniVerse</title><link rel="stylesheet" href="/static/css/estilos.css"></head>
 <body><header class="barra-superior"><div class="contenedor barra-contenido">
-<a class="marca" href="/"><span class="marca-icono">N</span><span class="marca-texto">Nakama<strong>Store</strong></span></a>
+<a class="marca" href="/"><span class="marca-icono">A</span><span class="marca-texto">Ani<strong>Verse</strong></span></a>
 </div></header><main class="contenedor principal"><section class="tarjeta error-pagina">
 <p class="codigo-error">{codigo}</p><h1>{titulo}</h1><p class="texto-suave">{mensaje}</p>
 <div class="acciones"><a class="boton" href="/">Volver al catálogo</a></div></section></main></body></html>"#,
@@ -129,7 +129,7 @@ impl IntoResponse for AppError {
                 pagina_error(
                     StatusCode::BAD_GATEWAY,
                     "Video no disponible",
-                    "La fuente del episodio no respondió. Vuelva a intentarlo o use el comando de ani-cli.",
+                    "La fuente del episodio no respondió. Vuelva a intentarlo o busque la temporada en el catálogo en línea.",
                 )
             }
             AppError::Internal(detalle) => {

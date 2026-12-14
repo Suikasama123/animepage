@@ -83,7 +83,7 @@ const PASSWORDS_COMUNES: &[&str] = &[
     "1234567890ab",
     "qwerty123456",
     "contraseña123",
-    "nakama123456",
+    "aniverse123456",
     "animestore123",
     "otaku12345678",
 ];
@@ -598,7 +598,7 @@ mod pruebas {
 
     #[test]
     fn valida_correo_y_telefono() {
-        assert!(email_valido("cliente@nakamastore.example"));
+        assert!(email_valido("cliente@aniverse.example"));
         assert!(!email_valido("sin-arroba"));
         assert!(telefono_valido("+1 555 0100"));
         assert!(!telefono_valido("123"));
@@ -607,7 +607,7 @@ mod pruebas {
     #[test]
     fn politica_de_contrasenas() {
         assert!(!validar_password("corta", "a@b.example", "Ana").is_empty());
-        assert!(validar_password("Nakama-Segura-2026!", "ana@b.example", "Ana").is_empty());
+        assert!(validar_password("AniVerse-Segura-2026!", "ana@b.example", "Ana").is_empty());
     }
 
     #[test]

@@ -3,7 +3,7 @@ use std::{collections::BTreeSet, time::Duration};
 use axum::{
     body::Body,
     extract::{Path, Query, State},
-    http::{header, HeaderMap, HeaderValue, StatusCode},
+    http::{header, HeaderMap},
     response::{IntoResponse, Redirect, Response},
     Form, Json,
 };
@@ -36,6 +36,8 @@ const DIAS: &[&str] = &[
 
 #[derive(Debug, Deserialize)]
 pub struct CarteleraQuery {
+    pub cursor: Option<String>,
+    pub local: Option<String>,
     pub q: Option<String>,
     pub genero: Option<String>,
     pub estado: Option<String>,
@@ -152,12 +154,18 @@ async fn recomendados(pool: &SqlitePool, anime: &Anime) -> AppResult<Vec<Anime>>
 
 pub async fn inicio(State(state): State<AppState>, session: Session) -> AppResult<Response> {
     let usuario = usuario_actual(&state, &session).await?;
-    let destacado = sqlx::query(
-        "SELECT * FROM anime WHERE activo = 1 ORDER BY destacado DESC, puntuacion DESC LIMIT 1",
+    // Incluir la elección del administrador sin fijarla en el primer lugar.
+    let destacados = sqlx::query(
+        "SELECT * FROM (
+            SELECT * FROM anime WHERE activo = 1 AND episodios > 0
+            ORDER BY destacado DESC, RANDOM() LIMIT 5
+         ) ORDER BY RANDOM()",
     )
-    .fetch_optional(&state.pool)
+    .fetch_all(&state.pool)
     .await?
-    .map(|fila| Anime::desde_fila(&fila));
+    .iter()
+    .map(Anime::desde_fila)
+    .collect::<Vec<_>>();
 
     let en_emision = sqlx::query(
         "SELECT * FROM anime WHERE activo = 1 AND estado = 'En emisión'
@@ -232,7 +240,7 @@ pub async fn inicio(State(state): State<AppState>, session: Session) -> AppResul
     let contexto = combinar(
         base,
         serde_json::json!({
-            "destacado": destacado,
+            "destacados": destacados,
             "en_emision": en_emision,
             "top": top,
             "continuar": continuar,
@@ -240,7 +248,6 @@ pub async fn inicio(State(state): State<AppState>, session: Session) -> AppResul
             "dias": DIAS,
             "total_anime": total_anime,
             "total_episodios": total_episodios,
-            "comando_destacado": destacado.as_ref().map(|a| comando_ani_cli(&a.titulo)),
         }),
     );
     Ok(render(&state, "anime/inicio.html", contexto)?.into_response())
@@ -325,6 +332,7 @@ pub async fn cartelera(
         serde_json::json!({
             "animes": animes,
             "generos": generos(&state.pool).await?,
+            "solo_local": query.local.is_some() || !genero.is_empty() || !dia.is_empty() || query.pagina.is_some(),
             "dias": DIAS,
             "busqueda": busqueda,
             "genero": genero,
@@ -342,6 +350,38 @@ pub async fn como_ver(State(state): State<AppState>, session: Session) -> AppRes
     let usuario = usuario_actual(&state, &session).await?;
     let base = base(&state, &session, usuario.as_ref()).await?;
     Ok(render(&state, "anime/como_ver.html", base)?.into_response())
+}
+
+fn carpeta_videos(anime_id: i64) -> std::path::PathBuf {
+    std::path::Path::new("instance/videos").join(anime_id.to_string())
+}
+
+async fn videos_locales(anime_id: i64) -> AppResult<BTreeSet<i64>> {
+    let mut archivos = match tokio::fs::read_dir(carpeta_videos(anime_id)).await {
+        Ok(dir) => dir,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(BTreeSet::new()),
+        Err(e) => return Err(AppError::interno(e)),
+    };
+    let mut numeros = BTreeSet::new();
+    while let Some(archivo) = archivos.next_entry().await.map_err(AppError::interno)? {
+        let nombre = archivo.file_name();
+        let nombre = nombre.to_string_lossy();
+        if let Some(n) = nombre
+            .strip_suffix(".mp4")
+            .and_then(|s| s.parse::<i64>().ok())
+        {
+            if nombre == format!("{n}.mp4")
+                && archivo
+                    .file_type()
+                    .await
+                    .map_err(AppError::interno)?
+                    .is_file()
+            {
+                numeros.insert(n);
+            }
+        }
+    }
+    Ok(numeros)
 }
 
 pub async fn detalle(
@@ -363,9 +403,9 @@ pub async fn detalle(
         serde_json::json!({
             "anime": anime,
             "episodios": capitulos,
+            "locales": videos_locales(anime.id).await?,
             "entrada": entrada,
             "relacionados": relacionados,
-            "comando": comando_ani_cli(&anime.titulo),
             "estados_lista": ESTADOS_LISTA,
         }),
     );
@@ -392,34 +432,43 @@ pub async fn reproductor(
         Some(usuario) => entrada_lista(&state.pool, usuario.id, anime.id).await?,
         None => None,
     };
-    // La resolución real ocurre cuando el navegador pide /stream. Así la ficha
-    // del episodio responde de inmediato y el video muestra su propio progreso.
-    let stream_disponible = !anime.fuente_id.trim().is_empty() && episodio.numero > 0;
+    let local = videos_locales(anime.id).await?.contains(&numero);
     let base = base(&state, &session, usuario.as_ref()).await?;
     let contexto = combinar(
         base,
         serde_json::json!({
             "anime": anime,
             "episodio": episodio,
+            "ficha": format!("/anime/{anime_id}"),
+            "flujo": format!("/anime/{anime_id}/episodio/{numero}/stream"),
             "anterior": anterior,
             "siguiente": siguiente,
             "entrada": entrada,
-            "comando": comando_ani_cli(&anime.titulo),
-            "stream_disponible": stream_disponible,
+            "local": local,
         }),
     );
     Ok(render(&state, "anime/reproductor.html", contexto)?.into_response())
 }
 
-/// Transmite el MP4 del episodio a través del mismo origen.
-///
-/// Se conserva el encabezado `Range` para que el navegador pueda buscar
-/// dentro del video sin descargarlo completo.
+#[derive(Deserialize)]
+pub struct Calidad {
+    calidad: Option<String>,
+}
+
+impl Calidad {
+    fn ligera(&self) -> bool {
+        self.calidad.as_deref() == Some("sd")
+    }
+}
+
+/// Sirve el MP4 local con Range o una lista de reproducción HLS.
 pub async fn stream_episodio(
     State(state): State<AppState>,
     Path((anime_id, numero)): Path<(i64, i64)>,
-    headers: HeaderMap,
+    Query(calidad): Query<Calidad>,
+    request: axum::extract::Request,
 ) -> AppResult<Response> {
+    let headers = request.headers();
     let anime = anime_por_id(&state.pool, anime_id).await?;
     let existe = sqlx::query("SELECT 1 FROM episodios WHERE anime_id = ? AND numero = ?")
         .bind(anime.id)
@@ -433,7 +482,7 @@ pub async fn stream_episodio(
 
     // El streaming es público, pero se limita por IP para reducir el abuso de
     // ancho de banda sin afectar la reproducción normal (incluidos los saltos).
-    let ip = ip_cliente(&headers, state.config.trust_proxy);
+    let ip = ip_cliente(headers, state.config.trust_proxy);
     if !state
         .limite
         .permitir(&format!("stream:{ip}"), 240, Duration::from_secs(60))
@@ -441,75 +490,172 @@ pub async fn stream_episodio(
         return Err(AppError::TooManyRequests);
     }
 
-    let rango = headers
-        .get(header::RANGE)
-        .and_then(|valor| valor.to_str().ok())
-        .map(str::to_string);
-
-    // La URL del MP4 es temporal: si la fuente la rechaza se descarta la caché
-    // y se resuelve otra vez una sola vez antes de rendirse.
-    let mut ultimo_error = String::from("no se pudo abrir el video");
-    let mut upstream = None;
-    for intento in 0..2 {
-        let urls = match state
-            .fuente
-            .resolver(&anime.fuente_id, &anime.titulo, numero)
-            .await
-        {
-            Ok(urls) => urls,
-            Err(error) => {
-                ultimo_error = error;
-                continue;
-            }
-        };
-        match state.fuente.abrir_flujo(&urls, rango.clone()).await {
-            Ok(respuesta) if respuesta.status().is_success() => {
-                upstream = Some(respuesta);
-                break;
-            }
-            Ok(respuesta) => {
-                ultimo_error = format!("la fuente respondió {}", respuesta.status().as_u16());
-            }
-            Err(error) => ultimo_error = error,
+    let archivo = carpeta_videos(anime.id).join(format!("{numero}.mp4"));
+    match tokio::fs::symlink_metadata(&archivo).await {
+        Ok(meta) if meta.is_file() => {
+            let respuesta = tower_http::services::ServeFile::new(archivo)
+                .try_call(request)
+                .await
+                .map_err(AppError::interno)?;
+            return Ok(respuesta.map(Body::new));
         }
-        if intento == 0 {
-            state.fuente.invalidar(&anime.fuente_id, numero);
-        }
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+        Ok(_) => return Err(AppError::NotFound),
+        Err(e) => return Err(AppError::interno(e)),
     }
-    let upstream = upstream.ok_or(AppError::Upstream(ultimo_error))?;
-    let estado = upstream.status();
+    let lista = state
+        .fuente
+        .por_titulo(&anime.titulo, anime.mal_id, numero, calidad.ligera())
+        .await?;
+    Ok(hls(lista))
+}
 
-    let mut cabeceras = Vec::new();
-    for nombre in [
-        header::CONTENT_TYPE,
-        header::CONTENT_LENGTH,
-        header::CONTENT_RANGE,
-        header::ACCEPT_RANGES,
-        header::CACHE_CONTROL,
-        header::LAST_MODIFIED,
-        header::ETAG,
-    ] {
-        if let Some(valor) = upstream.headers().get(&nombre) {
-            cabeceras.push((nombre, valor.clone()));
-        }
-    }
+fn hls(lista: String) -> Response {
+    (
+        [
+            (header::CONTENT_TYPE, "application/vnd.apple.mpegurl"),
+            (header::CACHE_CONTROL, "no-store"),
+        ],
+        lista,
+    )
+        .into_response()
+}
 
-    let mut respuesta = Response::new(Body::from_stream(upstream.bytes_stream()));
-    *respuesta.status_mut() = estado;
-    let destino = respuesta.headers_mut();
-    for (nombre, valor) in cabeceras {
-        destino.insert(nombre, valor);
+fn limitar_catalogo(state: &AppState, headers: &HeaderMap) -> AppResult<()> {
+    let ip = ip_cliente(headers, state.config.trust_proxy);
+    if !state
+        .limite
+        .permitir(&format!("catalogo:{ip}"), 90, Duration::from_secs(60))
+    {
+        return Err(AppError::TooManyRequests);
     }
-    if !destino.contains_key(header::CONTENT_TYPE) {
-        destino.insert(header::CONTENT_TYPE, HeaderValue::from_static("video/mp4"));
+    Ok(())
+}
+
+pub async fn catalogo(
+    State(state): State<AppState>,
+    Query(query): Query<CarteleraQuery>,
+    headers: HeaderMap,
+) -> AppResult<Response> {
+    limitar_catalogo(&state, &headers)?;
+    let resultado = state
+        .fuente
+        .explorar(
+            query.q.as_deref().unwrap_or_default(),
+            query.estado.as_deref().unwrap_or_default(),
+            query.cursor.as_deref().unwrap_or_default(),
+        )
+        .await?;
+    Ok(Json(resultado).into_response())
+}
+
+pub async fn buscar_online(
+    State(state): State<AppState>,
+    Query(query): Query<CarteleraQuery>,
+    headers: HeaderMap,
+) -> AppResult<Response> {
+    limitar_catalogo(&state, &headers)?;
+    let titulo = query.q.as_deref().unwrap_or_default();
+    Ok(Json(state.fuente.buscar(titulo).await?).into_response())
+}
+
+pub async fn episodios_online(
+    State(state): State<AppState>,
+    Path(id): Path<String>,
+    headers: HeaderMap,
+) -> AppResult<Response> {
+    limitar_catalogo(&state, &headers)?;
+    Ok(Json(state.fuente.episodios(&id).await?).into_response())
+}
+
+pub async fn detalle_online(
+    State(state): State<AppState>,
+    session: Session,
+    Path(id): Path<String>,
+    headers: HeaderMap,
+) -> AppResult<Response> {
+    limitar_catalogo(&state, &headers)?;
+    let usuario = usuario_actual(&state, &session).await?;
+    let anime = state.fuente.detalle(&id).await?;
+    let contexto = combinar(
+        base(&state, &session, usuario.as_ref()).await?,
+        serde_json::json!({ "anime": anime, "id": id }),
+    );
+    Ok(render(&state, "anime/online.html", contexto)?.into_response())
+}
+
+pub async fn reproductor_online(
+    State(state): State<AppState>,
+    session: Session,
+    Path((id, ep)): Path<(String, String)>,
+    headers: HeaderMap,
+) -> AppResult<Response> {
+    limitar_catalogo(&state, &headers)?;
+    let usuario = usuario_actual(&state, &session).await?;
+    let anime = state.fuente.detalle(&id).await?;
+    let i = anime
+        .numeros
+        .iter()
+        .position(|n| n == &ep)
+        .ok_or(AppError::NotFound)?;
+    let contexto = combinar(
+        base(&state, &session, usuario.as_ref()).await?,
+        serde_json::json!({
+            "online": true,
+            "ficha": format!("/anime/online/{id}"),
+            "flujo": format!("/api/online/{id}/{ep}"),
+            "anime": anime,
+            "episodio": { "numero": ep, "duracion_min": anime.duracion },
+            "anterior": i.checked_sub(1).and_then(|n| anime.numeros.get(n)),
+            "siguiente": anime.numeros.get(i + 1),
+        }),
+    );
+    Ok(render(&state, "anime/reproductor.html", contexto)?.into_response())
+}
+
+pub async fn online(
+    State(state): State<AppState>,
+    Path((id, ep)): Path<(String, String)>,
+    Query(calidad): Query<Calidad>,
+    headers: HeaderMap,
+) -> AppResult<Response> {
+    limitar_catalogo(&state, &headers)?;
+    Ok(hls(state
+        .fuente
+        .resolver(&id, &ep, calidad.ligera())
+        .await?))
+}
+
+pub async fn pista(
+    State(state): State<AppState>,
+    Path((clave, indice)): Path<(String, usize)>,
+    headers: HeaderMap,
+) -> AppResult<Response> {
+    limitar_catalogo(&state, &headers)?;
+    Ok(hls(state.fuente.pista(&clave, indice).await?))
+}
+
+pub async fn recurso(
+    State(state): State<AppState>,
+    Path((clave, indice)): Path<(String, usize)>,
+    headers: HeaderMap,
+) -> AppResult<Response> {
+    let ip = ip_cliente(&headers, state.config.trust_proxy);
+    if !state
+        .limite
+        .permitir(&format!("media:{ip}"), 480, Duration::from_secs(60))
+    {
+        return Err(AppError::TooManyRequests);
     }
-    if !destino.contains_key(header::ACCEPT_RANGES) {
-        destino.insert(header::ACCEPT_RANGES, HeaderValue::from_static("bytes"));
-    }
-    if estado == StatusCode::PARTIAL_CONTENT && !destino.contains_key(header::CONTENT_RANGE) {
-        destino.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
-    }
-    Ok(respuesta)
+    let r = state.fuente.recurso(&clave, indice).await?;
+    Ok((
+        [
+            (header::CONTENT_TYPE, "application/octet-stream"),
+            (header::CACHE_CONTROL, "no-store"),
+        ],
+        Body::from_stream(r.bytes_stream()),
+    )
+        .into_response())
 }
 
 pub async fn marcar_progreso(
@@ -668,7 +814,7 @@ pub async fn quitar_lista(
 }
 
 // ---------------------------------------------------------------------------
-// API pública para el cliente de terminal (scripts/nakama-anime)
+// API pública para el cliente de terminal (scripts/aniverse-anime)
 // ---------------------------------------------------------------------------
 
 pub async fn api_cartelera(State(state): State<AppState>) -> AppResult<Json<serde_json::Value>> {

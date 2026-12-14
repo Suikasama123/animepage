@@ -1,16 +1,5 @@
 // Copia al portapapeles el texto indicado en data-copiar.
 // Script externo servido desde el mismo origen; no se usa JavaScript en línea.
-// Si el video en línea falla, muestra el aviso con la alternativa ani-cli.
-document.addEventListener(
-  "error",
-  (evento) => {
-    if (!(evento.target instanceof HTMLVideoElement)) return;
-    const aviso = document.getElementById("aviso-video");
-    if (aviso) aviso.hidden = false;
-  },
-  true,
-);
-
 document.addEventListener("click", async (evento) => {
   const boton = evento.target.closest("[data-copiar]");
   if (!boton) return;

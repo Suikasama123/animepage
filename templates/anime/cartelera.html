@@ -4,17 +4,23 @@
 <div class="seccion-cabecera">
   <div>
     <p class="etiqueta">Cartelera</p>
-    <h1>Todos los títulos</h1>
-    <p class="texto-suave">{{ total }} resultado{% if total != 1 %}s{% endif %} · página {{ pagina }} de {{ paginas }}</p>
+    <h1>{% if solo_local %}Selección AniVerse{% else %}Explorar anime{% endif %}</h1>
+    {% if solo_local %}<p class="texto-suave">{{ total }} resultado{% if total != 1 %}s{% endif %} · página {{ pagina }} de {{ paginas }}</p>{% endif %}
   </div>
-  <a class="boton boton-secundario boton-pequeno" href="/como-ver">Cómo ver con ani-cli</a>
+  <a class="boton boton-secundario boton-pequeno" href="/como-ver">Cómo ver</a>
 </div>
 
+<nav class="filtros" aria-label="Catálogo">
+  <a class="chip {% if not solo_local %}chip-activo{% endif %}" href="/cartelera?q={{ busqueda|urlencode }}">Catálogo en línea</a>
+  <a class="chip {% if solo_local %}chip-activo{% endif %}" href="/cartelera?local=1&amp;q={{ busqueda|urlencode }}">Selección AniVerse · guardar progreso</a>
+</nav>
 <form method="get" action="/cartelera" class="filtros-formulario" role="search">
+  {% if solo_local %}<input type="hidden" name="local" value="1">{% endif %}
   <div class="filtro-busqueda">
     <label for="q">Buscar</label>
-    <input id="q" type="search" name="q" value="{{ busqueda }}" maxlength="80" placeholder="Título, sinopsis o estudio…">
+    <input id="q" type="search" name="q" value="{{ busqueda }}" maxlength="80" placeholder="Buscar una serie o película…">
   </div>
+  {% if solo_local %}
   <div>
     <label for="genero">Género</label>
     <select id="genero" name="genero">
@@ -24,6 +30,7 @@
       {% endfor %}
     </select>
   </div>
+  {% endif %}
   <div>
     <label for="estado">Estado</label>
     <select id="estado" name="estado">
@@ -33,6 +40,7 @@
       <option value="Próximamente" {% if estado == 'Próximamente' %}selected{% endif %}>Próximamente</option>
     </select>
   </div>
+  {% if solo_local %}
   <div>
     <label for="dia">Día de estreno</label>
     <select id="dia" name="dia">
@@ -42,17 +50,25 @@
       {% endfor %}
     </select>
   </div>
+  {% endif %}
   <div class="filtro-acciones">
-    <button class="boton" type="submit">Filtrar</button>
-    <a class="boton boton-secundario" href="/cartelera">Limpiar</a>
+    <button class="boton" type="submit">Buscar</button>
+    <a class="boton boton-secundario" href="/cartelera{% if solo_local %}?local=1{% endif %}">Limpiar</a>
   </div>
 </form>
 
+{% if not solo_local %}
+  <p id="estado-busqueda" role="status" class="texto-suave">Cargando catálogo…</p>
+  <div class="rejilla-anime" id="series-online" data-titulo="{{ busqueda }}" data-estado="{{ estado }}"></div>
+  <div class="paginacion"><button class="boton" id="mas-online" hidden>Cargar más</button></div>
+  <script src="/static/js/cartelera.js" defer></script>
+  <noscript>Activa JavaScript para explorar los títulos en línea.</noscript>
+{% else %}
 <div class="filtros" aria-label="Filtrar por estado">
-  <a class="chip {% if not estado %}chip-activo{% endif %}" href="/cartelera?q={{ busqueda|urlencode }}&genero={{ genero|urlencode }}&dia={{ dia|urlencode }}">Todos</a>
-  <a class="chip {% if estado == 'En emisión' %}chip-activo{% endif %}" href="/cartelera?q={{ busqueda|urlencode }}&genero={{ genero|urlencode }}&dia={{ dia|urlencode }}&estado=En+emisi%C3%B3n">En emisión</a>
-  <a class="chip {% if estado == 'Finalizado' %}chip-activo{% endif %}" href="/cartelera?q={{ busqueda|urlencode }}&genero={{ genero|urlencode }}&dia={{ dia|urlencode }}&estado=Finalizado">Finalizados</a>
-  <a class="chip {% if estado == 'Próximamente' %}chip-activo{% endif %}" href="/cartelera?q={{ busqueda|urlencode }}&genero={{ genero|urlencode }}&dia={{ dia|urlencode }}&estado=Pr%C3%B3ximamente">Próximamente</a>
+  <a class="chip {% if not estado %}chip-activo{% endif %}" href="/cartelera?local=1&amp;q={{ busqueda|urlencode }}&genero={{ genero|urlencode }}&dia={{ dia|urlencode }}">Todos</a>
+  <a class="chip {% if estado == 'En emisión' %}chip-activo{% endif %}" href="/cartelera?local=1&amp;q={{ busqueda|urlencode }}&genero={{ genero|urlencode }}&dia={{ dia|urlencode }}&estado=En+emisi%C3%B3n">En emisión</a>
+  <a class="chip {% if estado == 'Finalizado' %}chip-activo{% endif %}" href="/cartelera?local=1&amp;q={{ busqueda|urlencode }}&genero={{ genero|urlencode }}&dia={{ dia|urlencode }}&estado=Finalizado">Finalizados</a>
+  <a class="chip {% if estado == 'Próximamente' %}chip-activo{% endif %}" href="/cartelera?local=1&amp;q={{ busqueda|urlencode }}&genero={{ genero|urlencode }}&dia={{ dia|urlencode }}&estado=Pr%C3%B3ximamente">Próximamente</a>
 </div>
 
 {% if animes %}
@@ -65,11 +81,11 @@
   {% if paginas > 1 %}
     <nav class="paginacion" aria-label="Paginación">
       {% if pagina > 1 %}
-        <a class="boton boton-secundario boton-pequeno" href="/cartelera?q={{ busqueda|urlencode }}&genero={{ genero|urlencode }}&estado={{ estado|urlencode }}&dia={{ dia|urlencode }}&pagina={{ pagina - 1 }}">Anterior</a>
+        <a class="boton boton-secundario boton-pequeno" href="/cartelera?local=1&amp;q={{ busqueda|urlencode }}&genero={{ genero|urlencode }}&estado={{ estado|urlencode }}&dia={{ dia|urlencode }}&pagina={{ pagina - 1 }}">Anterior</a>
       {% endif %}
       <span>Página {{ pagina }} de {{ paginas }}</span>
       {% if pagina < paginas %}
-        <a class="boton boton-secundario boton-pequeno" href="/cartelera?q={{ busqueda|urlencode }}&genero={{ genero|urlencode }}&estado={{ estado|urlencode }}&dia={{ dia|urlencode }}&pagina={{ pagina + 1 }}">Siguiente</a>
+        <a class="boton boton-secundario boton-pequeno" href="/cartelera?local=1&amp;q={{ busqueda|urlencode }}&genero={{ genero|urlencode }}&estado={{ estado|urlencode }}&dia={{ dia|urlencode }}&pagina={{ pagina + 1 }}">Siguiente</a>
       {% endif %}
     </nav>
   {% endif %}
@@ -79,5 +95,6 @@
     <p>Pruebe con otra búsqueda o quite los filtros.</p>
     <a class="boton boton-secundario" href="/cartelera">Ver toda la cartelera</a>
   </div>
+{% endif %}
 {% endif %}
 {% endblock %}

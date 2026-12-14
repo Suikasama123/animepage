@@ -681,7 +681,7 @@ pub async fn configurar_totp_post(
     flash(
         &session,
         "success",
-        "Segundo factor configurado. Bienvenido a Nakama Store.",
+        "Segundo factor configurado. Bienvenido a AniVerse.",
     )
     .await?;
     Ok(Redirect::to(&destino).into_response())

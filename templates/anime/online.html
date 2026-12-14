@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block titulo %}{{ anime.titulo }}{% endblock %}
+{% block contenido %}
+<nav class="migas" aria-label="Ruta de navegación">
+  <a href="/cartelera">Cartelera</a> / <span>{{ anime.titulo }}</span>
+</nav>
+<section class="detalle-anime">
+  <div class="detalle-anime-poster">
+    <img src="{{ anime.imagen_url }}" referrerpolicy="no-referrer" alt="Póster de {{ anime.titulo }}">
+  </div>
+  <div class="detalle-anime-info">
+    <p class="etiqueta">Catálogo en línea</p>
+    <h1>{{ anime.titulo }}</h1>
+    <p class="texto-suave">
+      {% if anime.temporada %}{{ anime.temporada }} · {% endif %}
+      {{ anime.numeros|length }} episodios
+      {% if anime.duracion %} · {{ anime.duracion }} min por episodio{% endif %}
+    </p>
+    {% if anime.numeros %}
+      <a class="boton" href="/anime/online/{{ id }}/episodio/{{ anime.numeros[0] }}">▶ Ver episodio {{ anime.numeros[0] }}</a>
+    {% endif %}
+  </div>
+</section>
+<section class="seccion">
+  <h2>Episodios</h2>
+  {% if anime.numeros %}
+    <ol class="lista-episodios">
+    {% for numero in anime.numeros %}
+      <li class="episodio">
+        <a class="episodio-enlace" href="/anime/online/{{ id }}/episodio/{{ numero }}">
+          <img src="{{ anime.imagen_url }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+          <span class="episodio-play" aria-hidden="true"></span>
+          <span class="episodio-titulo">Episodio {{ numero }}</span>
+          {% if anime.duracion %}<span class="episodio-duracion">{{ anime.duracion }} min</span>{% endif %}
+        </a>
+      </li>
+    {% endfor %}
+    </ol>
+  {% else %}
+    <p>Todavía no hay episodios disponibles.</p>
+  {% endif %}
+</section>
+{% endblock %}

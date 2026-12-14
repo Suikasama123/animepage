@@ -24,7 +24,7 @@ fn main() {
     println!();
     println!("# Opcionales");
     println!("BIND_ADDR=127.0.0.1:5000");
-    println!("DATABASE_PATH=instance/nakama.db");
+    println!("DATABASE_PATH=instance/aniverse.db");
     println!("SESSION_MINUTOS=30");
     println!("COOKIE_SECURE=false");
     println!("FORCE_HTTPS=false");

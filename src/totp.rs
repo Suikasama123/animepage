@@ -67,9 +67,9 @@ pub fn verificar(secreto: &str, codigo: &str, ultimo_paso: Option<i64>) -> Optio
 }
 
 pub fn uri(secreto: &str, email: &str) -> String {
-    let nombre = format!("Nakama Store:{email}");
+    let nombre = format!("AniVerse:{email}");
     let etiqueta = urlencoding::encode(&nombre);
-    let emisor = urlencoding::encode("Nakama Store");
+    let emisor = urlencoding::encode("AniVerse");
     format!(
         "otpauth://totp/{etiqueta}?secret={secreto}&issuer={emisor}&algorithm=SHA1&digits=6&period=30"
     )

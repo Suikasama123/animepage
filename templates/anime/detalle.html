@@ -81,12 +81,15 @@
   {% if episodios %}
     <ol class="lista-episodios">
       {% for episodio in episodios %}
-        <li class="episodio {% if entrada and episodio.numero <= entrada.progreso %}episodio-visto{% endif %}">
+        {% set visto = entrada and episodio.numero <= entrada.progreso %}
+        <li class="episodio">
           <a class="episodio-enlace" href="/anime/{{ anime.id }}/episodio/{{ episodio.numero }}">
-            <span class="episodio-numero">{{ episodio.numero }}</span>
+            <img src="{{ anime.imagen_url }}" alt="" loading="lazy" decoding="async">
+            <span class="episodio-demo">{% if episodio.numero in locales %}Local{% else %}En línea{% endif %}</span>
+            {% if visto %}<span class="episodio-visto">✓ Visto</span>{% endif %}
+            <span class="episodio-play" aria-hidden="true"></span>
             <span class="episodio-titulo">{{ episodio.titulo }}</span>
             <span class="episodio-duracion">{{ episodio.duracion_min }} min</span>
-            <span class="episodio-demo">{% if anime.fuente_id %}En línea{% else %}ani-cli{% endif %}</span>
           </a>
         </li>
       {% endfor %}
@@ -97,20 +100,6 @@
       <p>Este título está en producción. Mientras tanto puede agregarlo a Mi lista.</p>
     </div>
   {% endif %}
-</section>
-
-<section class="seccion">
-  <div class="seccion-cabecera">
-    <div>
-      <h2>Alternativa: reproducir con ani-cli</h2>
-      <p class="texto-suave">Si el video en línea no carga, este título también se puede reproducir desde su terminal, sin descargas. Copie el comando:</p>
-    </div>
-  </div>
-  <div class="comando-caja">
-    <pre class="comando"><code>{{ comando }}</code></pre>
-    <button class="boton boton-secundario boton-pequeno" type="button" data-copiar="{{ comando }}">Copiar</button>
-  </div>
-  <p class="ayuda">Requiere tener instalados <code>ani-cli</code> y <code>mpv</code>. Vea la guía en <a href="/como-ver">Cómo ver</a>.</p>
 </section>
 
 {% if relacionados %}

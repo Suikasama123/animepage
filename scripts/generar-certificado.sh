@@ -9,7 +9,7 @@ mkdir -p "$DESTINO"
 openssl req -x509 -newkey rsa:2048 -sha256 -days 365 -nodes \
   -keyout "$DESTINO/dev-key.pem" \
   -out "$DESTINO/dev-cert.pem" \
-  -subj "/O=Nakama Store/OU=Desarrollo/CN=localhost" \
+  -subj "/O=AniVerse/OU=Desarrollo/CN=localhost" \
   -addext "subjectAltName=DNS:localhost,IP:127.0.0.1" \
   -addext "keyUsage=digitalSignature,keyEncipherment" \
   -addext "extendedKeyUsage=serverAuth"

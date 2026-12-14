@@ -1,23 +1,22 @@
-# Nakama Store
+# AniVerse · Streaming y comercio electrónico
 
-Aplicación web segura de **streaming de anime** y **tienda de merchandising**, desarrollada en Rust con Axum, SQLite y plantillas renderizadas en el servidor. Es el proyecto final de la asignatura **Seguridad Informática (IS3013)**.
+**Carlos Daniel Ochoa Molina** · Universidad Privada Boliviana · Seguridad Informática (IS3012) · II-2026
 
-La sección principal es la **cartelera de anime**: permite explorar títulos, ver episodios en el navegador, guardar progreso y mantener una lista personal. La **tienda** es una sección secundaria con catálogo, carrito, checkout, historial de pedidos y panel administrativo.
+AniVerse S.R.L. es una empresa ficticia de video bajo demanda especializada en anime. Esta aplicación integra catálogo, reproducción de series y películas, listas personales y pedidos de productos físicos. La tienda simula el proceso de compra sin cobrar dinero real.
 
----
+[Informe y anexos en PDF](docs/documento-final.pdf) · [Diagrama de datos](docs/dfd-nivel-1.svg) · [Guion de demostración](docs/demostracion.md) · [Evidencias](docs/evidencias/README.md)
+
+Docente: PhD(c). Ing. René Fernando Sosa Santos · Autor: [Suikasama123](https://github.com/Suikasama123) · danielochoa1@upb.edu
 
 ## 1. Características
 
 ### Cartelera y reproducción
 
-- Portada con título destacado, agenda semanal y filtros.
-- Catálogo con búsqueda, género, estado y paginación.
-- Ficha de anime con sinopsis, metadatos y lista de episodios.
-- Reproductor HTML5 con `Range` para pausar, buscar y reanudar.
-- Resolución de episodios en una fuente pública y proxy del mismo origen.
-- Rotación de espejos y caché con TTL para tolerar caídas.
-- Progreso por usuario, Mi lista y API pública JSON.
-- Alternativa con **ani-cli** y cliente de terminal incluido.
+- Carrusel de recomendaciones, agenda y selección local con filtros de género y día.
+- Cartelera en línea con búsqueda, estado y paginación por cursor. Cada serie y episodio tiene su propia URL.
+- Reproductor HTML5 con HLS, selección de calidad y audio cuando hay varias pistas. El navegador recuerda las preferencias.
+- Progreso y Mi lista para la selección de SQLite. MP4 local opcional con solicitudes por intervalo.
+- No se requieren Docker, mpv ni ani-cli para usar el reproductor web.
 
 ### Tienda
 
@@ -30,7 +29,7 @@ La sección principal es la **cartelera de anime**: permite explorar títulos, v
 ### Seguridad
 
 - Contraseñas con **Argon2id**.
-- **TOTP** obligatorio para staff y disponible para clientes.
+- **TOTP** obligatorio para todas las cuentas, incluidos los clientes.
 - Cuatro roles: cliente, vendedor, administrador y auditor.
 - Autorización en servidor en cada ruta sensible.
 - **AES-256-GCM** para dirección, teléfono y secretos TOTP.
@@ -63,43 +62,32 @@ La sección principal es la **cartelera de anime**: permite explorar títulos, v
 
 ## 3. Requisitos
 
-- Rust estable y Cargo.
-- Python 3 con `requests` para la suite E2E.
-- Opcional: `mpv` y `ani-cli` para la alternativa de terminal.
-- Opcional: `ssh` para publicar por túnel HTTPS.
+Linux, Git, Rust estable con Cargo, compilador C, herramientas de compilación y OpenSSL para el certificado. Probado con Rust 1.100.1. Se necesita Internet para obtener dependencias y usar el catálogo externo. Para iniciar sesión se requiere una aplicación TOTP y reloj sincronizado. La preparación del PDF es opcional.
 
----
-
-## 4. Puesta en marcha
+## 4. Primera instalación
 
 ```bash
-# 1. Compilar
-cargo build
-
-# 2. Generar secretos y crear .env
-cargo run --bin generar-secretos
-
-# 3. Sembrar la base de demostración
-cargo run --bin seed -- --reset
-
-# 4. Iniciar
-cargo run
+git clone https://github.com/Suikasama123/animepage.git
+cd animepage
+cargo build --locked
+(umask 077; set -C; ./target/debug/generar-secretos > .env)
+./target/debug/seed
 ```
 
-La aplicación escucha en `http://127.0.0.1:5000`.
+Ejecuta desde la raíz del proyecto. En una instalación existente conserva `.env` y la base; no repitas la inicialización. Las cuentas de demostración se generan localmente en `instance/credenciales-demo.txt` (permisos 600). No publiques ese archivo, los códigos QR ni las claves.
 
-Las credenciales de demostración se generan en `instance/credenciales-demo.txt` con permisos `600`. **No se versionan ni se comparten públicamente.**
+Para la presentación sigue el apartado 5. Solo para desarrollo local por HTTP ejecuta `./target/debug/aniverse` y abre `http://127.0.0.1:5000`. Detén el proceso con Ctrl+C antes de cambiar de modo.
 
 ### Variables de entorno
 
-Copiar `.env.example` a `.env` y completar:
+Para configurar manualmente, consultar `.env.example`. Si se actualiza una instalación anterior, conservar el `.env`, sus claves y la ruta `DATABASE_PATH` de la base existente.
 
 ```env
 SECRET_KEY=<secreto de al menos 50 caracteres>
 DATA_ENC_KEY=<base64 de 32 bytes>
 TOTP_ENC_KEY=<base64 de 32 bytes>
 BIND_ADDR=127.0.0.1:5000
-DATABASE_PATH=instance/nakama.db
+DATABASE_PATH=instance/aniverse.db
 SESSION_MINUTOS=30
 COOKIE_SECURE=false
 FORCE_HTTPS=false
@@ -114,72 +102,36 @@ SSL_KEY=certs/dev-key.pem
 
 ---
 
-## 5. HTTPS
+## 5. Demostración HTTPS local
 
-### TLS local
+Genera el certificado una sola vez. Es autofirmado para desarrollo; el cliente debe confiar en ese certificado local. No se necesita un túnel público.
 
 ```bash
 bash scripts/generar-certificado.sh
-USE_TLS=true SSL_CERT=certs/dev-cert.pem SSL_KEY=certs/dev-key.pem cargo run
+BIND_ADDR=127.0.0.1:5443 USE_TLS=true COOKIE_SECURE=true FORCE_HTTPS=false \
+  SSL_CERT=certs/dev-cert.pem SSL_KEY=certs/dev-key.pem ./target/debug/aniverse
 ```
 
-Abrir `https://127.0.0.1:5443` y aceptar el certificado de desarrollo.
+Abre **https://127.0.0.1:5443/**. En otra terminal desde el proyecto, `curl --cacert certs/dev-cert.pem https://127.0.0.1:5443/ -o /dev/null -w '%{http_code}\n'` debe responder `200`. El certificado local no acredita un dominio público.
 
-### Túnel público para la demostración
-
-Con la aplicación en `127.0.0.1:5000`:
+## 6. Verificación y documentación
 
 ```bash
-# Opción 1: Serveo
-ssh -o StrictHostKeyChecking=no -R 80:localhost:5000 serveo.net
-
-# Opción 2: Pinggy
-ssh -p 443 -R0:localhost:5000 a.pinggy.io
-```
-
-El túnel imprime una URL `https://...`. Es temporal: si se reinicia, cambia. Para la demostración se recomienda abrirlo unos minutos antes y mantener el proceso activo.
-
-También puede usar el script incluido, que inicia la aplicación, abre el túnel y guarda la URL en `instance/tunel-url.txt`:
-
-```bash
-./scripts/iniciar-demo.sh
-./scripts/detener-demo.sh
-```
-
----
-
-## 6. Pruebas
-
-```bash
-# Unitarias
-cargo test
-
-# Formato y lint
+cargo test --locked --lib
 cargo fmt --check
-cargo clippy --all-targets
-
-# Extremo a extremo (con la app en ejecución)
-python3 scripts/prueba_e2e.py
-
-# Análisis estático
-semgrep --config=p/rust --config=p/secrets --metrics=off .
-bandit -r scripts
+cargo clippy --locked --all-targets -- -D warnings
+python3 scripts/verificar-demo.py
 ```
 
-Resultados de la última ejecución:
+El último comando requiere el binario compilado, Python 3 y OpenSSL. Trabaja en una carpeta temporal con base independiente, comprueba ocho páginas por HTTPS y recupera una copia de prueba. No usa la base habitual. Consulta [alcance y resultados](docs/evidencias/README.md) para distinguir pruebas actuales e históricas.
 
-| Prueba | Resultado |
-|---|---|
-| `cargo test` | 8/8 |
-| `cargo clippy` | Sin advertencias |
-| Semgrep | 0 hallazgos |
-| Bandit | 0 hallazgos |
-| E2E | 67/67 |
-| Reproducción | 12/12 títulos con HTTP 206 |
+Para regenerar los HTML y el PDF (Python 3 con `venv`, Pango y fuentes DejaVu):
 
-Evidencias en `docs/evidencias/`.
-
----
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r scripts/requirements-informe.txt
+.venv/bin/python scripts/generar-informe-html.py --pdf
+```
 
 ## 7. Estructura
 
@@ -214,7 +166,7 @@ Evidencias en `docs/evidencias/`.
 ├── static/
 ├── scripts/
 │   ├── prueba_e2e.py
-│   ├── nakama-anime
+│   ├── aniverse-anime
 │   ├── generar-certificado.sh
 │   └── restaurar.sh
 ├── docs/
@@ -234,10 +186,19 @@ Evidencias en `docs/evidencias/`.
 | Ruta | Descripción |
 |---|---|
 | `/` | Portada de la cartelera |
-| `/cartelera` | Catálogo de anime |
-| `/anime/:id` | Ficha y episodios |
+| `/cartelera` | Catálogo en línea y selección AniVerse |
+| `/anime` | Alias de la cartelera |
+| `/anime/:id` | Ficha y episodios de la selección AniVerse |
+| `/anime/online/:id` | Ficha y episodios desde el catálogo en línea |
+| `/anime/online/:id/episodio/:n` | Reproductor del catálogo en línea |
 | `/anime/:id/episodio/:n` | Reproductor |
-| `/anime/:id/episodio/:n/stream` | Proxy de video con Range |
+| `/anime/:id/episodio/:n/stream` | Lista HLS o MP4 local con Range (`calidad=sd`) |
+| `/api/online?q=...` | Búsqueda en el catálogo en línea |
+| `/api/catalogo` | Cartelera en línea con portadas y paginación (`q`, `estado`, `cursor`) |
+| `/api/online/:id` | Episodios de una temporada |
+| `/api/online/:id/:ep` | Lista HLS del episodio en línea |
+| `/media/:clave/:indice` | Recurso de una lista activa |
+| `/pista/:clave/:indice` | Lista HLS de video o audio de un episodio con pistas separadas |
 | `/mi-lista` | Lista personal |
 | `/api/cartelera` | API pública JSON |
 | `/tienda` | Catálogo de productos |
@@ -258,8 +219,8 @@ Evidencias en `docs/evidencias/`.
 |---|---|
 | Cliente | Ver cartelera, reproducir, guardar progreso, comprar, ver sus pedidos |
 | Vendedor | Gestionar productos, pedidos y cartelera; no usuarios ni auditoría |
-| Administrador | Todo, incluidos usuarios, roles, auditoría y configuración |
-| Auditor | Consultar auditoría y exportar CSV; no modificar |
+| Administrador | Gestionar usuarios, roles, productos, pedidos y selección local; consultar auditoría |
+| Auditor | Ver panel, consultar auditoría y exportar CSV; no modificar |
 
 ---
 
@@ -281,53 +242,56 @@ Evidencias en `docs/evidencias/`.
 cargo run --bin backup
 ```
 
-Genera una copia en `respaldos/`.
+Genera `respaldos/aniverse-AAAAMMDD-HHMMSS.db` y su `.sha256` mediante `VACUUM INTO`. Verifica la integridad y aplica permisos restringidos. El resumen SHA-256 no cifra los archivos. Almacena las copias en soporte cifrado y custodia las claves originales por separado.
 
 ### Restauración
 
-```bash
-bash scripts/restaurar.sh respaldos/<archivo>.db
-```
-
-Detenga la aplicación antes de restaurar.
-
-### Limpieza de la demo
+Detén AniVerse, conserva una copia del destino y verifica la ruta antes de restaurar. El script reemplaza la base indicada y elimina sus archivos auxiliares WAL/SHM. `DATABASE_PATH` debe exportarse explícitamente si se usa una ruta personalizada.
 
 ```bash
-cargo run --bin seed -- --reset
+DATABASE_PATH=instance/aniverse.db bash scripts/restaurar.sh respaldos/aniverse-AAAAMMDD-HHMMSS.db
 ```
 
-Regenera usuarios, productos, anime y credenciales. No usar en producción.
+Sustituye la fecha y hora por las reales. Verifica el acceso y los pedidos después de reiniciar con las mismas claves. La copia no incluye `.env`, certificados ni videos. Frecuencia, retención y custodia: [política P-08](docs/politicas-seguridad.md).
+
+## 12. Reproductor web
+
+El servidor implementa en Rust el flujo de búsqueda y selección de pistas de [ani-cli 5.2.3](https://github.com/pystardust/ani-cli). Se coteja la temporada por identificador MAL o título. El reproductor usa [hls.js 1.7.5](https://github.com/video-dev/hls.js) incluido en `static/js` o HLS nativo. En `/cartelera`, «Cargar más» consulta la siguiente página del proveedor. Las portadas se cargan desde AniList. El progreso personal solo se guarda en «Selección AniVerse» (`/cartelera?local=1`).
+
+### Cliente de terminal opcional e independiente
+
+El cliente requiere Python 3, `mpv`, `curl`, `fzf` y [ani-cli](https://github.com/pystardust/ani-cli) (probado con 5.2.3). En Linux con `xdg-utils`, registre el cliente **en la computadora del navegador** para abrir enlaces `aniverse://` en una terminal. Repita el registro si mueve el proyecto.
+
+```bash
+chmod +x scripts/aniverse-anime
+./scripts/aniverse-anime --registrar
+./scripts/aniverse-anime
+./scripts/aniverse-anime --list
+./scripts/aniverse-anime --search k-on
+./scripts/aniverse-anime -e 1 "K-On!"
+```
+
+Sin argumentos, `--list` y `--search` usan `/api/cartelera`. Este cliente es independiente de la reproducción web.
 
 ---
 
-## 12. Cliente de terminal
+## 13. Biblioteca local
 
-`scripts/nakama-anime` consulta `/api/cartelera` y lanza `ani-cli` con el título elegido:
+Guarde un MP4 autorizado (preferiblemente H.264 y AAC) en `instance/videos/<id del anime>/<número de episodio>.mp4`, sin ceros iniciales. Por ejemplo, `/anime/1/episodio/1` corresponde a `instance/videos/1/1.mp4`. Recargue la ficha. Solo se sirven capítulos registrados de series activas y son accesibles para quienes acceden a la cartelera pública. Los videos no se incluyen en Git ni en el respaldo de SQLite.
 
-```bash
-chmod +x scripts/nakama-anime
-./scripts/nakama-anime
-./scripts/nakama-anime --list
-./scripts/nakama-anime --search k-on
-./scripts/nakama-anime "K-On!"
-```
-
----
-
-## 13. Limitaciones y uso responsable
+## 14. Limitaciones y uso responsable
 
 - El proyecto es una **demostración académica**.
-- Nakama Store no aloja, descarga ni redistribuye video: resuelve una fuente pública y lo transmite en modo proxy.
-- La disponibilidad del video depende de terceros; existe la alternativa ani-cli.
+- Sin MP4 local, el servidor solicita el manifiesto HLS y retransmite los segmentos bajo demanda.
+- El catálogo y la reproducción en línea dependen de Miruro y las CDN. ani-cli puede compartir proveedor.
 - SQLite y las sesiones en memoria son adecuados para la demo, no para producción a gran escala.
 - El túnel público es temporal y no sustituye un despliegue con dominio, WAF y monitorización.
 - Utilice la fuente externa y ani-cli solo donde la legislación aplicable lo permita y respetando los derechos de autor.
 
 ---
 
-## 14. Créditos
+## 15. Créditos
 
-Proyecto final de **Seguridad Informática (IS3013)**. Construido con Rust, Axum, SQLx, Minijinja, tower-sessions, rustls y Argon2.
+Proyecto final de **Seguridad Informática (IS3012)**. Construido con Rust, Axum, SQLx, Minijinja, tower-sessions, rustls y Argon2.
 
 La documentación incluye análisis STRIDE, matriz de riesgos, políticas alineadas con ISO/IEC 27001:2022 y NIST CSF 2.0, y un plan de respuesta a incidentes basado en NIST SP 800-61r3.
