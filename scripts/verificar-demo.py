@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Ensayo con binarios locales, certificado, datos y puerto temporales."""
 
+import argparse
 import os
 from pathlib import Path
 import shutil
@@ -29,7 +30,7 @@ def resumen(ruta):
         ).fetchone()
 
 
-def verificar(d):
+def verificar(d, integral=False):
     for nombre in ("static", "templates", "schema.sql"):
         (d / nombre).symlink_to(ROOT / nombre)
     with socket.socket() as sock:
@@ -63,6 +64,9 @@ def verificar(d):
                     if not isinstance(error.reason, ConnectionRefusedError) or intento == 29:
                         raise
                     time.sleep(0.1)
+        if integral:
+            from recorrido import probar
+            referencia = probar(d, host)
     finally:
         servidor.terminate()
         servidor.wait(timeout=10)
@@ -77,8 +81,20 @@ def verificar(d):
         raise RuntimeError("Los totales recuperados no coinciden con la base de prueba")
     print("Copia recuperada · SHA-256 e integridad correctos · coincidencia de totales")
     print("Usuarios, anime, productos y episodios:", conteos)
+    if integral:
+        with sqlite3.connect(destino) as db:
+            datos = db.execute(
+                "SELECT p.estado, l.progreso FROM pedidos p JOIN mi_lista l "
+                "ON l.usuario_id = p.usuario_id WHERE p.referencia = ? AND l.anime_id = 2",
+                (referencia,),
+            ).fetchone()
+            if datos != ("pagado", 1):
+                raise RuntimeError("No se recuperaron el pedido y el progreso de la prueba")
+            print("Recuperación funcional · pedido pagado y progreso de episodio 1 verificados")
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--integral", action="store_true", help="Añadir flujos de cuenta, selección y tienda (requests)")
     with tempfile.TemporaryDirectory(prefix="aniverse-") as carpeta:
-        verificar(Path(carpeta))
+        verificar(Path(carpeta), parser.parse_args().integral)

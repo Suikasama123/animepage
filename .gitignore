@@ -5,6 +5,8 @@
 /.cargo/
 .env
 /.venv/
+/certs-docker.pem
+/recuperada.db*
 __pycache__/
 *.pyc
 .semgrep/

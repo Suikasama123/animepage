@@ -1,0 +1,31 @@
+rules:
+  - id: uso-de-argon2
+    message: Referencia a Argon2.
+    severity: INFO
+    languages: [rust]
+    pattern: Argon2::default()
+  - id: uso-de-cifrado
+    message: Referencia a AES-GCM.
+    severity: INFO
+    languages: [rust]
+    pattern: Aes256Gcm::new_from_slice(...)
+  - id: uso-de-roles
+    message: Llamada a autorización por rol.
+    severity: INFO
+    languages: [rust]
+    pattern: requerir_rol(...)
+  - id: uso-de-auditoria
+    message: Llamada al registro de eventos.
+    severity: INFO
+    languages: [rust]
+    pattern: auditar(...)
+  - id: uso-de-totp
+    message: Llamada a verificación TOTP.
+    severity: INFO
+    languages: [rust]
+    pattern: totp::verificar(...)
+  - id: uso-de-csrf
+    message: Llamada a validación de formulario.
+    severity: INFO
+    languages: [rust]
+    pattern: validar_csrf(...)

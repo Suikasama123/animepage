@@ -1,0 +1,493 @@
+{
+  "fecha_utc": "2026-12-14",
+  "alcance": "Calidad de código e inventario positivo. No certifica ausencia de vulnerabilidades o secretos.",
+  "calidad": {
+    "semgrep": "1.189.0",
+    "reglas": "scripts/semgrep-calidad.yml",
+    "sha256_entradas": "ec49011dbc1fd48f47dec1818f2bad2e0845243da10aa4496f5147c827cedbec",
+    "archivos": [
+      "scripts/aniverse-anime",
+      "scripts/generar-informe-html.py",
+      "scripts/informe-estatico.py",
+      "scripts/prueba_e2e.py",
+      "scripts/recorrido.py",
+      "scripts/respaldo-cifrado.py",
+      "scripts/verificar-demo.py",
+      "src/anime_fuente.rs",
+      "src/bin/backup.rs",
+      "src/bin/codigo-totp.rs",
+      "src/bin/generar-secretos.rs",
+      "src/bin/probar_fuente.rs",
+      "src/bin/seed.rs",
+      "src/cart.rs",
+      "src/config.rs",
+      "src/constants.rs",
+      "src/crypto.rs",
+      "src/db.rs",
+      "src/error.rs",
+      "src/lib.rs",
+      "src/main.rs",
+      "src/models.rs",
+      "src/routes/admin.rs",
+      "src/routes/anime.rs",
+      "src/routes/auth.rs",
+      "src/routes/mod.rs",
+      "src/routes/shop.rs",
+      "src/security.rs",
+      "src/state.rs",
+      "src/templates.rs",
+      "src/totp.rs",
+      "src/usuarios.rs",
+      "static/js/cartelera.js",
+      "static/js/copiar.js",
+      "static/js/inicio.js",
+      "static/js/reproductor.js"
+    ],
+    "total": 0,
+    "por_regla": {},
+    "ubicaciones": []
+  },
+  "inventario": {
+    "semgrep": "1.189.0",
+    "reglas": "scripts/semgrep-inventario.yml",
+    "sha256_entradas": "532de8bec049364dad074222fc048b8bbaad6de6e30ddf3bbc24e4b86b382a3d",
+    "archivos": [
+      "src/anime_fuente.rs",
+      "src/bin/backup.rs",
+      "src/bin/codigo-totp.rs",
+      "src/bin/generar-secretos.rs",
+      "src/bin/probar_fuente.rs",
+      "src/bin/seed.rs",
+      "src/cart.rs",
+      "src/config.rs",
+      "src/constants.rs",
+      "src/crypto.rs",
+      "src/db.rs",
+      "src/error.rs",
+      "src/lib.rs",
+      "src/main.rs",
+      "src/models.rs",
+      "src/routes/admin.rs",
+      "src/routes/anime.rs",
+      "src/routes/auth.rs",
+      "src/routes/mod.rs",
+      "src/routes/shop.rs",
+      "src/security.rs",
+      "src/state.rs",
+      "src/templates.rs",
+      "src/totp.rs",
+      "src/usuarios.rs"
+    ],
+    "total": 80,
+    "por_regla": {
+      "scripts.uso-de-argon2": 3,
+      "scripts.uso-de-auditoria": 35,
+      "scripts.uso-de-cifrado": 2,
+      "scripts.uso-de-csrf": 16,
+      "scripts.uso-de-roles": 22,
+      "scripts.uso-de-totp": 2
+    },
+    "ubicaciones": [
+      {
+        "regla": "scripts.uso-de-cifrado",
+        "archivo": "src/crypto.rs",
+        "linea": 24
+      },
+      {
+        "regla": "scripts.uso-de-cifrado",
+        "archivo": "src/crypto.rs",
+        "linea": 52
+      },
+      {
+        "regla": "scripts.uso-de-roles",
+        "archivo": "src/routes/admin.rs",
+        "linea": 92
+      },
+      {
+        "regla": "scripts.uso-de-roles",
+        "archivo": "src/routes/admin.rs",
+        "linea": 233
+      },
+      {
+        "regla": "scripts.uso-de-roles",
+        "archivo": "src/routes/admin.rs",
+        "linea": 269
+      },
+      {
+        "regla": "scripts.uso-de-roles",
+        "archivo": "src/routes/admin.rs",
+        "linea": 298
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/admin.rs",
+        "linea": 316
+      },
+      {
+        "regla": "scripts.uso-de-roles",
+        "archivo": "src/routes/admin.rs",
+        "linea": 349
+      },
+      {
+        "regla": "scripts.uso-de-roles",
+        "archivo": "src/routes/admin.rs",
+        "linea": 389
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/admin.rs",
+        "linea": 416
+      },
+      {
+        "regla": "scripts.uso-de-roles",
+        "archivo": "src/routes/admin.rs",
+        "linea": 453
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/admin.rs",
+        "linea": 478
+      },
+      {
+        "regla": "scripts.uso-de-roles",
+        "archivo": "src/routes/admin.rs",
+        "linea": 511
+      },
+      {
+        "regla": "scripts.uso-de-roles",
+        "archivo": "src/routes/admin.rs",
+        "linea": 557
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/admin.rs",
+        "linea": 589
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/admin.rs",
+        "linea": 630
+      },
+      {
+        "regla": "scripts.uso-de-roles",
+        "archivo": "src/routes/admin.rs",
+        "linea": 676
+      },
+      {
+        "regla": "scripts.uso-de-roles",
+        "archivo": "src/routes/admin.rs",
+        "linea": 708
+      },
+      {
+        "regla": "scripts.uso-de-roles",
+        "archivo": "src/routes/admin.rs",
+        "linea": 730
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/admin.rs",
+        "linea": 765
+      },
+      {
+        "regla": "scripts.uso-de-roles",
+        "archivo": "src/routes/admin.rs",
+        "linea": 805
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/admin.rs",
+        "linea": 853
+      },
+      {
+        "regla": "scripts.uso-de-roles",
+        "archivo": "src/routes/admin.rs",
+        "linea": 881
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/admin.rs",
+        "linea": 923
+      },
+      {
+        "regla": "scripts.uso-de-roles",
+        "archivo": "src/routes/admin.rs",
+        "linea": 958
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/admin.rs",
+        "linea": 993
+      },
+      {
+        "regla": "scripts.uso-de-roles",
+        "archivo": "src/routes/admin.rs",
+        "linea": 1021
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/admin.rs",
+        "linea": 1047
+      },
+      {
+        "regla": "scripts.uso-de-roles",
+        "archivo": "src/routes/admin.rs",
+        "linea": 1075
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/admin.rs",
+        "linea": 1096
+      },
+      {
+        "regla": "scripts.uso-de-roles",
+        "archivo": "src/routes/admin.rs",
+        "linea": 1147
+      },
+      {
+        "regla": "scripts.uso-de-roles",
+        "archivo": "src/routes/admin.rs",
+        "linea": 1235
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/admin.rs",
+        "linea": 1283
+      },
+      {
+        "regla": "scripts.uso-de-csrf",
+        "archivo": "src/routes/anime.rs",
+        "linea": 668
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/anime.rs",
+        "linea": 700
+      },
+      {
+        "regla": "scripts.uso-de-csrf",
+        "archivo": "src/routes/anime.rs",
+        "linea": 759
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/anime.rs",
+        "linea": 778
+      },
+      {
+        "regla": "scripts.uso-de-csrf",
+        "archivo": "src/routes/anime.rs",
+        "linea": 805
+      },
+      {
+        "regla": "scripts.uso-de-roles",
+        "archivo": "src/routes/anime.rs",
+        "linea": 860
+      },
+      {
+        "regla": "scripts.uso-de-roles",
+        "archivo": "src/routes/anime.rs",
+        "linea": 884
+      },
+      {
+        "regla": "scripts.uso-de-csrf",
+        "archivo": "src/routes/anime.rs",
+        "linea": 892
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/anime.rs",
+        "linea": 915
+      },
+      {
+        "regla": "scripts.uso-de-roles",
+        "archivo": "src/routes/anime.rs",
+        "linea": 938
+      },
+      {
+        "regla": "scripts.uso-de-csrf",
+        "archivo": "src/routes/anime.rs",
+        "linea": 946
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/anime.rs",
+        "linea": 964
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/auth.rs",
+        "linea": 164
+      },
+      {
+        "regla": "scripts.uso-de-csrf",
+        "archivo": "src/routes/auth.rs",
+        "linea": 216
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/auth.rs",
+        "linea": 223
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/auth.rs",
+        "linea": 243
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/auth.rs",
+        "linea": 283
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/auth.rs",
+        "linea": 301
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/auth.rs",
+        "linea": 324
+      },
+      {
+        "regla": "scripts.uso-de-csrf",
+        "archivo": "src/routes/auth.rs",
+        "linea": 394
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/auth.rs",
+        "linea": 420
+      },
+      {
+        "regla": "scripts.uso-de-totp",
+        "archivo": "src/routes/auth.rs",
+        "linea": 454
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/auth.rs",
+        "linea": 513
+      },
+      {
+        "regla": "scripts.uso-de-csrf",
+        "archivo": "src/routes/auth.rs",
+        "linea": 597
+      },
+      {
+        "regla": "scripts.uso-de-totp",
+        "archivo": "src/routes/auth.rs",
+        "linea": 610
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/auth.rs",
+        "linea": 644
+      },
+      {
+        "regla": "scripts.uso-de-csrf",
+        "archivo": "src/routes/auth.rs",
+        "linea": 736
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/auth.rs",
+        "linea": 768
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/auth.rs",
+        "linea": 784
+      },
+      {
+        "regla": "scripts.uso-de-csrf",
+        "archivo": "src/routes/auth.rs",
+        "linea": 835
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/auth.rs",
+        "linea": 841
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/auth.rs",
+        "linea": 884
+      },
+      {
+        "regla": "scripts.uso-de-csrf",
+        "archivo": "src/routes/auth.rs",
+        "linea": 919
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/auth.rs",
+        "linea": 921
+      },
+      {
+        "regla": "scripts.uso-de-csrf",
+        "archivo": "src/routes/shop.rs",
+        "linea": 244
+      },
+      {
+        "regla": "scripts.uso-de-csrf",
+        "archivo": "src/routes/shop.rs",
+        "linea": 282
+      },
+      {
+        "regla": "scripts.uso-de-csrf",
+        "archivo": "src/routes/shop.rs",
+        "linea": 329
+      },
+      {
+        "regla": "scripts.uso-de-csrf",
+        "archivo": "src/routes/shop.rs",
+        "linea": 374
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/shop.rs",
+        "linea": 496
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/shop.rs",
+        "linea": 580
+      },
+      {
+        "regla": "scripts.uso-de-csrf",
+        "archivo": "src/routes/shop.rs",
+        "linea": 627
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/routes/shop.rs",
+        "linea": 668
+      },
+      {
+        "regla": "scripts.uso-de-argon2",
+        "archivo": "src/security.rs",
+        "linea": 27
+      },
+      {
+        "regla": "scripts.uso-de-argon2",
+        "archivo": "src/security.rs",
+        "linea": 37
+      },
+      {
+        "regla": "scripts.uso-de-argon2",
+        "archivo": "src/security.rs",
+        "linea": 53
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/security.rs",
+        "linea": 278
+      },
+      {
+        "regla": "scripts.uso-de-auditoria",
+        "archivo": "src/security.rs",
+        "linea": 424
+      }
+    ]
+  }
+}

@@ -4,9 +4,11 @@
 
 AniVerse S.R.L. es una empresa ficticia de video bajo demanda especializada en anime. Esta aplicación integra catálogo, reproducción de series y películas, listas personales y pedidos de productos físicos. La tienda simula el proceso de compra sin cobrar dinero real.
 
-[Informe y anexos en PDF](docs/documento-final.pdf) · [Diagrama de datos](docs/dfd-nivel-1.svg) · [Guion de demostración](docs/demostracion.md) · [Evidencias](docs/evidencias/README.md)
+[Informe y anexos en PDF](docs/documento-final.pdf) · [Diapositivas](docs/presentacion.pdf) · [Diagrama de datos](docs/dfd-nivel-1.svg) · [Guion de demostración](docs/demostracion.md) · [Evidencias](docs/evidencias/README.md)
 
 Docente: PhD(c). Ing. René Fernando Sosa Santos · Autor: [Suikasama123](https://github.com/Suikasama123) · danielochoa1@upb.edu
+
+![Cartelera de AniVerse](docs/evidencias/catalogo.jpg)
 
 ## 1. Características
 
@@ -66,6 +68,8 @@ Linux, Git, Rust estable con Cargo, compilador C, herramientas de compilación y
 
 ## 4. Primera instalación
 
+**Con Docker Compose v2:** desde la raíz, `docker compose up --build -d` y abrir `https://127.0.0.1:5443/`. Usa su propia base, configuración y certificado de desarrollo. Consulta la [guía de operación y alcance de verificación](docs/operacion.md). Para instalar directamente en Linux, sigue estos pasos:
+
 ```bash
 git clone https://github.com/Suikasama123/animepage.git
 cd animepage
@@ -120,10 +124,12 @@ Abre **https://127.0.0.1:5443/**. En otra terminal desde el proyecto, `curl --ca
 cargo test --locked --lib
 cargo fmt --check
 cargo clippy --locked --all-targets -- -D warnings
-python3 scripts/verificar-demo.py
+python3 scripts/verificar-demo.py --integral
 ```
 
-El último comando requiere el binario compilado, Python 3 y OpenSSL. Trabaja en una carpeta temporal con base independiente, comprueba ocho páginas por HTTPS y recupera una copia de prueba. No usa la base habitual. Consulta [alcance y resultados](docs/evidencias/README.md) para distinguir pruebas actuales e históricas.
+El último comando requiere `cargo build --locked`, Python 3 con `requests`, Bash, OpenSSL y `sha256sum`. Trabaja en una carpeta temporal con base independiente. Comprueba ocho páginas por HTTPS, realiza 17 comprobaciones de cuenta, catálogo, compra y auditoría y recupera el pedido y el progreso desde una copia. Sin `--integral` ejecuta solo el ensayo básico y no requiere `requests`.
+
+Para el [reporte de calidad e inventario de controles](docs/evidencias/semgrep-actual.json), con Semgrep 1.189.0 en el PATH: `python3 scripts/informe-estatico.py`. El perfil de calidad no es una búsqueda de vulnerabilidades. Consulta el [alcance de las evidencias](docs/evidencias/README.md).
 
 Para regenerar los HTML y el PDF (Python 3 con `venv`, Pango y fuentes DejaVu):
 
@@ -243,6 +249,8 @@ cargo run --bin backup
 ```
 
 Genera `respaldos/aniverse-AAAAMMDD-HHMMSS.db` y su `.sha256` mediante `VACUUM INTO`. Verifica la integridad y aplica permisos restringidos. El resumen SHA-256 no cifra los archivos. Almacena las copias en soporte cifrado y custodia las claves originales por separado.
+
+Para programar copias cifradas con GnuPG, retención y recuperación separada, consulta [Operación](docs/operacion.md).
 
 ### Restauración
 

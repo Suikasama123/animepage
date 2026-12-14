@@ -189,7 +189,7 @@ Estas políticas establecen las reglas, responsabilidades y evidencias para prot
 6. Los respaldos fallidos se investigan y se reintentan.
 7. Se documenta el procedimiento de restauración y se mantiene actualizado.
 
-**Aplicación en la demo.** Se genera una copia consistente con `VACUUM INTO`, verificación de integridad y resumen SHA-256. El cifrado de campos se conserva. El cifrado integral del soporte, la rotación y la retención programada son obligaciones operativas pendientes de acreditar. Operaciones custodiará las claves por separado; sin las originales no se recuperan los campos protegidos. Las copias de SQLite no incluyen archivos multimedia.
+**Aplicación en la demo.** `backup` genera una copia consistente con `VACUUM INTO`, verificación de integridad y resumen SHA-256. Como opción independiente, `scripts/respaldo-cifrado.py` cifra una instantánea mediante GnuPG y conserva hasta siete puntos diarios y cuatro semanales. Se comprobó la recuperación con datos sintéticos. Operaciones debe configurar el horario, custodiar las claves por separado, monitorizar los resultados y replicar a otra ubicación. La periodicidad real no se acredita con una ejecución aislada. Las copias de SQLite no incluyen archivos multimedia.
 
 **Evidencia.** Registro de respaldos, pruebas de restauración, `scripts/restaurar.sh`, métricas RPO/RTO.
 

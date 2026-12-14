@@ -1,0 +1,40 @@
+rules:
+  - id: rust-depuracion
+    languages: [rust]
+    message: Retirar las trazas dbg de desarrollo antes de distribuir.
+    severity: WARNING
+    pattern: dbg!(...)
+  - id: rust-pendiente
+    languages: [rust]
+    message: Hay una implementación pendiente de completar.
+    severity: WARNING
+    pattern-either:
+      - pattern: todo!(...)
+      - pattern: unimplemented!(...)
+  - id: javascript-depuracion
+    languages: [javascript]
+    message: Retirar la instrumentación temporal de la interfaz.
+    severity: WARNING
+    pattern-either:
+      - pattern: debugger;
+      - pattern: console.log(...)
+  - id: python-depuracion
+    languages: [python]
+    message: No interrumpir scripts de entrega con un depurador interactivo.
+    severity: WARNING
+    pattern-either:
+      - pattern: breakpoint(...)
+      - pattern: pdb.set_trace(...)
+  - id: python-comparacion-con-none
+    languages: [python]
+    message: Usar is o is not para comparar con None.
+    severity: WARNING
+    pattern-either:
+      - pattern: $X == None
+      - pattern: $X != None
+  - id: booleano-redundante
+    languages: [rust, javascript]
+    message: Devolver la condición directamente.
+    severity: WARNING
+    pattern: |
+      if ($COND) { return true; } else { return false; }

@@ -1,0 +1,17 @@
+services:
+  aniverse:
+    build: .
+    ports:
+      - "127.0.0.1:5443:5443"
+    volumes:
+      - datos:/app/instance
+      - copias:/app/respaldos
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "--cacert", "instance/certs/dev-cert.pem", "https://127.0.0.1:5443/", "-o", "/dev/null"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+volumes:
+  datos:
+  copias:

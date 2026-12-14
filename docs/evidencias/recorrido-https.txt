@@ -1,0 +1,29 @@
+HTTPS 200 · HSTS · Secure · /
+HTTPS 200 · HSTS · Secure · /cartelera
+HTTPS 200 · HSTS · Secure · /cartelera?local=1
+HTTPS 200 · HSTS · Secure · /anime/1
+HTTPS 200 · HSTS · Secure · /anime/1/episodio/1
+HTTPS 200 · HSTS · Secure · /tienda
+HTTPS 200 · HSTS · Secure · /auth/login
+HTTPS 200 · HSTS · Secure · /auth/registro
+OK · Alta y enrolamiento de cliente
+OK · Activación TOTP y cuenta del cliente
+OK · Serie guardada en Mi lista
+OK · Progreso persistido
+OK · Carrito con producto de prueba
+OK · Pedido confirmado e historial personal
+OK · Dirección recuperada en el detalle propio
+OK · administrador: segundo factor solicitado
+OK · administrador: ingreso al módulo /admin/usuarios
+OK · vendedor: segundo factor solicitado
+OK · vendedor: ingreso al módulo /admin/pedidos
+OK · Actualización de pedido por vendedor
+OK · auditor: segundo factor solicitado
+OK · auditor: ingreso al módulo /admin/auditoria
+OK · Evento visible para el auditor
+OK · Campos de envío almacenados en formato cifrado v1
+OK · Bitácora de registro, ingreso, compra y cambio de estado
+Recorrido funcional · 17 comprobaciones correctas
+Copia recuperada · SHA-256 e integridad correctos · coincidencia de totales
+Usuarios, anime, productos y episodios: (5, 13, 8, 494)
+Recuperación funcional · pedido pagado y progreso de episodio 1 verificados

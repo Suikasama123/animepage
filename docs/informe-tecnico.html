@@ -97,6 +97,11 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
   .anexo { break-before: page; }
   .anexo > h1 { margin-top: 0; page-break-before: avoid; }
   .aprobacion { break-inside: avoid; }
+  .capturas { break-before: page; }
+  .capturas h2 { margin-top: 0; }
+  .capturas p { margin: 5pt 0; font-size: 9.5pt; }
+  .capturas img { display: block; width: 94%; margin: 0 auto 10pt; }
+  .capturas p:has(strong) { break-after: avoid; }
   pre { white-space: pre-wrap; }
   h1, h2, h3, h4 { break-after: avoid; }
   hr { display: none; }
@@ -1264,6 +1269,16 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 <td>Certificado verificado por el cliente, HSTS y atributo Secure</td>
 </tr>
 <tr>
+<td>Recorrido funcional HTTPS</td>
+<td>17 de 17</td>
+<td>Alta, TOTP, progreso, compra, cuatro roles, campos cifrados y auditoría</td>
+</tr>
+<tr>
+<td>Semgrep 1.189.0</td>
+<td>6 reglas de calidad y 6 de inventario</td>
+<td>36 archivos propios en calidad y 25 Rust en inventario</td>
+</tr>
+<tr>
 <td>Recuperación</td>
 <td>Copia de prueba abierta y validada</td>
 <td>Base sintética independiente, integridad y comparación de datos</td>
@@ -1276,10 +1291,13 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
 </tbody>
 </table>
 <p>En One Piece se cambió de japonés a español latino durante la reproducción. La preferencia se aplicó al abrir Frieren. Esta observación de una muestra no garantiza la disponibilidad futura de todos los títulos. La prueba de páginas HTTPS no equivale a reproducir un episodio ni a completar una compra.</p>
-<h3>7.2 Evidencia histórica y límites</h3>
-<p>La carpeta <code>docs/evidencias</code> separa los resultados por alcance. La revisión previa informó 67 comprobaciones E2E correctas y 53 reglas de Semgrep sobre 91 archivos sin hallazgos reportados. Bandit no informó incidencias en los scripts que analizó. La revisión anterior documentó excepciones en herramientas locales y ajustes de datos de prueba. Una excepción no equivale a una corrección. Esos informes preceden a las nuevas rutas y al reproductor actual; no certifican la versión 2.0. Falta acreditar el análisis estático requerido sobre la entrega y renovar la evidencia integral de cuentas, permisos y pedidos.</p>
+<h3>7.2 Alcance del análisis estático y del recorrido funcional</h3>
+<p>Se ejecutó Semgrep con dos perfiles locales reproducibles. El primero revisó 25 archivos Rust, 7 Python y 4 JavaScript propios y no informó avisos de calidad en sus seis reglas. El segundo registró 80 referencias a controles: auditoría (35), roles (22), CSRF (16), Argon2 (3), AES-GCM (2) y TOTP (2). Son coincidencias de código, no defectos ni prueba de cobertura universal. El archivo <code>docs/evidencias/semgrep-actual.json</code> contiene versión, reglas, entradas y ubicaciones. Se comprobó que Git no incluye los directorios privados de la instalación.</p>
+<p>Estos perfiles no sustituyen una revisión de seguridad del código ni acreditan ausencia de secretos. Los resultados de 53 reglas de Semgrep sobre 91 archivos, Bandit y 67 pruebas E2E corresponden a una revisión anterior. No se atribuyen a esta entrega. Falta renovar el reporte específico de seguridad.</p>
+<p>El recorrido actual usa cuentas efímeras. El cliente se registra, configura TOTP, guarda una serie, marca el primer episodio y realiza un pedido. El administrador abre usuarios, el vendedor confirma el pago simulado y el auditor consulta el evento. Se comprueban el formato de los campos cifrados y la lectura de la dirección por el cliente. Las 17 comprobaciones positivas no incluyen todas las denegaciones de la revisión anterior.</p>
 <h3>7.3 Recuperación y operación</h3>
-<p><code>backup</code> usa <code>VACUUM INTO</code>, comprueba integridad y calcula SHA-256. La prueba aislada recupera una copia sin alterar el sistema de trabajo. La copia mantiene los campos cifrados; necesita las claves originales. El resumen detecta diferencias, pero no cifra el soporte ni sustituye una firma. La programación, retención y protección integral exigidas por P-08 son objetivos de operación, no resultados de esta prueba.</p>
+<p><code>backup</code> usa <code>VACUUM INTO</code>, comprueba integridad y calcula SHA-256. El ensayo de recuperación R-16 confirmó que el pedido seguía pagado y que el progreso del mismo cliente seguía en el episodio 1. La comprobación se corrigió para distinguir el pedido recién creado de los pedidos de ejemplo. Se mantuvo intacta la base habitual.</p>
+<p>El resumen SHA-256 no cifra la copia. Un mecanismo separado cifra instantáneas con GnuPG. Se ensayó el descifrado de una base sintética y la retención de siete copias diarias y cuatro semanales. El ejercicio no acredita continuidad histórica ni réplica externa. La guía de operación describe cómo programar las copias. La configuración de Docker Compose se validó y el arranque se probó en el host; no se ejecutó la imagen Docker en este equipo.</p>
 <h2>8. Políticas de seguridad</h2>
 <p>Las políticas completas se encuentran en <code>docs/politicas-seguridad.md</code>. Se alinean con los controles del Anexo A de ISO/IEC 27001:2022 y con las funciones de NIST CSF 2.0.</p>
 <table>
@@ -1825,7 +1843,7 @@ BIND_ADDR=127.0.0.1:5443 USE_TLS=true COOKIE_SECURE=true ./target/debug/aniverse
 </tr>
 <tr>
 <td>RBAC ≥ 3 roles</td>
-<td>Cuatro roles, <code>requerir_rol</code>, E2E de denegaciones</td>
+<td>Cuatro roles, <code>requerir_rol</code>, recorrido funcional y denegaciones históricas</td>
 </tr>
 <tr>
 <td>Cifrado de campo sensible</td>
@@ -1857,7 +1875,7 @@ BIND_ADDR=127.0.0.1:5443 USE_TLS=true COOKIE_SECURE=true ./target/debug/aniverse
 </tr>
 <tr>
 <td>Semgrep/Bandit</td>
-<td>Reportes históricos en <code>docs/evidencias/</code>; actualización pendiente</td>
+<td>Semgrep de calidad e inventario, §7.2. Reporte de seguridad histórico</td>
 </tr>
 <tr>
 <td>STRIDE y DFD</td>
@@ -1885,6 +1903,15 @@ BIND_ADDR=127.0.0.1:5443 USE_TLS=true COOKIE_SECURE=true ./target/debug/aniverse
 </tr>
 </tbody>
 </table>
-
+<section class="capturas"><h2>Anexo E. Recorrido visual de la aplicación</h2>
+<p><strong>Figura 1.</strong> Catálogo en línea y filtro por título. Captura de la interfaz en Firefox, con portadas de AniList.</p>
+<p><img src="evidencias/catalogo.jpg" alt="Búsqueda de Frieren" /></p>
+<p><strong>Figura 2.</strong> Ficha independiente con acceso a los episodios del título seleccionado.</p>
+<p><img src="evidencias/ficha.jpg" alt="Ficha de Frieren" /></p>
+<p><strong>Figura 3.</strong> Formulario de ingreso previo a la verificación del segundo factor, sin datos de cuenta.</p>
+<p><img src="evidencias/login.jpg" alt="Acceso a AniVerse" /></p>
+<p><strong>Figura 4.</strong> Tienda de productos físicos. La navegación por el catálogo es pública y la compra se asocia a una cuenta.</p>
+<p><img src="evidencias/tienda.jpg" alt="Página de tienda" /></p>
+</section>
 </body>
 </html>

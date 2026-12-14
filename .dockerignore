@@ -1,0 +1,13 @@
+**
+!Cargo.toml
+!Cargo.lock
+!schema.sql
+!src/
+!src/**
+!static/
+!static/**
+!templates/
+!templates/**
+!scripts/
+!scripts/contenedor.sh
+!scripts/generar-certificado.sh

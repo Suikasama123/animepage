@@ -389,18 +389,26 @@ La selección de SQLite permite guardar progreso. Para sus episodios se prefiere
 | Unitarias de Rust | 11 de 11 | Cifrado, validación, TOTP y conservación de pistas |
 | Formato y Clippy | Correctos | Formato y calidad de compilación; no equivalen a Semgrep |
 | HTTPS local | 8 de 8 respuestas 200 | Certificado verificado por el cliente, HSTS y atributo Secure |
+| Recorrido funcional HTTPS | 17 de 17 | Alta, TOTP, progreso, compra, cuatro roles, campos cifrados y auditoría |
+| Semgrep 1.189.0 | 6 reglas de calidad y 6 de inventario | 36 archivos propios en calidad y 25 Rust en inventario |
 | Recuperación | Copia de prueba abierta y validada | Base sintética independiente, integridad y comparación de datos |
 | Reproducción en Firefox | Señal de audio y video | Primer episodio de K-On!, Attack on Titan, One Piece y Frieren |
 
 En One Piece se cambió de japonés a español latino durante la reproducción. La preferencia se aplicó al abrir Frieren. Esta observación de una muestra no garantiza la disponibilidad futura de todos los títulos. La prueba de páginas HTTPS no equivale a reproducir un episodio ni a completar una compra.
 
-### 7.2 Evidencia histórica y límites
+### 7.2 Alcance del análisis estático y del recorrido funcional
 
-La carpeta `docs/evidencias` separa los resultados por alcance. La revisión previa informó 67 comprobaciones E2E correctas y 53 reglas de Semgrep sobre 91 archivos sin hallazgos reportados. Bandit no informó incidencias en los scripts que analizó. La revisión anterior documentó excepciones en herramientas locales y ajustes de datos de prueba. Una excepción no equivale a una corrección. Esos informes preceden a las nuevas rutas y al reproductor actual; no certifican la versión 2.0. Falta acreditar el análisis estático requerido sobre la entrega y renovar la evidencia integral de cuentas, permisos y pedidos.
+Se ejecutó Semgrep con dos perfiles locales reproducibles. El primero revisó 25 archivos Rust, 7 Python y 4 JavaScript propios y no informó avisos de calidad en sus seis reglas. El segundo registró 80 referencias a controles: auditoría (35), roles (22), CSRF (16), Argon2 (3), AES-GCM (2) y TOTP (2). Son coincidencias de código, no defectos ni prueba de cobertura universal. El archivo `docs/evidencias/semgrep-actual.json` contiene versión, reglas, entradas y ubicaciones. Se comprobó que Git no incluye los directorios privados de la instalación.
+
+Estos perfiles no sustituyen una revisión de seguridad del código ni acreditan ausencia de secretos. Los resultados de 53 reglas de Semgrep sobre 91 archivos, Bandit y 67 pruebas E2E corresponden a una revisión anterior. No se atribuyen a esta entrega. Falta renovar el reporte específico de seguridad.
+
+El recorrido actual usa cuentas efímeras. El cliente se registra, configura TOTP, guarda una serie, marca el primer episodio y realiza un pedido. El administrador abre usuarios, el vendedor confirma el pago simulado y el auditor consulta el evento. Se comprueban el formato de los campos cifrados y la lectura de la dirección por el cliente. Las 17 comprobaciones positivas no incluyen todas las denegaciones de la revisión anterior.
 
 ### 7.3 Recuperación y operación
 
-`backup` usa `VACUUM INTO`, comprueba integridad y calcula SHA-256. La prueba aislada recupera una copia sin alterar el sistema de trabajo. La copia mantiene los campos cifrados; necesita las claves originales. El resumen detecta diferencias, pero no cifra el soporte ni sustituye una firma. La programación, retención y protección integral exigidas por P-08 son objetivos de operación, no resultados de esta prueba.
+`backup` usa `VACUUM INTO`, comprueba integridad y calcula SHA-256. El ensayo de recuperación R-16 confirmó que el pedido seguía pagado y que el progreso del mismo cliente seguía en el episodio 1. La comprobación se corrigió para distinguir el pedido recién creado de los pedidos de ejemplo. Se mantuvo intacta la base habitual.
+
+El resumen SHA-256 no cifra la copia. Un mecanismo separado cifra instantáneas con GnuPG. Se ensayó el descifrado de una base sintética y la retención de siete copias diarias y cuatro semanales. El ejercicio no acredita continuidad histórica ni réplica externa. La guía de operación describe cómo programar las copias. La configuración de Docker Compose se validó y el arranque se probó en el host; no se ejecutó la imagen Docker en este equipo.
 
 ## 8. Políticas de seguridad
 
@@ -600,7 +608,7 @@ Las credenciales de demostración se generan en `instance/credenciales-demo.txt`
 |---|---|
 | Hash Argon2/bcrypt | `src/security.rs`, pruebas unitarias |
 | TOTP 2FA | `src/totp.rs`, rutas `/auth/totp`, E2E |
-| RBAC ≥ 3 roles | Cuatro roles, `requerir_rol`, E2E de denegaciones |
+| RBAC ≥ 3 roles | Cuatro roles, `requerir_rol`, recorrido funcional y denegaciones históricas |
 | Cifrado de campo sensible | AES-256-GCM en dirección, teléfono y TOTP; prueba E2E en base |
 | HTTPS | TLS local; prueba aislada en §7 |
 | SQL parametrizado | Parámetros de SQLx en consultas con entradas externas |
@@ -608,10 +616,28 @@ Las credenciales de demostración se generan en `instance/credenciales-demo.txt`
 | CSRF | Token por sesión, Origin, SameSite |
 | Auditoría | Tabla `auditoria`, panel y CSV |
 | Sin secretos en código | `.env`, `.gitignore`, permisos 600 |
-| Semgrep/Bandit | Reportes históricos en `docs/evidencias/`; actualización pendiente |
+| Semgrep/Bandit | Semgrep de calidad e inventario, §7.2. Reporte de seguridad histórico |
 | STRIDE y DFD | Sección 4 y `docs/dfd-nivel-1.svg` |
 | Riesgos y tratamiento | Sección 5 |
 | Políticas ISO/NIST | `docs/politicas-seguridad.md` |
 | Respuesta a incidentes | `docs/plan-respuesta-incidentes.md` |
 | Conclusiones y APA | Secciones 10 y 12 |
 | Abstract en inglés | Sección “Abstract” |
+
+## Anexo E. Recorrido visual de la aplicación
+
+**Figura 1.** Catálogo en línea y filtro por título. Captura de la interfaz en Firefox, con portadas de AniList.
+
+![Búsqueda de Frieren](evidencias/catalogo.jpg)
+
+**Figura 2.** Ficha independiente con acceso a los episodios del título seleccionado.
+
+![Ficha de Frieren](evidencias/ficha.jpg)
+
+**Figura 3.** Formulario de ingreso previo a la verificación del segundo factor, sin datos de cuenta.
+
+![Acceso a AniVerse](evidencias/login.jpg)
+
+**Figura 4.** Tienda de productos físicos. La navegación por el catálogo es pública y la compra se asocia a una cuenta.
+
+![Página de tienda](evidencias/tienda.jpg)

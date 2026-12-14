@@ -104,6 +104,11 @@ hr { border: 0; border-top: 1px solid #cbd5e1; margin: 2em 0; }
   .anexo { break-before: page; }
   .anexo > h1 { margin-top: 0; page-break-before: avoid; }
   .aprobacion { break-inside: avoid; }
+  .capturas { break-before: page; }
+  .capturas h2 { margin-top: 0; }
+  .capturas p { margin: 5pt 0; font-size: 9.5pt; }
+  .capturas img { display: block; width: 94%; margin: 0 auto 10pt; }
+  .capturas p:has(strong) { break-after: avoid; }
   pre { white-space: pre-wrap; }
   h1, h2, h3, h4 { break-after: avoid; }
   hr { display: none; }
@@ -174,9 +179,11 @@ def main() -> None:
     informe = informe[informe.index("## Resumen ejecutivo"):]
     inicio, resto = informe.split("## 12. Bibliografía", 1)
     referencias, anexos = resto.split("## Anexo A.", 1)
+    anexos, capturas = anexos.split("## Anexo E.", 1)
     cuerpo = (convertir(inicio) + '<section class="referencias">'
               + convertir("## 12. Bibliografía" + referencias) + "</section>"
-              + convertir("## Anexo A." + anexos))
+              + convertir("## Anexo A." + anexos)
+              + '<section class="capturas">' + convertir("## Anexo E." + capturas) + "</section>")
     html_informe = pagina(
         "Informe técnico · AniVerse",
         PORTADA + cuerpo,
@@ -197,7 +204,8 @@ def main() -> None:
     if opciones.pdf:
         from weasyprint import HTML
         HTML(filename=str(DOCS / "documento-final.html")).write_pdf(DOCS / "documento-final.pdf")
-        print("PDF generado: docs/documento-final.pdf")
+        HTML(filename=str(DOCS / "presentacion.html")).write_pdf(DOCS / "presentacion.pdf")
+        print("PDF generados: docs/documento-final.pdf y docs/presentacion.pdf")
 
 
 if __name__ == "__main__":

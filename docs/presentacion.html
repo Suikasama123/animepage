@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Carlos Daniel Ochoa Molina">
+<title>AniVerse · Defensa de Seguridad Informática</title>
+<style>
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 26px/1.42 "DejaVu Sans",sans-serif; color: #faf7ff; background: #080616; counter-reset: pagina; }
+section { width: 1280px; height: 720px; padding: 65px 76px; margin: auto; page-break-after: always;
+  background: radial-gradient(ellipse at 92% 0%, #392556, transparent 55%), #120f22; position: relative; counter-increment: pagina; }
+section:last-child { page-break-after: auto; }
+section::after { content: "ANIVERSE    /    IS3012                                     " counter(pagina,decimal-leading-zero);
+  position: absolute; bottom: 30px; left: 76px; font-size: 15px; color: #cbc4de; letter-spacing: 3px; white-space: pre; }
+h1,h2,h3,p { margin: 0 0 22px; }
+h1 { font-size: 100px; line-height: 1.05; letter-spacing: -5px; }
+h2 { font-size: 51px; line-height: 1.15; letter-spacing: -1px; }
+h3 { color: #ff9d94; font-size: 27px; }
+p { color: #ded9eb; }
+b { color: white; }
+small { color: #ffa397; font-size: 17px; text-transform: uppercase; font-weight: bold; letter-spacing: 3px; display: block; margin-bottom: 32px; }
+aside { position: absolute; bottom: 80px; left: 76px; right: 76px; font-size: 19px; color: #bbb3cd; }
+.visual { position:absolute; width: 658px; top: 138px; right: 60px; border-radius: 15px; border: 1px solid #625887; }
+.texto { width: 440px; }
+.texto p { font-size: 24px; margin-top: 30px; }
+.cuadros { display:flex; gap: 25px; margin-top: 50px; }
+article { flex: 1; background: #221c37; border-top: 4px solid #ff9484; padding: 27px; border-radius: 10px; }
+article p { font-size: 23px; }
+strong { font-size: 58px; color: #ffad9e; display: block; margin-bottom: 12px; }
+.diagrama { top: 78px; width: 704px; right: 50px; }
+.enlace { color: #ffad9e; font-size: 24px; }
+@media screen { section { margin-bottom: 20px; } }
+</style>
+</head>
+<body>
+<section>
+  <small>Universidad Privada Boliviana · II-2026</small>
+  <h1>AniVerse</h1>
+  <h2>Una cuenta para ver series y comprar.<br>¿Cómo protegemos sus datos?</h2>
+  <p>Aplicación web, análisis de riesgos y políticas de seguridad</p>
+  <aside><b>Carlos Daniel Ochoa Molina</b><br>Seguridad Informática · PhD(c). Ing. René Fernando Sosa Santos</aside>
+</section>
+<section>
+  <small>El problema · Dos antecedentes</small>
+  <h2>¿Qué está en juego?</h2>
+  <div class="cuadros">
+    <article><h3>Roku · 2024</h3><p>El acceso indebido a cuentas también derivó en compras no autorizadas.</p><p><b>Decisión:</b> segundo factor y trazabilidad del pedido.</p></article>
+    <article><h3>Crunchyroll · 2026</h3><p>Un incidente con un tercero afectó información de atención al cliente.</p><p><b>Decisión:</b> documentar los datos que recibe cada proveedor.</p></article>
+  </div>
+  <aside>Fuentes: Roku Staff (2024) y Singh (2026). AniVerse es un caso ficticio.</aside>
+</section>
+<section>
+  <small>Producto · Video bajo demanda</small>
+  <div class="texto"><h2>Del catálogo al episodio</h2>
+    <p>El usuario elige una obra, abre su ficha y reproduce una pista de video con el audio disponible.</p>
+    <p>La selección local conserva el progreso y la lista personal.</p></div>
+  <img class="visual" src="evidencias/ficha.jpg" alt="Ficha y episodios">
+  <aside>Rust · Axum · SQLite · HTML5 · HLS</aside>
+</section>
+<section>
+  <small>Arquitectura · DFD</small>
+  <div class="texto"><h2>¿Adónde viajan los datos?</h2>
+    <p><b>F1–F4.</b> Cuentas, tienda y administración por HTTPS.</p>
+    <p><b>F7–F9.</b> Catálogo, segmentos y portadas externas.</p>
+    <p><b>F11.</b> Copia de SQLite, sin videos ni claves de aplicación.</p></div>
+  <img class="visual diagrama" src="dfd-nivel-1.svg" alt="Diagrama de flujo de datos">
+</section>
+<section>
+  <small>STRIDE · 16 activos · 22 riesgos</small>
+  <h2>Qué se priorizó y por qué</h2>
+  <div class="cuadros">
+    <article><h3>R-01 · Cuentas</h3><strong>5 × 4</strong><p>Credenciales expuestas. Argon2id y TOTP para las cuatro clases de cuenta.</p></article>
+    <article><h3>R-10 · Privacidad</h3><strong>3 × 5</strong><p>Exposición de pedidos. Cifrado por campo y acceso según la responsabilidad.</p></article>
+    <article><h3>R-17 · Streaming</h3><strong>4 × 4</strong><p>Caída del proveedor. Mantener la tienda y las funciones locales.</p></article>
+  </div>
+  <aside>Probabilidad × impacto en escalas de 1 a 5. Estimaciones para el caso académico.</aside>
+</section>
+<section>
+  <small>Demostración · Identidad</small>
+  <div class="texto"><h2>La sesión empieza con dos factores</h2>
+    <p>La contraseña se verifica con Argon2id. La semilla TOTP debe recuperarse y se cifra con AES-GCM.</p>
+    <p>El servidor decide qué puede hacer cada rol.</p></div>
+  <img class="visual" src="evidencias/login.jpg" alt="Pantalla de inicio de sesión">
+</section>
+<section>
+  <small>Demostración · Un pedido</small>
+  <div class="texto"><h2>Cuatro roles, una operación</h2>
+    <p><b>Cliente:</b> confirma su compra.</p>
+    <p><b>Vendedor:</b> actualiza el estado.</p>
+    <p><b>Administrador:</b> gestiona las cuentas y permisos.</p>
+    <p><b>Auditor:</b> consulta el registro de eventos.</p></div>
+  <img class="visual" src="evidencias/tienda.jpg" alt="Tienda de demostración">
+  <aside>Datos ficticios y pago simulado. Precio y stock se determinan en el servidor.</aside>
+</section>
+<section>
+  <small>Gobierno · 12 políticas</small>
+  <h2>De la política a la evidencia</h2>
+  <div class="cuadros">
+    <article><h3>Acceso y uso</h3><p>P-02, P-03 y P-11</p><p>Roles, autenticación y formación.</p><p>ISO A.5.10 y A.5.15<br>NIST PR.AA y PR.AT</p></article>
+    <article><h3>Continuidad</h3><p>P-08 y P-09</p><p>Respaldo y gestión de proveedores.</p><p>ISO A.8.13 y A.5.19<br>NIST PR.DS y GV.SC</p></article>
+    <article><h3>Incidentes</h3><p>P-06 y P-10</p><p>Registrar, responder y recuperar.</p><p>ISO A.5.24 y A.8.15<br>NIST RS y RC</p></article>
+  </div>
+  <aside>Referencias: ISO/IEC 27001:2022 y NIST CSF 2.0.</aside>
+</section>
+<section>
+  <small>Ejercicio técnico · R-16</small>
+  <h2>¿Sobrevivió el pedido a la recuperación?</h2>
+  <div class="cuadros">
+    <article><h3>1 · Preparar</h3><p>Cliente ficticio, un episodio visto y un pedido marcado como pagado.</p></article>
+    <article><h3>2 · Recuperar</h3><p>Detener la instancia aislada, copiar SQLite y comprobar integridad.</p></article>
+    <article><h3>3 · Comprobar</h3><p>La referencia correcta sigue pagada. El cliente conserva el avance del episodio 1.</p></article>
+  </div>
+  <aside>Se ensayó con datos sintéticos. La periodicidad real de las copias requiere seguimiento operativo.</aside>
+</section>
+<section>
+  <small>Resultados · Alcance comprobado</small>
+  <h2>Qué se pudo demostrar</h2>
+  <div class="cuadros">
+    <article><strong>11 / 11</strong><p>Pruebas unitarias de la biblioteca Rust.</p></article>
+    <article><strong>8 / 8</strong><p>Páginas HTTPS con certificado verificado y cookie Secure.</p></article>
+    <article><strong>17 / 17</strong><p>Comprobaciones del recorrido funcional con cuatro roles.</p></article>
+  </div>
+  <p style="margin-top:32px">Semgrep: calidad e inventario de controles. La disponibilidad del video sigue dependiendo de terceros.</p>
+  <aside class="enlace">github.com/Suikasama123/animepage</aside>
+</section>
+</body>
+</html>
